@@ -1,0 +1,7 @@
+{
+  "scope": "assets/fonts/**/*.ttf",
+  "count": 16,
+  "sha256_12": "32751053985B",
+  "definition": "screenshot-baseline.md \u00a72 \u6761 9",
+  "note": "Sorted by path relative to assets/fonts/, forward slashes, ASCII case-sensitive; one line per file `rel/path SPACE sha256[:12] UPPER`, joined with \\n, no trailing newline; digest is sha256[:12] UPPER of that text."
+}

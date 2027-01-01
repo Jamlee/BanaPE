@@ -1,0 +1,408 @@
+{
+  "note": "Five-language copy for the eleven build steps. Names, pending / active / done sentences and per-step weights; weights sum to 100 and follow BanaPE-core/src/engine/builder.rs (BUILD_STEPS). Step 4 drops the engine's '(SUBST)' suffix from the display name. Consumed by gpui/build_steps.py, which regenerates assets/build-steps-three-state.json and each locale's steps[].",
+  "locales": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "ru"
+  ],
+  "steps": [
+    {
+      "engineName": "准备工作目录",
+      "weight": 2,
+      "copy": {
+        "zh-CN": [
+          "准备工作目录",
+          "等待准备",
+          "正在创建工作目录...",
+          "工作目录就绪"
+        ],
+        "en": [
+          "Prepare work dirs",
+          "Waiting",
+          "Creating work dirs...",
+          "Work dirs ready"
+        ],
+        "ja": [
+          "作業フォルダー準備",
+          "準備待ち",
+          "作業フォルダーを作成中...",
+          "フォルダー準備完了"
+        ],
+        "ko": [
+          "작업 폴더 준비",
+          "준비 대기",
+          "작업 폴더 생성 중...",
+          "준비 완료"
+        ],
+        "ru": [
+          "Подготовка папок",
+          "Ожидание",
+          "Создание каталогов...",
+          "Каталоги готовы"
+        ]
+      }
+    },
+    {
+      "engineName": "复制 boot.wim",
+      "weight": 3,
+      "copy": {
+        "zh-CN": [
+          "复制 boot.wim",
+          "等待复制",
+          "正在复制 boot.wim...",
+          "boot.wim 已复制"
+        ],
+        "en": [
+          "Copy boot.wim",
+          "Waiting",
+          "Copying boot.wim...",
+          "boot.wim copied"
+        ],
+        "ja": [
+          "boot.wim をコピー",
+          "コピー待ち",
+          "boot.wim をコピー中...",
+          "コピー完了"
+        ],
+        "ko": [
+          "boot.wim 복사",
+          "복사 대기",
+          "boot.wim 복사 중...",
+          "복사 완료"
+        ],
+        "ru": [
+          "Копирование boot.wim",
+          "Ожидание",
+          "Копирование boot.wim...",
+          "boot.wim скопирован"
+        ]
+      }
+    },
+    {
+      "engineName": "挂载 WIM 映像",
+      "weight": 10,
+      "copy": {
+        "zh-CN": [
+          "挂载 WIM 映像",
+          "等待挂载",
+          "正在挂载映像...",
+          "映像已挂载"
+        ],
+        "en": [
+          "Mount WIM image",
+          "Waiting",
+          "Mounting image...",
+          "Image mounted"
+        ],
+        "ja": [
+          "WIM イメージをマウント",
+          "マウント待ち",
+          "イメージをマウント中...",
+          "マウント完了"
+        ],
+        "ko": [
+          "WIM 이미지 탑재",
+          "탑재 대기",
+          "이미지 탑재 중...",
+          "탑재 완료"
+        ],
+        "ru": [
+          "Монтирование WIM",
+          "Ожидание",
+          "Монтирование образа...",
+          "Образ смонтирован"
+        ]
+      }
+    },
+    {
+      "engineName": "映射驱动器 (SUBST)",
+      "weight": 1,
+      "copy": {
+        "zh-CN": [
+          "映射驱动器",
+          "等待映射",
+          "正在映射驱动器...",
+          "驱动器已映射"
+        ],
+        "en": [
+          "Map drive letter",
+          "Waiting",
+          "Mapping drive...",
+          "Drive mapped"
+        ],
+        "ja": [
+          "ドライブを割り当て",
+          "割り当て待ち",
+          "ドライブを割り当て中...",
+          "割り当て完了"
+        ],
+        "ko": [
+          "드라이브 매핑",
+          "매핑 대기",
+          "드라이브 매핑 중...",
+          "매핑 완료"
+        ],
+        "ru": [
+          "Подключение диска",
+          "Ожидание",
+          "Подключение диска...",
+          "Диск подключён"
+        ]
+      }
+    },
+    {
+      "engineName": "加载注册表",
+      "weight": 2,
+      "copy": {
+        "zh-CN": [
+          "加载注册表",
+          "等待加载",
+          "正在加载注册表...",
+          "注册表已加载"
+        ],
+        "en": [
+          "Load registry",
+          "Waiting",
+          "Loading registry...",
+          "Registry loaded"
+        ],
+        "ja": [
+          "レジストリを読み込み",
+          "読み込み待ち",
+          "レジストリを読み込み中...",
+          "読み込み完了"
+        ],
+        "ko": [
+          "레지스트리 로드",
+          "로드 대기",
+          "레지스트리 로드 중...",
+          "로드 완료"
+        ],
+        "ru": [
+          "Загрузка реестра",
+          "Ожидание",
+          "Загрузка реестра...",
+          "Реестр загружен"
+        ]
+      }
+    },
+    {
+      "engineName": "应用补丁",
+      "weight": 60,
+      "copy": {
+        "zh-CN": [
+          "应用补丁",
+          "等待应用",
+          "正在应用补丁...",
+          "补丁已应用"
+        ],
+        "en": [
+          "Apply patches",
+          "Waiting",
+          "Applying patches...",
+          "Patches applied"
+        ],
+        "ja": [
+          "パッチを適用",
+          "適用待ち",
+          "パッチを適用中...",
+          "適用完了"
+        ],
+        "ko": [
+          "패치 적용",
+          "적용 대기",
+          "패치 적용 중...",
+          "적용 완료"
+        ],
+        "ru": [
+          "Применение патчей",
+          "Ожидание",
+          "Применение патчей...",
+          "Патчи применены"
+        ]
+      }
+    },
+    {
+      "engineName": "卸载注册表",
+      "weight": 2,
+      "copy": {
+        "zh-CN": [
+          "卸载注册表",
+          "等待卸载",
+          "正在卸载注册表...",
+          "注册表已卸载"
+        ],
+        "en": [
+          "Unload registry",
+          "Waiting",
+          "Unloading registry...",
+          "Registry unloaded"
+        ],
+        "ja": [
+          "レジストリを解放",
+          "解放待ち",
+          "レジストリを解放中...",
+          "解放完了"
+        ],
+        "ko": [
+          "레지스트리 언로드",
+          "언로드 대기",
+          "레지스트리 언로드 중...",
+          "언로드 완료"
+        ],
+        "ru": [
+          "Выгрузка реестра",
+          "Ожидание",
+          "Выгрузка реестра...",
+          "Реестр выгружен"
+        ]
+      }
+    },
+    {
+      "engineName": "清理日志文件",
+      "weight": 1,
+      "copy": {
+        "zh-CN": [
+          "清理日志文件",
+          "等待清理",
+          "正在清理日志...",
+          "日志已清理"
+        ],
+        "en": [
+          "Clean log files",
+          "Waiting",
+          "Cleaning logs...",
+          "Logs cleaned"
+        ],
+        "ja": [
+          "ログを整理",
+          "整理待ち",
+          "ログを整理中...",
+          "整理完了"
+        ],
+        "ko": [
+          "로그 정리",
+          "정리 대기",
+          "로그 정리 중...",
+          "정리 완료"
+        ],
+        "ru": [
+          "Очистка логов",
+          "Ожидание",
+          "Очистка логов...",
+          "Логи очищены"
+        ]
+      }
+    },
+    {
+      "engineName": "提交 WIM 映像",
+      "weight": 10,
+      "copy": {
+        "zh-CN": [
+          "提交 WIM 映像",
+          "等待提交",
+          "正在提交映像...",
+          "映像已提交"
+        ],
+        "en": [
+          "Commit WIM image",
+          "Waiting",
+          "Committing image...",
+          "Image committed"
+        ],
+        "ja": [
+          "WIM イメージを確定",
+          "確定待ち",
+          "イメージを確定中...",
+          "確定完了"
+        ],
+        "ko": [
+          "WIM 이미지 커밋",
+          "커밋 대기",
+          "이미지 커밋 중...",
+          "커밋 완료"
+        ],
+        "ru": [
+          "Фиксация WIM",
+          "Ожидание",
+          "Фиксация образа...",
+          "Образ зафиксирован"
+        ]
+      }
+    },
+    {
+      "engineName": "导出优化 WIM",
+      "weight": 5,
+      "copy": {
+        "zh-CN": [
+          "导出优化 WIM",
+          "等待导出",
+          "正在导出镜像...",
+          "镜像已导出"
+        ],
+        "en": [
+          "Export optimized WIM",
+          "Waiting",
+          "Exporting WIM...",
+          "WIM exported"
+        ],
+        "ja": [
+          "最適化 WIM を出力",
+          "出力待ち",
+          "WIM を出力中...",
+          "出力完了"
+        ],
+        "ko": [
+          "최적화 WIM 내보내기",
+          "내보내기 대기",
+          "WIM 내보내기 중...",
+          "내보내기 완료"
+        ],
+        "ru": [
+          "Экспорт WIM",
+          "Ожидание",
+          "Экспорт WIM...",
+          "WIM экспортирован"
+        ]
+      }
+    },
+    {
+      "engineName": "创建启动 ISO",
+      "weight": 4,
+      "copy": {
+        "zh-CN": [
+          "创建启动 ISO",
+          "等待生成",
+          "正在生成 ISO...",
+          "启动 ISO 已生成"
+        ],
+        "en": [
+          "Create boot ISO",
+          "Waiting",
+          "Creating ISO...",
+          "Boot ISO created"
+        ],
+        "ja": [
+          "起動 ISO を作成",
+          "作成待ち",
+          "ISO を作成中...",
+          "作成完了"
+        ],
+        "ko": [
+          "부팅 ISO 만들기",
+          "생성 대기",
+          "ISO 생성 중...",
+          "생성 완료"
+        ],
+        "ru": [
+          "Создание ISO",
+          "Ожидание",
+          "Создание ISO...",
+          "ISO создан"
+        ]
+      }
+    }
+  ]
+}

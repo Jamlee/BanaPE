@@ -1,0 +1,647 @@
+{
+  "app": {
+    "name": "BanaPE",
+    "subtitle": "WinPE Builder"
+  },
+  "window": {
+    "controls": "창 제어",
+    "minimize": "최소화",
+    "maximize": "최대화",
+    "restore": "이전 크기로",
+    "close": "닫기"
+  },
+  "toolbar": {
+    "settings": "설정",
+    "logs": "로그",
+    "test": "테스트",
+    "about": "정보"
+  },
+  "status": {
+    "source": "소스",
+    "components": "구성 요소",
+    "notSet": "설정 안됨"
+  },
+  "wizard": {
+    "workflow": "작업 흐름",
+    "stepSource": "소스",
+    "stepComponents": "기능",
+    "stepOutput": "확인",
+    "stepBuild": "빌드",
+    "hintSource": "선택 안됨",
+    "hintBuild": "준비됨",
+    "hintDone": "완료",
+    "hintLocked": "먼저 소스 선택",
+    "summaryComponents": "{count}개",
+    "planComponents": "{0}개 구성 요소",
+    "planHint": "{plan} · {count}개 항목",
+    "statusPlan": "{plan} · {count}개 구성 요소",
+    "statusReady": "준비 완료 · {count}개 기능",
+    "recap": "작업 요약",
+    "mode": "출력 형식",
+    "path": "저장 위치",
+    "estimate": "예상 크기",
+    "editSource": "소스 변경",
+    "editComponents": "기능 변경",
+    "prev": "이전",
+    "next": "다음",
+    "nextFeatures": "다음: 기능 선택",
+    "nextReview": "다음: 출력 확인",
+    "blockedSource": "먼저 소스를 선택하세요",
+    "back": "뒤로",
+    "startBuild": "빌드 시작",
+    "building": "빌드 중 {progress}%",
+    "rebuild": "다시 빌드",
+    "mode_iso": "ISO 이미지",
+    "mode_usb": "USB 드라이브",
+    "mode_isoDesc": "가상 머신, 디스크, USB 기록 도구용 부팅 가능한 ISO입니다.",
+    "mode_usbDesc": "PE를 이동식 드라이브에 바로 기록합니다.",
+    "sourceTitle": "소스 선택",
+    "sourceDesc": "Windows 10/11 설치 파일이 있는 폴더를 고르면 BanaPE가 install.wim을 찾아 이미지 정보를 읽습니다.",
+    "sourceMissing": "선택한 폴더에서 install.wim을 찾지 못했습니다.",
+    "sourceMissingBoot": "선택한 폴더에서 sources\\boot.wim을 찾지 못했습니다.",
+    "sourceMissingBoth": "선택한 폴더에서 install.wim과 sources\\boot.wim을 모두 찾지 못했습니다.",
+    "sourceMissingFolder": "선택한 폴더를 열 수 없습니다.",
+    "sourceMountFailed": "ISO를 탑재하지 못했습니다. 이유는 로그에 기록했습니다.",
+    "sourceMountCancelled": "ISO가 탑재되지 않았습니다. 관리자 권한 확인이 취소되었습니다.",
+    "sourceMountNoLetter": "ISO가 탑재되지 않았습니다. Windows가 이미지를 연결했지만 드라이브 문자를 주지 않아 다시 분리했습니다. 한 번 더 시도하거나 압축을 푼 폴더를 선택하세요.",
+    "sourceDetachPending": "이전 ISO가 아직 탑재되어 있습니다. 파일 탐색기에서 분리할 수 있습니다",
+    "redetect": "다시 검색",
+    "adkNote": "비워 두면 자동 검색",
+    "emptySourceTitle": "아직 소스를 선택하지 않았습니다",
+    "emptySourceDesc": "Windows ISO 파일 또는 install.wim이 있는 폴더를 선택하세요. ISO는 BanaPE가 탑재합니다. 탑재할 때 관리자 확인을 한 번 요청합니다.",
+    "pickSourceBtn": "원본 선택…",
+    "sourceReadyTitle": "소스가 준비되었습니다",
+    "advancedOptions": "고급 옵션",
+    "advancedNote": "부팅 이미지 · ADK 도구 키트",
+    "bootIndexHelp": "특정 에디션을 빌드할 때만 바꾸면 됩니다. 보통은 그대로 두세요.",
+    "adkEnvNote": "ADK 도구 키트는 자동으로 감지됩니다. 감지되지 않을 때만 설정에서 지정하세요.",
+    "goSettings": "설정 열기",
+    "change": "변경",
+    "planTitle": "기능 세트 선택",
+    "planDesc": "용도에 가장 가까운 것을 하나 고르면 구성 요소가 자동으로 설정됩니다. 잘 모르겠다면 \"일상 유지보수\"를 그대로 두세요.",
+    "plan_lean": "최소 구조",
+    "plan_leanDesc": "부팅, 디스크 관리, 기본 도구만 포함한 가장 작은 이미지. 설치와 긴급 복구에 적합합니다.",
+    "plan_daily": "일상 유지보수",
+    "plan_dailyDesc": "전체 네트워크, 사운드, 중국어 입력, 일상 도구를 더했습니다. 대부분의 유지보수 작업에 알맞습니다.",
+    "plan_full": "풀 워크벤치",
+    "plan_fullDesc": "원격 데스크톱, Bluetooth, 미디어, 사무용 앱까지 더해 휴대용 시스템처럼 쓸 수 있습니다.",
+    "planRecommended": "추천",
+    "planCustomTitle": "사용자 지정 세트",
+    "planCustomNote": "스위치를 직접 바꿔서 지금은 사용자 지정 세트입니다.",
+    "resetPlan": "추천 세트로 되돌리기",
+    "planMeta": "{count}개 항목 · 약 {size} MB",
+    "customToggleShow": "구성 요소 사용자 지정",
+    "customToggleHide": "구성 요소 목록 접기",
+    "customToggleNote": "펼치면 검색, 개별 전환, 설명 확인이 가능합니다",
+    "statEnabled": "사용 중",
+    "statDisabled": "사용 안 함",
+    "statSize": "예상 증가 크기",
+    "toggleHint": "이 빌드에 포함할 구성 요소를 켜세요.",
+    "pickComponent": "구성 요소 선택",
+    "pickComponentDesc": "구성 요소를 선택하면 역할과 출처를 볼 수 있습니다.",
+    "searchComponents": "구성 요소 검색",
+    "allCategories": "모든 범주",
+    "enableAll": "모두 사용",
+    "disableAll": "모두 사용 안 함",
+    "noMatch": "일치하는 구성 요소가 없습니다",
+    "componentTree": "컴포넌트 트리",
+    "treeSummary": "{enabled}/{total} 사용 중",
+    "expandAll": "모두 펼치기",
+    "collapseAll": "모두 접기",
+    "toggleBranch": "{name}의 모든 컴포넌트 전환",
+    "toggleBranchOpen": "{name} 펼치기 또는 접기",
+    "stepOf": "{total}단계 중 {current}단계",
+    "outputTitle": "확인 및 출력",
+    "outputDesc": "빌드 내용을 확인하고 저장 위치를 고른 뒤 시작하세요.",
+    "reviewTitle": "이번 빌드",
+    "reviewSource": "Windows 소스",
+    "reviewFeatures": "기능 세트",
+    "reviewOutput": "저장 위치",
+    "reviewHint": "맞으면 오른쪽 아래 \"빌드 시작\"을 누르세요. 빌드 중에는 BanaPE를 열어 두세요.",
+    "pathPlaceholder": "출력 폴더 선택...",
+    "checklist": "빌드 전 확인",
+    "checkSource": "소스 이미지",
+    "checkAdk": "ADK",
+    "checkComponents": "구성 요소",
+    "checkOutput": "출력 폴더",
+    "adkAuto": "자동 검색",
+    "buildDescIdle": "준비되면 시작하세요. 11단계가 순서대로 실행되고 결과는 출력 폴더에 저장됩니다.",
+    "buildDescRunning": "빌드 중입니다. BanaPE를 열어 두세요.",
+    "buildPhase": "{current} / {total} 단계 · BanaPE를 열어 두세요",
+    "buildDescDone": "빌드가 완료되어 저장되었습니다.",
+    "readyFigure": "준비됨",
+    "readyHint": "오른쪽 아래 \"빌드 시작\"을 누르면 아래 11단계가 순서대로 실행됩니다.",
+    "doneHint": "{path}에 저장되었습니다",
+    "buildDone": "빌드 완료",
+    "buildIdle": "시작 안 함",
+    "auxStatus": "보기 전용 — 실행 중인 빌드 없음",
+    "statusSource": "{version} 감지됨",
+    "statusNoSource": "소스가 선택되지 않았습니다",
+    "statusComponents": "{count}/{total}개 사용 중",
+    "statusOutput": "출력 위치 {path}",
+    "statusNoOutput": "출력 폴더가 없습니다",
+    "settingsDesc": "빌드 환경과 진단 도구. 보통은 바꿀 필요가 없습니다.",
+    "sectionEnvironment": "빌드 환경",
+    "sectionDiagnostics": "진단",
+    "adkSettingDesc": "ADK 도구 키트 위치. 비워 두면 자동 감지하며, 감지되지 않을 때만 지정하세요.",
+    "testEntryTitle": "자동 자가 진단",
+    "testEntryDesc": "빌드된 ISO에 자동 테스트를 실행합니다. 일반 빌드에는 필요 없습니다.",
+    "openTest": "자가 진단 열기",
+    "testParams": "테스트 매개변수",
+    "language": "언어",
+    "defaultOutput": "기본 출력 폴더",
+    "logEntries": "개",
+    "testDesc": "대부분 기본값 그대로 두면 됩니다. ISO를 지정하고 실행하세요.",
+    "aboutDesc": "BanaPE는 Windows 설치 소스로 WinPE를 만듭니다.",
+    "languages": "지원 언어",
+    "basedOn": "구성 요소 모델"
+  },
+  "sidebar": {
+    "title": "구성 요소"
+  },
+  "categories": {
+    "configures": "구성",
+    "adk_ocs": "ADK 선택 구성 요소",
+    "components_shell": "셸",
+    "components_network": "네트워크",
+    "components_audio": "오디오",
+    "components_system": "시스템 구성 요소",
+    "drivers": "드라이버",
+    "apps": "응용 프로그램",
+    "pematerial": "PE 자료"
+  },
+  "subcategories": {
+    "core": "시스템 코어",
+    "ime": "입력기",
+    "accessories": "보조 프로그램",
+    "runtime": "런타임",
+    "uwp": "UWP 앱"
+  },
+  "components": {
+    "cfg_build_catalog": {
+      "name": "전체 카탈로그",
+      "desc": "전체 카탈로그 파일 및 TTS 음성"
+    },
+    "cfg_loader_network": {
+      "name": "로더 네트워크",
+      "desc": "로드 시 네트워크 초기화"
+    },
+    "cfg_system_audio": {
+      "name": "오디오 드라이버 패치",
+      "desc": "오디오 드라이버 패치"
+    },
+    "cfg_system_computername": {
+      "name": "컴퓨터 이름",
+      "desc": "컴퓨터 이름 설정"
+    },
+    "cfg_system_peversion": {
+      "name": "PE 버전",
+      "desc": "PE 버전 정보 구성"
+    },
+    "cfg_system_productoptions": {
+      "name": "제품 옵션",
+      "desc": "제품 옵션 (안전 모드 등)"
+    },
+    "cfg_system_fbwf": {
+      "name": "FBWF 필터",
+      "desc": "파일 기반 쓰기 필터"
+    },
+    "cfg_system_textassoc": {
+      "name": "텍스트 연결",
+      "desc": "텍스트 파일 연결"
+    },
+    "cfg_account_admin": {
+      "name": "관리자 계정",
+      "desc": "내장 관리자 계정 구성"
+    },
+    "cfg_customization_theme": {
+      "name": "테마 사용자 지정",
+      "desc": "테마 사용자 정의 (투명도 등)"
+    },
+    "adk_settings": {
+      "name": "ADK 설정",
+      "desc": "ADK 기본 설정"
+    },
+    "adk_fonts": {
+      "name": "글꼴",
+      "desc": "글꼴 지원"
+    },
+    "adk_network": {
+      "name": "네트워크 구성 요소",
+      "desc": "ADK 네트워크 구성 요소"
+    },
+    "adk_powershell": {
+      "name": "PowerShell",
+      "desc": "PowerShell 환경"
+    },
+    "adk_setup": {
+      "name": "설치 프로그램 구성 요소",
+      "desc": "설치 프로그램 구성 요소"
+    },
+    "adk_misc": {
+      "name": "기타",
+      "desc": "기타 ADK 구성 요소"
+    },
+    "boot2winre": {
+      "name": "WinRE 부팅",
+      "desc": "WinRE 환경으로 부팅 (WiFi 포함)"
+    },
+    "shell_explorer": {
+      "name": "탐색기",
+      "desc": "Windows 파일 탐색기 (테마/설정)"
+    },
+    "shell_winxshell": {
+      "name": "WinXShell",
+      "desc": "경량 셸 대안"
+    },
+    "shell_startmenu_classic": {
+      "name": "클래식 시작 메뉴",
+      "desc": "클래식 시작 메뉴 (Classic Shell / StartIsBack)"
+    },
+    "shell_settings": {
+      "name": "셸 설정",
+      "desc": "작업 표시줄/탐색기 상세 설정"
+    },
+    "network_full": {
+      "name": "전체 네트워크 지원",
+      "desc": "완전한 네트워크 지원 (TCP/IP/DNS/DHCP/WLAN)"
+    },
+    "wifi_package": {
+      "name": "WinPE WiFi 패키지",
+      "desc": "WinPE 무선 네트워크 패키지"
+    },
+    "rndis": {
+      "name": "RNDIS 드라이버",
+      "desc": "USB 네트워크 공유 드라이버 (폰 USB 테더링)"
+    },
+    "pppoe": {
+      "name": "PPPoE 지원",
+      "desc": "PPPoE 다이얼업 연결 지원"
+    },
+    "patch_drvinst": {
+      "name": "DrvInst 패치",
+      "desc": "드라이버 설치 프로그램 패치"
+    },
+    "audio_core": {
+      "name": "오디오 코어",
+      "desc": "핵심 오디오 지원 (WASAPI/MMCSS)"
+    },
+    "media_player": {
+      "name": "Windows Media Player",
+      "desc": "Windows Media Player"
+    },
+    "bitlocker": {
+      "name": "BitLocker",
+      "desc": "BitLocker 디스크 암호화 지원"
+    },
+    "cred_dialog": {
+      "name": "자격 증명 대화 상자",
+      "desc": "자격 증명 대화 상자 (UAC 프롬프트)"
+    },
+    "dwm": {
+      "name": "DWM (데스크톱 창 관리자)",
+      "desc": "데스크톱 창 관리자 (Aero 효과)"
+    },
+    "devices_bluetooth": {
+      "name": "블루투스 지원",
+      "desc": "블루투스 장치 지원"
+    },
+    "devices_camera": {
+      "name": "카메라 지원",
+      "desc": "카메라 장치 지원"
+    },
+    "devices_dsmsvc": {
+      "name": "DSM 서비스",
+      "desc": "장치 설정 관리자 서비스"
+    },
+    "devices_printer": {
+      "name": "프린터 지원",
+      "desc": "프린터 및 스캐너 지원"
+    },
+    "ime_zhcn": {
+      "name": "IME 중국어(간체)",
+      "desc": "간체 중국어 입력 방식 (MS 병음/오표 등)"
+    },
+    "ime_zhtw": {
+      "name": "IME 중국어(번체)",
+      "desc": "번체 중국어 입력 방식"
+    },
+    "ime_ja": {
+      "name": "IME 일본어",
+      "desc": "일본어 입력 방식"
+    },
+    "ime_ko": {
+      "name": "IME 한국어",
+      "desc": "한국어 입력 방식"
+    },
+    "ie_browser": {
+      "name": "Internet Explorer",
+      "desc": "IE 웹 브라우저"
+    },
+    "mmc": {
+      "name": "MMC 스냅인",
+      "desc": "Microsoft 관리 콘솔 (디스크 관리 등)"
+    },
+    "msi": {
+      "name": "MSI 설치 프로그램",
+      "desc": "Windows Installer 서비스"
+    },
+    "mtp_support": {
+      "name": "MTP 지원",
+      "desc": "MTP 장치 지원 (Android 폰 연결)"
+    },
+    "netfx": {
+      "name": ".NET Framework",
+      "desc": ".NET Framework 3.5 런타임"
+    },
+    "remote_desktop": {
+      "name": "원격 데스크톱",
+      "desc": "원격 데스크톱 (RDP) 지원"
+    },
+    "search": {
+      "name": "Windows 검색",
+      "desc": "Windows 인덱싱 서비스"
+    },
+    "syswow64_basic": {
+      "name": "SysWOW64 기본",
+      "desc": "WoW64 32비트 호환 계층 기본"
+    },
+    "vcruntime": {
+      "name": "VC++ 런타임",
+      "desc": "Visual C++ 런타임 라이브러리"
+    },
+    "acc_notepad": {
+      "name": "메모장",
+      "desc": "텍스트 편집기"
+    },
+    "acc_mspaint": {
+      "name": "그림판",
+      "desc": "그리기 도구"
+    },
+    "acc_snippingtool": {
+      "name": "잘라내기 도구",
+      "desc": "스크린샷 도구"
+    },
+    "acc_winphoto": {
+      "name": "사진 보기",
+      "desc": "Windows 사진 보기"
+    },
+    "acc_accessibility": {
+      "name": "접근성",
+      "desc": "접근성 지원"
+    },
+    "acc_taskmgr": {
+      "name": "작업 관리자",
+      "desc": "프로세스 및 성능 모니터"
+    },
+    "acc_regedit": {
+      "name": "레지스트리 편집기",
+      "desc": "레지스트리 관리 도구"
+    },
+    "rt_appcompat": {
+      "name": "앱 호환성",
+      "desc": "애플리케이션 호환성 레이어"
+    },
+    "rt_arm64_support": {
+      "name": "ARM64 호환",
+      "desc": "ARM64 아키텍처 x86_64 호환 레이어"
+    },
+    "rt_compatibility": {
+      "name": "호환 모드",
+      "desc": "호환 모드"
+    },
+    "rt_directx": {
+      "name": "DirectX",
+      "desc": "DirectX 런타임"
+    },
+    "rt_speech_onecore": {
+      "name": "Speech OneCore",
+      "desc": "음성 인식 런타임"
+    },
+    "rt_syswow_sapi": {
+      "name": "SysWOW64 SAPI",
+      "desc": "WoW64 SAPI 지원"
+    },
+    "uwp_taskbar": {
+      "name": "UWP 작업 표시줄",
+      "desc": "UWP 작업 표시줄 설정 (검색 숨김 등)"
+    },
+    "uwp_startmenu": {
+      "name": "UWP 시작 메뉴",
+      "desc": "UWP 시작 메뉴"
+    },
+    "uwp_settings": {
+      "name": "UWP 설정",
+      "desc": "UWP 설정 앱"
+    },
+    "uwp_ime": {
+      "name": "UWP IME",
+      "desc": "UWP 입력 패널"
+    },
+    "uwp_taskmgr": {
+      "name": "UWP 작업 관리자",
+      "desc": "UWP 작업 관리자"
+    },
+    "uwp_appsrvs": {
+      "name": "UWP 앱 서비스",
+      "desc": "UWP 애플리케이션 서비스 프레임워크"
+    },
+    "uwp_appxapps": {
+      "name": "UWP 사전 설치 앱",
+      "desc": "사전 설치 UWP 앱"
+    },
+    "drv_system": {
+      "name": "시스템 드라이버",
+      "desc": "시스템 드라이버 (저장/디스플레이/오디오 등)"
+    },
+    "app_7zip": {
+      "name": "7-Zip",
+      "desc": "7-Zip 압축 도구"
+    },
+    "app_explorerpp": {
+      "name": "Explorer++",
+      "desc": "확장 파일 탐색기"
+    },
+    "app_defraggler": {
+      "name": "Defraggler",
+      "desc": "디스크 조각 모음 도구"
+    },
+    "app_imdisk": {
+      "name": "ImDisk",
+      "desc": "가상 디스크 도구"
+    },
+    "app_hotswap": {
+      "name": "HotSwap!",
+      "desc": "하드 디스크 핫 스왑 도구"
+    },
+    "app_penetwork": {
+      "name": "PENetwork",
+      "desc": "PE 네트워크 관리 도구"
+    },
+    "app_yong_ime": {
+      "name": "Yong IME",
+      "desc": "Yong 입력 방식 (중국어)"
+    },
+    "app_chrome": {
+      "name": "Chrome 브라우저",
+      "desc": "Google Chrome 브라우저"
+    },
+    "mat_office2007": {
+      "name": "Office 2007",
+      "desc": "Microsoft Office 2007"
+    },
+    "mat_potplayer": {
+      "name": "PotPlayer",
+      "desc": "PotPlayer 동영상 플레이어"
+    },
+    "mat_dismpp": {
+      "name": "Dism++",
+      "desc": "Dism++ 시스템 이미지 도구"
+    },
+    "mat_everything": {
+      "name": "Everything",
+      "desc": "Everything 파일 검색"
+    },
+    "mat_sumatrapdf": {
+      "name": "SumatraPDF",
+      "desc": "SumatraPDF PDF 리더"
+    },
+    "mat_winntsetup": {
+      "name": "WinNTSetup",
+      "desc": "WinNTSetup 시스템 설치 도구"
+    },
+    "mat_mpcbe": {
+      "name": "MPC-BE",
+      "desc": "MPC-BE 미디어 플레이어"
+    },
+    "mat_libreoffice": {
+      "name": "LibreOffice",
+      "desc": "LibreOffice 오피스 스위트"
+    },
+    "build_iso": {
+      "name": "ISO 생성",
+      "desc": "부팅 가능한 ISO 이미지 생성"
+    },
+    "build_usb": {
+      "name": "USB 생성",
+      "desc": "USB 부팅 디스크 만들기"
+    }
+  },
+  "pages": {
+    "source": {
+      "title": "Windows 소스 설정",
+      "adkTitle": "ADK 설정",
+      "pathLabel": "소스 폴더 경로",
+      "pathPlaceholder": "Windows 설치 소스 선택...",
+      "browse": "찾아보기...",
+      "detected": "감지됨: {filename} ({version}, {size})",
+      "version": "버전",
+      "size": "크기",
+      "images": "이미지 수",
+      "bootIndex": "부팅 이미지 인덱스",
+      "image": "이미지 {index}",
+      "adkPathLabel": "ADK 설치 경로",
+      "adkPlaceholder": "자동 감지..."
+    },
+    "component": {
+      "idLabel": "ID",
+      "categoryLabel": "카테고리",
+      "enabled": "활성화됨",
+      "disabled": "비활성화됨",
+      "descTitle": "설명",
+      "infoTitle": "기술 정보",
+      "whatItDoes": "이 구성 요소의 기능",
+      "wimSource": "WimBuilder2 소스"
+    },
+    "build": {
+      "logTitle": "출력 로그",
+      "noLog": "아직 빌드 로그가 없습니다",
+      "logEmptyHint": "빌드를 시작하면 11개 단계의 진행 상황이\n여기에 실시간으로 기록됩니다.",
+      "clear": "지우기",
+      "copy": "복사",
+      "copyAll": "모두 복사"
+    },
+    "logs": {
+      "title": "빌드 로그",
+      "noLog": "사용 가능한 로그가 없습니다."
+    },
+    "test": {
+      "title": "자동화 테스트 스위트",
+      "isoPath": "ISO 경로",
+      "bootIndex": "부트 인덱스",
+      "timeout": "타임아웃(초)",
+      "runBtn": "테스트 실행",
+      "running": "실행 중",
+      "resultsTitle": "테스트 결과",
+      "executing": "마운트된 PE 이미지에 대해 테스트 실행 중...",
+      "logTitle": "테스트 로그"
+    }
+  },
+  "steps": [
+    {
+      "name": "작업 폴더 준비",
+      "desc": "작업 폴더 생성 중..."
+    },
+    {
+      "name": "boot.wim 복사",
+      "desc": "boot.wim 복사 중..."
+    },
+    {
+      "name": "WIM 이미지 탑재",
+      "desc": "이미지 탑재 중..."
+    },
+    {
+      "name": "드라이브 매핑",
+      "desc": "드라이브 매핑 중..."
+    },
+    {
+      "name": "레지스트리 로드",
+      "desc": "레지스트리 로드 중..."
+    },
+    {
+      "name": "패치 적용",
+      "desc": "패치 적용 중..."
+    },
+    {
+      "name": "레지스트리 언로드",
+      "desc": "레지스트리 언로드 중..."
+    },
+    {
+      "name": "로그 정리",
+      "desc": "로그 정리 중..."
+    },
+    {
+      "name": "WIM 이미지 커밋",
+      "desc": "이미지 커밋 중..."
+    },
+    {
+      "name": "최적화 WIM 내보내기",
+      "desc": "WIM 내보내기 중..."
+    },
+    {
+      "name": "부팅 ISO 만들기",
+      "desc": "ISO 생성 중..."
+    }
+  ],
+  "log": {
+    "buildStarted": "=== BanaPE 빌드 시작 ===",
+    "adminRequired": "이미지를 탑재하고 레지스트리 하이브를 읽으려면 관리자 권한이 필요합니다. BanaPE를 관리자 권한으로 다시 시작합니다. Windows 확인 창에서 한 번 허용하세요.",
+    "adminDeclined": "BanaPE를 관리자 권한으로 다시 시작하지 못했습니다: {error}. 빌드는 시작되지 않았습니다.",
+    "adminResumeDetails": "관리자 권한으로 다시 시작했습니다. 마법사 상태를 복원했습니다. 소스: {source}, 출력: {output}, 부트 인덱스: {boot}. 확인한 뒤 빌드 시작을 누르세요.",
+    "adminUnavailable": "복원 파일을 둘 사용자 폴더를 찾지 못해 BanaPE를 다시 시작하지 않았습니다. 관리자 권한으로 실행하세요.",
+    "wimDetected": "WIM 파일이 성공적으로 감지되었습니다",
+    "wimFailed": "WIM 파일 감지 실패",
+    "buildComplete": "빌드가 성공적으로 완료되었습니다!",
+    "logsCopied": "로그가 클립보드에 복사되었습니다",
+    "step": "[단계 {current}/{total}] {name}",
+    "sourceInfo": "소스: {path}",
+    "componentInfo": "{count}개 구성 요소 선택됨",
+    "targetInfo": "대상: {drive} ({type})"
+  },
+  "contentStatus": {
+    "configure": "WinPE 빌드 구성"
+  },
+  "locale": {
+    "followSystem": "시스템 설정 따르기"
+  }
+}

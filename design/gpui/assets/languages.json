@@ -1,0 +1,10 @@
+{
+  "_note": "Language autonyms: each language named in itself. This is data, not copy — an autonym is never translated, so it stays out of i18n and out of the key count. `render.py` serves it as `language.autonym` for the frame's own locale.",
+  "autonyms": {
+    "en": "English",
+    "ja": "日本語",
+    "ko": "한국어",
+    "ru": "Русский",
+    "zh-CN": "简体中文"
+  }
+}

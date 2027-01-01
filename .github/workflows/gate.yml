@@ -1,0 +1,117 @@
+name: gate
+
+# Every push and every pull request runs the two cheap tiers. The jobs are named
+# `gate pre-commit` and `gate pre-push` so branch protection can require exactly
+# those two status checks.
+#
+# NOT AN ENTRY POINT YET: this folder has no git repository and no remote, so
+# nothing here can trigger. The single gate entry stays `python scripts/gate.py`;
+# this file only wraps that same entry, and it becomes active once the repository
+# and its remote exist. Do not add checks here that gate.py does not run.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# One run per ref: a new push cancels the run it supersedes.
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # gate-baseline.md section 1: build output never lands inside the repository.
+  CARGO_TARGET_DIR: ${{ runner.temp }}/banape-gpui-target
+  BANAPE_CARGO_TARGET_DIR: ${{ runner.temp }}/banape-gpui-target
+  CARGO_TERM_COLOR: never
+
+jobs:
+  pre-commit:
+    name: gate pre-commit
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the toolchain pinned in rust-toolchain.toml
+        shell: pwsh
+        run: |
+          rustup show active-toolchain
+          rustup component add rustfmt clippy
+
+      - name: Cache cargo registry and build output
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ${{ runner.temp }}/banape-gpui-target
+          key: cargo-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}-${{ hashFiles('rust-toolchain.toml') }}
+          restore-keys: |
+            cargo-${{ runner.os }}-
+
+      - name: Gate
+        shell: pwsh
+        run: >-
+          python scripts/gate.py
+          --level pre-commit
+          --timeout-scale 2
+          --fail-on-skip
+          --json-out gate-pre-commit.json
+
+      - name: Upload gate result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-pre-commit
+          path: gate-pre-commit.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  pre-push:
+    name: gate pre-push
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the toolchain pinned in rust-toolchain.toml
+        shell: pwsh
+        run: |
+          rustup show active-toolchain
+          rustup component add rustfmt clippy
+
+      - name: Cache cargo registry and build output
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ${{ runner.temp }}/banape-gpui-target
+          key: cargo-build-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}-${{ hashFiles('rust-toolchain.toml') }}
+          restore-keys: |
+            cargo-build-${{ runner.os }}-
+
+      - name: Gate
+        shell: pwsh
+        run: >-
+          python scripts/gate.py
+          --level pre-push
+          --timeout-scale 2
+          --fail-on-skip
+          --json-out gate-pre-push.json
+
+      - name: Upload gate result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-pre-push
+          path: gate-pre-push.json
+          if-no-files-found: warn
+          retention-days: 7

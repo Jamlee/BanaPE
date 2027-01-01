@@ -1,0 +1,497 @@
+[
+ {
+  "png": "v15-a02-hover.png",
+  "shell": "a02-hover.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "b4e27678e1d0",
+  "shell_sha256_12": "7c21af79c01f"
+ },
+ {
+  "png": "v15-a03-source.png",
+  "shell": "a03-source.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "9b27147db5fe",
+  "shell_sha256_12": "436102578d5b"
+ },
+ {
+  "png": "v15-a04-error.png",
+  "shell": "a04-error.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "ab7d23e06e88",
+  "shell_sha256_12": "b6463e316295"
+ },
+ {
+  "png": "v15-a05-plans.png",
+  "shell": "a05-plans.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "09bb54285261",
+  "shell_sha256_12": "9e3afc5a2448"
+ },
+ {
+  "png": "v15-a06-custom.png",
+  "shell": "a06-custom.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "731aa5c99aea",
+  "shell_sha256_12": "46c0fd43d339"
+ },
+ {
+  "png": "v15-a07-tree.png",
+  "shell": "a07-tree.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "f7fdfdf6071c",
+  "shell_sha256_12": "a016b78920e7"
+ },
+ {
+  "png": "v15-a08-review.png",
+  "shell": "a08-review.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "2bfece72b14e",
+  "shell_sha256_12": "20a77f37dca7"
+ },
+ {
+  "png": "v15-a09-ready.png",
+  "shell": "a09-ready.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "a65e79ffd505",
+  "shell_sha256_12": "348b36478fbc"
+ },
+ {
+  "png": "v15-a10-building.png",
+  "shell": "a10-building.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "39afd4a75fb5",
+  "shell_sha256_12": "3a1a214eef99"
+ },
+ {
+  "png": "v15-a11-done.png",
+  "shell": "a11-done.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "021e476fdcb6",
+  "shell_sha256_12": "50c4a48df96d"
+ },
+ {
+  "png": "v15-a12-settings.png",
+  "shell": "a12-settings.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "bdd23bf1238e",
+  "shell_sha256_12": "13f3555f3d70"
+ },
+ {
+  "png": "v15-a13-test.png",
+  "shell": "a13-test.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "11c99de2140a",
+  "shell_sha256_12": "64e42021ceb3"
+ },
+ {
+  "png": "v15-a14-about.png",
+  "shell": "a14-about.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "b99a0a594e84",
+  "shell_sha256_12": "46b8226d8df2"
+ },
+ {
+  "png": "v15-b01-empty.png",
+  "shell": "b01-empty.html",
+  "locale": "zh-CN",
+  "viewport": [
+   800,
+   600
+  ],
+  "shell_sha256_12_stage1": "94e44f3d7b28",
+  "shell_sha256_12": "924df6a54aaa"
+ },
+ {
+  "png": "v15-b02-tree.png",
+  "shell": "b02-tree.html",
+  "locale": "zh-CN",
+  "viewport": [
+   800,
+   600
+  ],
+  "shell_sha256_12_stage1": "9a2078676c53",
+  "shell_sha256_12": "70f6c91fca3b"
+ },
+ {
+  "png": "v15-b03-review.png",
+  "shell": "b03-review.html",
+  "locale": "zh-CN",
+  "viewport": [
+   800,
+   600
+  ],
+  "shell_sha256_12_stage1": "d602d06b3b23",
+  "shell_sha256_12": "f82f034eee80"
+ },
+ {
+  "png": "v15-b04-building.png",
+  "shell": "b04-building.html",
+  "locale": "zh-CN",
+  "viewport": [
+   800,
+   600
+  ],
+  "shell_sha256_12_stage1": "7d785887d389",
+  "shell_sha256_12": "a8ceb78caef5"
+ },
+ {
+  "png": "v15-b05-settings.png",
+  "shell": "b05-settings.html",
+  "locale": "zh-CN",
+  "viewport": [
+   800,
+   600
+  ],
+  "shell_sha256_12_stage1": "97dc7fb5c33b",
+  "shell_sha256_12": "4aa38b7fd79f"
+ },
+ {
+  "png": "v15-build-steps.png",
+  "shell": "build-steps.html",
+  "locale": "zh-CN",
+  "viewport": [
+   672,
+   520
+  ],
+  "shell_sha256_12_stage1": "10f60971e89a",
+  "shell_sha256_12": "53df80524b39"
+ },
+ {
+  "png": "v15-c01-plans-en.png",
+  "shell": "c01-plans-en.html",
+  "locale": "en",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "4097fd648732",
+  "shell_sha256_12": "cd6c403396de"
+ },
+ {
+  "png": "v15-c02-plans-zh-CN.png",
+  "shell": "c02-plans-zh-CN.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "8107b843f613",
+  "shell_sha256_12": "9e3afc5a2448"
+ },
+ {
+  "png": "v15-c03-plans-ja.png",
+  "shell": "c03-plans-ja.html",
+  "locale": "ja",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "99ff72d883d7",
+  "shell_sha256_12": "5345b957e456"
+ },
+ {
+  "png": "v15-c04-plans-ko.png",
+  "shell": "c04-plans-ko.html",
+  "locale": "ko",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "d310c19c4bf8",
+  "shell_sha256_12": "60505b0f7cad"
+ },
+ {
+  "png": "v15-c05-plans-ru.png",
+  "shell": "c05-plans-ru.html",
+  "locale": "ru",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "357cd41221d0",
+  "shell_sha256_12": "abe9d0c6fe3e"
+ },
+ {
+  "png": "v15-c06-tree-en.png",
+  "shell": "c06-tree-en.html",
+  "locale": "en",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "e6981aada6a2",
+  "shell_sha256_12": "3692920bb750"
+ },
+ {
+  "png": "v15-c07-tree-zh-CN.png",
+  "shell": "c07-tree-zh-CN.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "65271dfb6a18",
+  "shell_sha256_12": "21c4ea82ae49"
+ },
+ {
+  "png": "v15-c08-tree-ja.png",
+  "shell": "c08-tree-ja.html",
+  "locale": "ja",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "017fd508537a",
+  "shell_sha256_12": "39243d5889b5"
+ },
+ {
+  "png": "v15-c09-tree-ko.png",
+  "shell": "c09-tree-ko.html",
+  "locale": "ko",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "47aaf3e4e700",
+  "shell_sha256_12": "415724077dab"
+ },
+ {
+  "png": "v15-c10-tree-ru.png",
+  "shell": "c10-tree-ru.html",
+  "locale": "ru",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "937928c065b7",
+  "shell_sha256_12": "0b89c1f6e5d8"
+ },
+ {
+  "png": "v15-c11-build-en.png",
+  "shell": "c11-build-en.html",
+  "locale": "en",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "77b8f947a956",
+  "shell_sha256_12": "8031bdb71bda"
+ },
+ {
+  "png": "v15-c12-build-zh-CN.png",
+  "shell": "c12-build-zh-CN.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "0a8e4f83f21b",
+  "shell_sha256_12": "3eee0e2ab669"
+ },
+ {
+  "png": "v15-c13-build-ja.png",
+  "shell": "c13-build-ja.html",
+  "locale": "ja",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "571bfbac917a",
+  "shell_sha256_12": "6b156d998fb7"
+ },
+ {
+  "png": "v15-c14-build-ko.png",
+  "shell": "c14-build-ko.html",
+  "locale": "ko",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "f58029a802e2",
+  "shell_sha256_12": "715732587a2a"
+ },
+ {
+  "png": "v15-c15-build-ru.png",
+  "shell": "c15-build-ru.html",
+  "locale": "ru",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "1d35a4fd8a7b",
+  "shell_sha256_12": "f7f4a6d87234"
+ },
+ {
+  "png": "v15-c16-build-done-en.png",
+  "shell": "c16-build-done-en.html",
+  "locale": "en",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "fc8e3c588bc6",
+  "shell_sha256_12": "04cd5f761c65"
+ },
+ {
+  "png": "v15-c17-build-done-zh-CN.png",
+  "shell": "c17-build-done-zh-CN.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "d848e60741b0",
+  "shell_sha256_12": "9bebc0ad1051"
+ },
+ {
+  "png": "v15-c18-build-done-ja.png",
+  "shell": "c18-build-done-ja.html",
+  "locale": "ja",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "f39b392ae032",
+  "shell_sha256_12": "8882449a65b4"
+ },
+ {
+  "png": "v15-c19-build-done-ko.png",
+  "shell": "c19-build-done-ko.html",
+  "locale": "ko",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "8576e5837be6",
+  "shell_sha256_12": "6a506fadf66e"
+ },
+ {
+  "png": "v15-c20-build-done-ru.png",
+  "shell": "c20-build-done-ru.html",
+  "locale": "ru",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "ee0d1b381796",
+  "shell_sha256_12": "fef0c786bb11"
+ },
+ {
+  "png": "v15-c21-settings-en.png",
+  "shell": "c21-settings-en.html",
+  "locale": "en",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "edead7e48ac3",
+  "shell_sha256_12": "8af1ce1b3fc1"
+ },
+ {
+  "png": "v15-c22-settings-zh-CN.png",
+  "shell": "c22-settings-zh-CN.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "dc3738d80e4b",
+  "shell_sha256_12": "13f3555f3d70"
+ },
+ {
+  "png": "v15-c23-settings-ja.png",
+  "shell": "c23-settings-ja.html",
+  "locale": "ja",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "967ee5aec428",
+  "shell_sha256_12": "fa79fce84b4d"
+ },
+ {
+  "png": "v15-c24-settings-ko.png",
+  "shell": "c24-settings-ko.html",
+  "locale": "ko",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "adb4bf966155",
+  "shell_sha256_12": "f9735838d22e"
+ },
+ {
+  "png": "v15-c25-settings-ru.png",
+  "shell": "c25-settings-ru.html",
+  "locale": "ru",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "871b507748bb",
+  "shell_sha256_12": "8af1ce1b3fc1"
+ },
+ {
+  "png": "v15-empty-a01.png",
+  "shell": "empty-a01.html",
+  "locale": "zh-CN",
+  "viewport": [
+   1120,
+   740
+  ],
+  "shell_sha256_12_stage1": "ec925192eb0c",
+  "shell_sha256_12": "52de64038ee0"
+ }
+]

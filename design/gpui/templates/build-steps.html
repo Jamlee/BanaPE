@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root{
+  --bg:#f1eee9; --bg-rail:#faf8f4; --surface:#ffffff;
+  --ink:#1e1b16; --ink-2:#5a5449; --muted:#6e685c;
+  --line:rgba(47,36,20,.09); --line-soft:rgba(47,36,20,.06);
+  --accent:#2350c8; --accent-soft:#eef2fd; --on-accent:#ffffff;
+  --nav-current-hint:#dbe4fb; --success:#1c7a52; --success-border:#b8e0cc;
+  --error:#c0392b; --error-bg:#fdedea; --error-border:#f3c6c0;
+  --font-sans:"Segoe UI Variable Text","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+  --font-serif:"Noto Serif SC",Georgia,"Times New Roman",serif;
+  --shadow-card:0 1px 2px rgba(60,45,25,.05), 0 10px 24px -14px rgba(60,45,25,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:884px;background:var(--bg);font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{padding:24px}
+/* card 628 wide per assets/v14 measurements: (628 - 44) / 4 = 146 per column */
+.card{width:628px;background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--shadow-card);padding:16px 22px 14px;display:flex;flex-direction:column;gap:12px}
+.progress-top{display:flex;align-items:center;gap:18px}
+.dial{position:relative;width:116px;height:116px;flex:none}
+.dial svg{display:block}
+.dial-center{position:absolute;inset:0;display:grid;place-items:center}
+.dial-readout{display:flex;align-items:baseline;gap:3px}
+.dial-num{font-family:var(--font-serif);font-size:40px;font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.dial-unit{font-size:13px;color:var(--muted)}
+.progress-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.progress-copy .current{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.progress-copy .current .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.progress-copy .note{font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px;column-gap:0;padding-top:12px;border-top:1px solid var(--line-soft)}
+.cell{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:2px 12px 0 0;border-right:1px solid var(--line-soft);min-width:0}
+.cell.end{border-right:0;padding-right:0}
+.mark{width:24px;height:24px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.mark.pending{border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:600}
+.mark.done{background:var(--surface);border:1px solid var(--success-border);color:var(--success)}
+.mark.active{border:0}
+.mark.failed{background:var(--error-bg);border:1px solid var(--error-border);color:var(--error)}
+.name{font-size:12.5px;font-weight:600;line-height:1.3;white-space:normal;max-width:100%}
+.cell.active-cell .name{color:var(--accent)}
+.spinner{width:24px;height:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="progress-top">
+      <div class="dial">
+        <svg width="116" height="116" viewBox="0 0 116 116">
+          <circle cx="58" cy="58" r="52" fill="none" stroke="rgba(47,36,20,.06)" stroke-width="7"/>
+          <circle cx="58" cy="58" r="52" fill="none" stroke="#2350c8" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="16.34 326.7" transform="rotate(-90 58 58)"/>
+        </svg>
+        <div class="dial-center"><div class="dial-readout"><span class="dial-num">5</span><span class="dial-unit">%</span></div></div>
+      </div>
+      <div class="progress-copy">
+        <div class="current"><span class="dot"></span><span>@@steps[2].desc@@</span></div>
+        <div class="note">@@wizard.buildPhase|3|11@@</div>
+      </div>
+    </div>
+
+    <div class="steps">
+      <!-- rows are 4 / 4 / 3; cells 4, 8 and 11 end their row, so they drop the right hairline -->
+      <div class="cell"><span class="mark done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="name">@@steps[0].name@@</span></div>
+      <div class="cell"><span class="mark done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="name">@@steps[1].name@@</span></div>
+      <div class="cell active-cell"><span class="mark active"><svg class="spinner" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(47,36,20,.09)" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#2350c8" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="name">@@steps[2].name@@</span></div>
+      <div class="cell end"><span class="mark pending">4</span><span class="name">@@steps[3].name@@</span></div>
+
+      <div class="cell"><span class="mark pending">5</span><span class="name">@@steps[4].name@@</span></div>
+      <div class="cell"><span class="mark pending">6</span><span class="name">@@steps[5].name@@</span></div>
+      <div class="cell"><span class="mark pending">7</span><span class="name">@@steps[6].name@@</span></div>
+      <div class="cell end"><span class="mark pending">8</span><span class="name">@@steps[7].name@@</span></div>
+
+      <div class="cell"><span class="mark pending">9</span><span class="name">@@steps[8].name@@</span></div>
+      <div class="cell"><span class="mark pending">10</span><span class="name">@@steps[9].name@@</span></div>
+      <div class="cell end"><span class="mark pending">11</span><span class="name">@@steps[10].name@@</span></div>
+    </div>
+  </div>
+
+  </div>
+</div>
+</body>
+</html>

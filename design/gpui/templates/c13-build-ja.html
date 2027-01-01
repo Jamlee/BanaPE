@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root{
+  --bg:#f1eee9; --bg-rail:#faf8f4; --surface:#ffffff; --surface-2:#f6f3ee;
+  --ink:#1e1b16; --ink-2:#5a5449; --muted:#6e685c;
+  --line:rgba(47,36,20,.09); --line-soft:rgba(47,36,20,.06); --line-strong:rgba(47,36,20,.15);
+  --surface-drop:#fcfbf8; --accent:#2350c8; --accent-strong:#1b43ac; --accent-soft:#eef2fd; --accent-border:#c3cff5;
+  --success:#1c7a52;
+  --field-inset:#f8f6f1;
+  --line-strong:rgba(47,36,20,.16);
+  --on-accent:#ffffff; --chapter-ink:#c7b49b; --caption-hover:#ece7de;
+  --font-sans:"Segoe UI Variable Text","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+  --font-display:"Segoe UI Variable Display","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+  --font-serif:"Noto Serif SC",Georgia,"Times New Roman",serif;
+  --font-mono:"Cascadia Mono","Cascadia Code",Consolas,monospace;
+  --shadow-card:0 1px 2px rgba(60,45,25,.05), 0 10px 24px -14px rgba(60,45,25,.16);
+  --shadow-dock:0 1px 2px rgba(60,45,25,.06), 0 18px 36px -20px rgba(60,45,25,.3);
+  --shadow-btn:0 1px 2px rgba(22,49,130,.3), 0 6px 14px -8px rgba(35,80,200,.5), inset 0 1px 0 rgba(255,255,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1120px;height:740px;overflow:hidden}
+body{background:var(--bg);font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+svg{display:block}
+
+/* ---- title bar 48 ---- */
+.titlebar{height:48px;flex:none;display:flex;align-items:center;padding-left:24px;position:relative;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.brand-name{font-family:var(--font-serif);font-size:16px;font-weight:700;letter-spacing:.012em}
+.brand-rule{width:1px;height:16px;background:var(--line);margin:0 2px}
+
+.brand-product{font-size:12.5px;font-weight:500;color:var(--muted)}
+
+.brand-version{font-family:var(--font-mono);font-size:10.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;line-height:1.4}
+.folio{position:absolute;left:50%;top:0;height:48px;transform:translateX(-50%);display:flex;align-items:center;gap:10px}
+.folio .rule{width:18px;height:1px;background:var(--line-strong)}
+.folio .text{font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--ink-2);display:flex;gap:8px;align-items:baseline}
+.folio .step{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.titlebar-right{margin-left:auto;display:flex;align-items:center}
+.locale{height:32px;display:flex;align-items:center;gap:7px;padding:0 12px;margin-right:10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink)}
+.locale svg{color:var(--muted)}
+.winbtns{display:flex;align-items:stretch;height:47px}
+.winbtn{width:46px;display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+
+/* ---- body: rail + workspace ---- */
+.body{flex:1;display:flex;min-height:0}
+.rail{width:92px;flex:none;background:var(--bg-rail);border-right:1px solid var(--line);padding:16px 8px 14px;display:flex;flex-direction:column;align-items:stretch}
+.rail-head{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted);padding:0 8px 12px}
+.rail-step{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:74px;margin-left:0;padding-left:18px;border-radius:0;color:var(--muted)}
+.rail-step .no{font-family:var(--font-serif);font-size:25px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.rail-step.done{color:#187a50}
+.rail-step.done .no{display:flex;height:25px;align-items:center}
+.rail-step .nm{font-size:12px;font-weight:400;line-height:1.3}
+/* SPEC 8-1: light fill, 3px left bar, bleeds to the rail hairline, square right corners */
+.rail-step.current{background:var(--accent-soft);color:var(--accent);border-radius:14px 0 0 14px;margin-right:-8px}
+.rail-step.current .no{font-weight:700}
+.rail-step.current::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:14px 0 0 14px}
+.rail-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rail-foot .entry{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:10.5px;width:76px;padding:8px 0;border-radius:10px}
+
+/* ---- workspace + spread ---- */
+.workspace{flex:1;position:relative;min-width:0}
+/* measured from assets/v14/1-empty.png: content 127..1088 = 962 wide, left column 309, gap 25, card 628 */
+.spread{width:962px;height:572px;margin-left:35px;display:grid;grid-template-columns:309px 628px;column-gap:25px;padding-top:42px;align-items:stretch}
+.masthead{display:flex;flex-direction:column;min-height:0}
+.eyebrow{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.eyebrow::before{content:"";width:14px;height:2px;background:var(--accent);flex:none}
+h1{margin-top:16px;font-family:var(--font-serif);font-size:40px;font-weight:600;line-height:1.22;letter-spacing:.002em}
+.lede{margin-top:14px;font-size:13.5px;line-height:1.6;color:var(--ink-2);max-width:262px}
+.chapter{margin-top:auto;margin-bottom:-18px;display:flex;flex-direction:column;gap:6px}
+.chapter .cap{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--muted)}
+
+.chapter .cap::before{content:"";width:5px;height:5px;background:var(--accent)}
+/* SPEC 3.3 SPREAD_CHAPTER_NO: clamp(132, 16.5vw, 196) -> 185 at 1120 wide */
+.chapter .no{font-family:var(--font-serif);font-size:185px;font-weight:700;line-height:.8;letter-spacing:-.045em;color:var(--chapter-ink)}
+
+/* ---- empty drop card ---- */
+.drop{align-self:center;background:var(--surface-drop);border:1px dashed var(--accent-border);border-radius:16px;box-shadow:var(--shadow-card);height:368px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0 40px}
+.drop .glyph{width:62px;height:62px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-btn)}
+.drop h2{margin-top:24px;font-family:var(--font-serif);font-size:21px;font-weight:600;line-height:1.35;letter-spacing:.01em}
+.drop p{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--muted);max-width:470px;text-align:center}
+.drop .btn{margin-top:24px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 20px;border-radius:12px;font-size:13.5px;font-weight:600;letter-spacing:.005em}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-btn);min-width:138px}
+.btn-ghost{height:40px;padding:0 13px;color:var(--muted);font-weight:600;opacity:.45}
+
+/* ---- command bar: x 108..1104, y 662..726 ---- */
+.cmdbar{position:absolute;left:16px;right:16px;bottom:14px;height:64px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow-dock);display:flex;align-items:center;padding:0 14px}
+.status{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.status .dot{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
+.cmd-hint{font-size:12.5px;font-weight:500;color:var(--muted);margin-right:10px}
+
+.cmd-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+
+/* ---- A09-A11 build page ---- */
+.stack{width:628px;display:flex;flex-direction:column;gap:16px;align-self:center;margin-top:-18px}
+.build-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--shadow-card);padding:14px 15px 2px;display:flex;flex-direction:column}
+.progress-top{display:flex;align-items:center;gap:16px}
+.dial{position:relative;width:116px;height:116px;flex:none}
+.dial svg{display:block}
+.dial-center{position:absolute;inset:0;display:grid;place-items:center}
+.dial-readout{display:flex;align-items:baseline;gap:3px}
+.dial-num{font-family:var(--font-serif);font-size:40px;font-weight:600;line-height:1;letter-spacing:-.03em}
+.dial-unit{font-size:13px;color:var(--muted)}
+.dial-word{font-family:var(--font-serif);font-size:20px;font-weight:600;letter-spacing:.02em}
+.progress-copy{display:flex;flex-direction:column;gap:6px;min-width:0}
+.progress-copy .current{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.progress-copy .current .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.progress-copy .current .dot.idle{background:var(--line-strong)}
+.progress-copy .note{font-size:13px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:8px;padding-top:0;border-top:1px solid var(--line-soft)}
+.cell{display:flex;flex-direction:column;gap:2px;height:60px;padding:0 12px 0 0;border-right:1px solid var(--line-soft);min-width:0}
+.cell.end{border-right:0;padding-right:0}
+.cell.row1,.cell.row2{border-bottom:1px solid var(--line-soft)}
+.mark{width:18px;height:18px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.mark.pending{border:1px solid var(--line);color:var(--muted);font-size:10.5px;font-weight:600}
+.mark.done{background:var(--surface);border:1px solid var(--success-border);color:var(--success)}
+.mark.active{border:0}
+.mark.active .spin{width:18px;height:18px}
+.name{font-size:12.5px;font-weight:600;line-height:1.3;white-space:normal}
+.cell.active-cell .name{color:var(--accent)}
+.log-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:16px;box-shadow:var(--shadow-card);padding:6px 0 0}
+.log-head{height:44px;display:flex;align-items:center;padding:0 20px;font-size:13.5px;font-weight:700}
+.log-acts{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:12px;color:var(--muted)}
+.log-acts .act{display:flex;align-items:center;gap:5px}
+.log-inset{margin:0 20px 18px;height:158px;background:var(--field-inset);border:1px solid var(--line-soft);border-radius:12px;position:relative;overflow:hidden}
+.log-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.log-empty .ico{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+.log-empty .t{font-size:13.5px;font-weight:600}
+.log-empty .d{font-size:12px;color:var(--muted);line-height:1.5}
+.log-lines{padding:10px 16px 8px;display:flex;flex-direction:column;gap:0}
+.log-lines .ln{font-family:var(--font-mono);font-size:11.5px;line-height:20px;color:var(--ink-2);white-space:nowrap}
+.log-lines .ln .ts{color:var(--muted);margin-right:8px}
+.scrollbar{position:absolute;right:3px;top:10px;width:5px;border-radius:3px;background:rgba(47,36,20,.18)}
+/* done state: the progress card turns solid cobalt */
+.build-card.done{background:var(--accent);border-color:transparent;color:#ffffff}
+.build-card.done .dial-unit{color:rgba(255,255,255,.75)}
+.build-card.done .progress-copy .note{color:rgba(255,255,255,.78)}
+.build-card.done .progress-copy .current .dot{background:#ffffff}
+.build-card.done .steps{border-top-color:rgba(255,255,255,.24)}
+.build-card.done .cell{border-right-color:rgba(255,255,255,.2)}
+.build-card.done .cell.row1,.build-card.done .cell.row2{border-bottom-color:rgba(255,255,255,.2)}
+.build-card.done .mark.done{background:#ffffff;border-color:#ffffff;color:var(--accent)}
+.build-card.done .name{color:#ffffff}
+.spin{animation:none}
+.btn-ghost.enabled{opacity:1;color:var(--ink-2)}
+.btn-primary.off{opacity:.45}
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <div class="brand">
+    <span class="brand-mark">B</span>
+    <span class="brand-name">@@app.name@@</span>
+    <span class="brand-version">v0.1.0</span><span class="brand-rule"></span><span class="brand-product">@@app.subtitle@@</span>
+  </div>
+  <div class="folio">
+    <span class="rule"></span>
+    <span class="text"><span class="step">04 / 04</span>@@wizard.stepBuild@@</span>
+    <span class="rule"></span>
+  </div>
+  <div class="titlebar-right">
+    <div class="locale">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+      @@language.autonym@@
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="winbtns">
+      <span class="winbtn"><svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/></svg></span>
+      <span class="winbtn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/></svg></span>
+      <span class="winbtn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+  <div class="rail">
+    <div class="rail-head">@@wizard.workflow@@</div>
+    <div class="rail-step done"><span class="no"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="nm">@@status.source@@</span></div>
+    <div class="rail-step done"><span class="no"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="nm">@@wizard.stepComponents@@</span></div>
+    <div class="rail-step done"><span class="no"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="nm">@@wizard.stepOutput@@</span></div>
+    <div class="rail-step current"><span class="no">4</span><span class="nm">@@wizard.stepBuild@@</span></div>
+    <div class="rail-foot">
+      <div class="entry">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></svg>
+        @@toolbar.settings@@
+      </div>
+      <div class="entry">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg>
+        @@toolbar.about@@
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="spread">
+      <div class="masthead">
+        <div class="eyebrow">@@wizard.stepOf|4|4@@</div>
+        <h1>@@wizard.stepBuild@@</h1>
+        <p class="lede">@@wizard.buildDescRunning@@</p>
+        <div class="chapter">
+          <div class="cap">CHAPTER</div>
+          <div class="no">04</div>
+        </div>
+      </div>
+
+      <div class="stack">
+      <div class="build-card">
+        <div class="progress-top">
+          <div class="dial"><svg width="116" height="116" viewBox="0 0 116 116"><circle cx="58" cy="58" r="52" fill="none" stroke="rgba(47,36,20,.06)" stroke-width="7"/><circle cx="58" cy="58" r="52" fill="none" stroke="#2350c8" stroke-width="7" stroke-linecap="round" stroke-dasharray="42.47 327.73" transform="rotate(-90 58 58)"/></svg><div class="dial-center"><div class="dial-readout"><span class="dial-num">13</span><span class="dial-unit">%</span></div></div></div>
+          <div class="progress-copy">
+            <div class="current"><span class="dot "></span><span>@@steps[2].desc@@</span></div>
+            <div class="note">@@wizard.buildPhase|3|11@@</div>
+          </div>
+        </div>
+        <div class="steps">
+        <div class="cell row1"><span class="mark done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="name">@@steps[0].name@@</span></div>
+        <div class="cell row1"><span class="mark done"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="name">@@steps[1].name@@</span></div>
+        <div class="cell row1 active-cell"><span class="mark active"><svg class="spin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="rgba(47,36,20,.09)" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 9 9" fill="none" stroke="#2350c8" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="name">@@steps[2].name@@</span></div>
+        <div class="cell row1 end"><span class="mark pending">4</span><span class="name">@@steps[3].name@@</span></div>
+        <div class="cell row2"><span class="mark pending">5</span><span class="name">@@steps[4].name@@</span></div>
+        <div class="cell row2"><span class="mark pending">6</span><span class="name">@@steps[5].name@@</span></div>
+        <div class="cell row2"><span class="mark pending">7</span><span class="name">@@steps[6].name@@</span></div>
+        <div class="cell row2 end"><span class="mark pending">8</span><span class="name">@@steps[7].name@@</span></div>
+        <div class="cell"><span class="mark pending">9</span><span class="name">@@steps[8].name@@</span></div>
+        <div class="cell"><span class="mark pending">10</span><span class="name">@@steps[9].name@@</span></div>
+        <div class="cell end"><span class="mark pending">11</span><span class="name">@@steps[10].name@@</span></div>
+        </div>
+      </div>
+      <div class="log-card">
+        <div class="log-head">@@pages.build.logTitle@@<div class="log-acts"><span class="act">@@pages.build.copy@@</span><span class="act">@@pages.build.clear@@</span></div></div>
+        <div class="log-inset">
+        <div class="log-lines">
+          <div class="ln"><span class="ts">09:26:10</span>@@engineLog.1c757460@@</div>
+          <div class="ln"><span class="ts">09:26:10</span>@@engineLog.d25b79bc@@</div>
+          <div class="ln"><span class="ts">09:26:10</span>@@engineLog.934203c1@@</div>
+          <div class="ln"><span class="ts">09:26:10</span>@@engineLog.453e7ce8@@</div>
+          <div class="ln"><span class="ts">09:26:10</span>@@engineLog.bf3b09d8@@</div>
+          <div class="ln"><span class="ts">09:26:12</span>@@engineLog.8a5fb450@@</div>
+          <div class="ln"><span class="ts">09:26:14</span>@@engineLog.01fb7ffb@@</div>
+        </div>
+
+        </div>
+      </div>
+      </div>    </div>
+
+    <div class="cmdbar">
+      <div class="status"><span class="dot"></span>@@wizard.stepBuild@@中 13%</div>
+      <div class="cmd-actions">
+        <div class="btn btn-ghost enabled">@@wizard.back@@</div>
+        <div class="btn btn-primary">
+<div class="btn btn-primary off">@@wizard.stepBuild@@中 13%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,647 @@
+{
+  "app": {
+    "name": "BanaPE",
+    "subtitle": "WinPE Builder"
+  },
+  "window": {
+    "controls": "Window controls",
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore",
+    "close": "Close"
+  },
+  "toolbar": {
+    "settings": "Settings",
+    "logs": "Logs",
+    "test": "Test",
+    "about": "About"
+  },
+  "wizard": {
+    "workflow": "Workflow",
+    "stepSource": "Source",
+    "stepComponents": "Features",
+    "stepOutput": "Review",
+    "stepBuild": "Build",
+    "hintSource": "Not selected",
+    "hintBuild": "Ready",
+    "hintDone": "Finished",
+    "hintLocked": "Pick a source first",
+    "summaryComponents": "{count} components",
+    "planComponents": "{0} components",
+    "planHint": "{plan} · {count} items",
+    "statusPlan": "{plan} · {count} components",
+    "statusReady": "Ready · {count} features",
+    "recap": "Pending job",
+    "mode": "Format",
+    "path": "Save to",
+    "estimate": "Estimate",
+    "editSource": "Change source",
+    "editComponents": "Change features",
+    "prev": "Back",
+    "next": "Next",
+    "nextFeatures": "Next: choose features",
+    "nextReview": "Next: review output",
+    "blockedSource": "Choose a source to continue",
+    "back": "Close",
+    "startBuild": "Start build",
+    "building": "Building {progress}%",
+    "rebuild": "Build again",
+    "mode_iso": "ISO image",
+    "mode_usb": "USB drive",
+    "mode_isoDesc": "A bootable ISO for discs, virtual machines and USB writing tools.",
+    "mode_usbDesc": "Writes the PE straight to a removable drive.",
+    "sourceTitle": "Choose a source",
+    "sourceDesc": "Pick the folder that holds your Windows 10/11 installation files. BanaPE finds install.wim and reads the image for you.",
+    "sourceMissing": "No install.wim found in the selected folder.",
+    "sourceMissingBoot": "No sources\\boot.wim found in the selected folder.",
+    "sourceMissingBoth": "Neither install.wim nor sources\\boot.wim found in the selected folder.",
+    "sourceMissingFolder": "The selected folder cannot be opened.",
+    "sourceMountFailed": "The ISO could not be mounted. Why is in the log.",
+    "sourceMountCancelled": "The ISO was not mounted: the administrator prompt was declined.",
+    "sourceMountNoLetter": "The ISO was not mounted: Windows attached it but gave no drive letter, so it was detached again. Try once more, or pick the unpacked folder.",
+    "sourceDetachPending": "The previous ISO is still mounted; dismount it in File Explorer",
+    "redetect": "Detect again",
+    "adkNote": "Auto-detected when empty",
+    "emptySourceTitle": "No installation source yet",
+    "emptySourceDesc": "Pick the Windows ISO file, or the folder that holds install.wim. BanaPE mounts the ISO itself; mounting asks for administrator approval once.",
+    "pickSourceBtn": "Choose source…",
+    "sourceReadyTitle": "Source ready",
+    "advancedOptions": "Advanced options",
+    "advancedNote": "Boot image · ADK toolkit",
+    "bootIndexHelp": "Leave as is unless you need to build a specific edition.",
+    "adkEnvNote": "The ADK toolkit is detected automatically. Set it by hand in Settings only if detection fails.",
+    "goSettings": "Open settings",
+    "change": "Change",
+    "planTitle": "Choose a feature set",
+    "planDesc": "Pick the one closest to how you will use the PE — components are configured for you. When unsure, keep Daily maintenance.",
+    "plan_lean": "Lean rescue",
+    "plan_leanDesc": "Boot, disk tools and the basics only. Smallest image, for installing Windows and quick repairs.",
+    "plan_daily": "Daily maintenance",
+    "plan_dailyDesc": "Adds full network, sound, Chinese input and everyday tools. The right pick for most maintenance work.",
+    "plan_full": "Full workbench",
+    "plan_fullDesc": "Adds remote desktop, Bluetooth, media and office apps, so the PE can double as a portable system.",
+    "planRecommended": "Recommended",
+    "planCustomTitle": "Custom set",
+    "planCustomNote": "You changed the switches by hand, so this is now a custom set.",
+    "resetPlan": "Reset to recommended",
+    "planMeta": "{count} items · ~{size} MB",
+    "customToggleShow": "Customize components",
+    "customToggleHide": "Hide component list",
+    "customToggleNote": "Open to search, switch or inspect any of the components",
+    "statEnabled": "Enabled",
+    "statDisabled": "Not enabled",
+    "statSize": "Estimated size gain",
+    "toggleHint": "Switch on the components to include in this build.",
+    "pickComponent": "Pick a component",
+    "pickComponentDesc": "Select a component to see what it does and where it comes from.",
+    "searchComponents": "Search components",
+    "allCategories": "All categories",
+    "enableAll": "Enable all",
+    "disableAll": "Disable all",
+    "noMatch": "No components match the filter",
+    "componentTree": "Component tree",
+    "treeSummary": "{enabled} of {total} enabled",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "toggleBranch": "Toggle all components in {name}",
+    "toggleBranchOpen": "Expand or collapse {name}",
+    "stepOf": "Step {current} of {total}",
+    "outputTitle": "Review and output",
+    "outputDesc": "Check what will be built, choose where it goes, then start.",
+    "reviewTitle": "This build",
+    "reviewSource": "Windows source",
+    "reviewFeatures": "Feature set",
+    "reviewOutput": "Save to",
+    "reviewHint": "If this looks right, choose Start build at the bottom right. Keep BanaPE open while it runs.",
+    "pathPlaceholder": "Choose an output folder...",
+    "checklist": "Before building",
+    "checkSource": "Source image",
+    "checkAdk": "ADK",
+    "checkComponents": "Components",
+    "checkOutput": "Output folder",
+    "adkAuto": "Auto-detect",
+    "buildDescIdle": "Start when ready. Eleven steps run in order and the result lands in the output folder.",
+    "buildDescRunning": "Building — keep BanaPE open.",
+    "buildPhase": "Step {current} / {total} · Keep BanaPE open",
+    "buildDescDone": "Build finished and saved.",
+    "readyFigure": "Ready",
+    "readyHint": "Choose Start build at bottom right. Eleven steps run in order.",
+    "doneHint": "Saved to {path}",
+    "buildDone": "Build finished",
+    "buildIdle": "Not started",
+    "auxStatus": "Reading only — nothing is being built",
+    "statusSource": "{version} detected",
+    "statusNoSource": "No source selected",
+    "statusComponents": "{count} of {total} components enabled",
+    "statusOutput": "Output: {path}",
+    "statusNoOutput": "No output folder yet",
+    "settingsDesc": "Build environment and diagnostics. Most people never need to change these.",
+    "sectionEnvironment": "Build environment",
+    "sectionDiagnostics": "Diagnostics",
+    "adkSettingDesc": "ADK toolkit location. Leave empty to auto-detect; set it only if detection fails.",
+    "testEntryTitle": "Automated self-test",
+    "testEntryDesc": "Runs an automated suite against a built ISO. Not needed for normal builds.",
+    "openTest": "Open self-test",
+    "testParams": "Test parameters",
+    "language": "Language",
+    "defaultOutput": "Default output folder",
+    "logEntries": "entries",
+    "testDesc": "Defaults are fine for most runs — point at an ISO and choose Run tests.",
+    "aboutDesc": "BanaPE builds WinPE rescue media from a Windows installation source.",
+    "languages": "Languages",
+    "basedOn": "Component model"
+  },
+  "status": {
+    "source": "Source",
+    "components": "Components",
+    "notSet": "Not Set"
+  },
+  "sidebar": {
+    "title": "Components"
+  },
+  "categories": {
+    "configures": "Configures",
+    "adk_ocs": "ADK OCs",
+    "components_shell": "Shell",
+    "components_network": "Network",
+    "components_audio": "Audio",
+    "components_system": "System Components",
+    "drivers": "Drivers",
+    "apps": "Applications",
+    "pematerial": "PE Material"
+  },
+  "subcategories": {
+    "core": "System core",
+    "ime": "Input methods",
+    "accessories": "Accessories",
+    "runtime": "Runtimes",
+    "uwp": "UWP apps"
+  },
+  "components": {
+    "cfg_build_catalog": {
+      "name": "Build Catalog",
+      "desc": "Full catalog file & TTS voices"
+    },
+    "cfg_loader_network": {
+      "name": "Loader Network",
+      "desc": "Initialize network on load"
+    },
+    "cfg_system_audio": {
+      "name": "Audio Driver Patch",
+      "desc": "Audio driver patch"
+    },
+    "cfg_system_computername": {
+      "name": "Computer Name",
+      "desc": "Computer name settings"
+    },
+    "cfg_system_peversion": {
+      "name": "PE Version",
+      "desc": "PE version info configuration"
+    },
+    "cfg_system_productoptions": {
+      "name": "Product Options",
+      "desc": "Product options (SafeMode etc.)"
+    },
+    "cfg_system_fbwf": {
+      "name": "FBWF (Filter)",
+      "desc": "File-Based Write Filter"
+    },
+    "cfg_system_textassoc": {
+      "name": "Text Association",
+      "desc": "Text file associations"
+    },
+    "cfg_account_admin": {
+      "name": "Admin Account",
+      "desc": "Built-in admin account config"
+    },
+    "cfg_customization_theme": {
+      "name": "Customization Theme",
+      "desc": "Theme customization (transparency etc.)"
+    },
+    "adk_settings": {
+      "name": "ADK Settings",
+      "desc": "Basic ADK settings"
+    },
+    "adk_fonts": {
+      "name": "Fonts",
+      "desc": "Font support"
+    },
+    "adk_network": {
+      "name": "Network Components",
+      "desc": "ADK network components"
+    },
+    "adk_powershell": {
+      "name": "PowerShell",
+      "desc": "PowerShell environment"
+    },
+    "adk_setup": {
+      "name": "Setup Components",
+      "desc": "Setup program components"
+    },
+    "adk_misc": {
+      "name": "Miscellaneous",
+      "desc": "Other ADK components"
+    },
+    "boot2winre": {
+      "name": "Boot to WinRE",
+      "desc": "Boot to WinRE environment (with WiFi)"
+    },
+    "shell_explorer": {
+      "name": "Explorer",
+      "desc": "Windows File Explorer (theme/settings)"
+    },
+    "shell_winxshell": {
+      "name": "WinXShell",
+      "desc": "Lightweight Shell alternative"
+    },
+    "shell_startmenu_classic": {
+      "name": "Classic Start Menu",
+      "desc": "Classic start menu (Classic Shell / StartIsBack)"
+    },
+    "shell_settings": {
+      "name": "Shell Settings",
+      "desc": "Taskbar/Explorer detailed settings"
+    },
+    "network_full": {
+      "name": "Full Network Support",
+      "desc": "Complete network support (TCP/IP/DNS/DHCP/WLAN)"
+    },
+    "wifi_package": {
+      "name": "WinPE WiFi Package",
+      "desc": "WinPE wireless network package"
+    },
+    "rndis": {
+      "name": "RNDIS Driver",
+      "desc": "USB network sharing driver (phone USB tethering)"
+    },
+    "pppoe": {
+      "name": "PPPoE Support",
+      "desc": "PPPoE dial-up connection support"
+    },
+    "patch_drvinst": {
+      "name": "DrvInst Patch",
+      "desc": "Driver installation program patch"
+    },
+    "audio_core": {
+      "name": "Audio Core",
+      "desc": "Core audio support (WASAPI/MMCSS)"
+    },
+    "media_player": {
+      "name": "Windows Media Player",
+      "desc": "Windows Media Player"
+    },
+    "bitlocker": {
+      "name": "BitLocker",
+      "desc": "BitLocker disk encryption support"
+    },
+    "cred_dialog": {
+      "name": "Credential Dialog",
+      "desc": "Credential dialog (UAC prompt)"
+    },
+    "dwm": {
+      "name": "DWM (Desktop Window Manager)",
+      "desc": "Desktop Window Manager (Aero effects)"
+    },
+    "devices_bluetooth": {
+      "name": "Bluetooth Support",
+      "desc": "Bluetooth device support"
+    },
+    "devices_camera": {
+      "name": "Camera Support",
+      "desc": "Camera device support"
+    },
+    "devices_dsmsvc": {
+      "name": "DSM Service",
+      "desc": "Device Settings Manager service"
+    },
+    "devices_printer": {
+      "name": "Printer Support",
+      "desc": "Printer and scanner support"
+    },
+    "ime_zhcn": {
+      "name": "IME Chinese (Simplified)",
+      "desc": "Simplified Chinese IME (MS Pinyin/Wubi etc.)"
+    },
+    "ime_zhtw": {
+      "name": "IME Chinese (Traditional)",
+      "desc": "Traditional Chinese IME"
+    },
+    "ime_ja": {
+      "name": "IME Japanese",
+      "desc": "Japanese input method"
+    },
+    "ime_ko": {
+      "name": "IME Korean",
+      "desc": "Korean input method"
+    },
+    "ie_browser": {
+      "name": "Internet Explorer",
+      "desc": "IE web browser"
+    },
+    "mmc": {
+      "name": "MMC Snap-ins",
+      "desc": "Microsoft Management Console (Disk Mgmt etc.)"
+    },
+    "msi": {
+      "name": "MSI Installer",
+      "desc": "Windows Installer service"
+    },
+    "mtp_support": {
+      "name": "MTP Support",
+      "desc": "MTP device support (Android phone connection)"
+    },
+    "netfx": {
+      "name": ".NET Framework",
+      "desc": ".NET Framework 3.5 runtime"
+    },
+    "remote_desktop": {
+      "name": "Remote Desktop",
+      "desc": "Remote Desktop (RDP) support"
+    },
+    "search": {
+      "name": "Windows Search",
+      "desc": "Windows Indexing service"
+    },
+    "syswow64_basic": {
+      "name": "SysWOW64 Basic",
+      "desc": "WoW64 32-bit compatibility layer base"
+    },
+    "vcruntime": {
+      "name": "VC++ Runtime",
+      "desc": "Visual C++ runtime libraries"
+    },
+    "acc_notepad": {
+      "name": "Notepad",
+      "desc": "Text editor"
+    },
+    "acc_mspaint": {
+      "name": "Paint",
+      "desc": "Drawing tool"
+    },
+    "acc_snippingtool": {
+      "name": "Snipping Tool",
+      "desc": "Screenshot tool"
+    },
+    "acc_winphoto": {
+      "name": "Photo Viewer",
+      "desc": "Windows Photo Viewer"
+    },
+    "acc_accessibility": {
+      "name": "Accessibility",
+      "desc": "Accessibility support"
+    },
+    "acc_taskmgr": {
+      "name": "Task Manager",
+      "desc": "Process and performance monitor"
+    },
+    "acc_regedit": {
+      "name": "Registry Editor",
+      "desc": "Registry management tool"
+    },
+    "rt_appcompat": {
+      "name": "App Compatibility",
+      "desc": "Application compatibility layer"
+    },
+    "rt_arm64_support": {
+      "name": "ARM64 x86_64 Support",
+      "desc": "ARM64 architecture x86_64 compat layer"
+    },
+    "rt_compatibility": {
+      "name": "Compatibility Mode",
+      "desc": "Compatibility mode"
+    },
+    "rt_directx": {
+      "name": "DirectX",
+      "desc": "DirectX runtime"
+    },
+    "rt_speech_onecore": {
+      "name": "Speech OneCore",
+      "desc": "Speech recognition runtime"
+    },
+    "rt_syswow_sapi": {
+      "name": "SysWOW64 SAPI",
+      "desc": "WoW64 SAPI support"
+    },
+    "uwp_taskbar": {
+      "name": "UWP Taskbar",
+      "desc": "UWP taskbar settings (hide search etc.)"
+    },
+    "uwp_startmenu": {
+      "name": "UWP Start Menu",
+      "desc": "UWP start menu"
+    },
+    "uwp_settings": {
+      "name": "UWP Settings",
+      "desc": "UWP Settings app"
+    },
+    "uwp_ime": {
+      "name": "UWP IME",
+      "desc": "UWP input method panel"
+    },
+    "uwp_taskmgr": {
+      "name": "UWP Task Manager",
+      "desc": "UWP task manager"
+    },
+    "uwp_appsrvs": {
+      "name": "UWP App Services",
+      "desc": "UWP application services framework"
+    },
+    "uwp_appxapps": {
+      "name": "UWP AppX Apps",
+      "desc": "Pre-installed UWP applications"
+    },
+    "drv_system": {
+      "name": "System Drivers",
+      "desc": "System drivers (storage/display/audio etc.)"
+    },
+    "app_7zip": {
+      "name": "7-Zip",
+      "desc": "7-Zip compression tool"
+    },
+    "app_explorerpp": {
+      "name": "Explorer++",
+      "desc": "Enhanced file explorer"
+    },
+    "app_defraggler": {
+      "name": "Defraggler",
+      "desc": "Disk defragmentation tool"
+    },
+    "app_imdisk": {
+      "name": "ImDisk",
+      "desc": "Virtual disk tool"
+    },
+    "app_hotswap": {
+      "name": "HotSwap!",
+      "desc": "Hard disk hot-swap tool"
+    },
+    "app_penetwork": {
+      "name": "PENetwork",
+      "desc": "PE network management tool"
+    },
+    "app_yong_ime": {
+      "name": "Yong IME",
+      "desc": "Yong input method (Chinese)"
+    },
+    "app_chrome": {
+      "name": "Chrome Browser",
+      "desc": "Google Chrome browser"
+    },
+    "mat_office2007": {
+      "name": "Office 2007",
+      "desc": "Microsoft Office 2007"
+    },
+    "mat_potplayer": {
+      "name": "PotPlayer",
+      "desc": "PotPlayer video player"
+    },
+    "mat_dismpp": {
+      "name": "Dism++",
+      "desc": "Dism++ system image tool"
+    },
+    "mat_everything": {
+      "name": "Everything",
+      "desc": "Everything file search"
+    },
+    "mat_sumatrapdf": {
+      "name": "SumatraPDF",
+      "desc": "SumatraPDF PDF reader"
+    },
+    "mat_winntsetup": {
+      "name": "WinNTSetup",
+      "desc": "WinNTSetup system installer"
+    },
+    "mat_mpcbe": {
+      "name": "MPC-BE",
+      "desc": "MPC-BE media player"
+    },
+    "mat_libreoffice": {
+      "name": "LibreOffice",
+      "desc": "LibreOffice office suite"
+    },
+    "build_iso": {
+      "name": "Build ISO",
+      "desc": "Generate bootable ISO image"
+    },
+    "build_usb": {
+      "name": "Create USB",
+      "desc": "Create USB boot drive"
+    }
+  },
+  "pages": {
+    "source": {
+      "title": "Windows Source Configuration",
+      "adkTitle": "ADK Configuration",
+      "pathLabel": "Source Folder Path",
+      "pathPlaceholder": "Select Windows installation source...",
+      "browse": "Browse...",
+      "detected": "Detected: {filename} ({version}, {size})",
+      "version": "Version",
+      "size": "Size",
+      "images": "Images",
+      "bootIndex": "Boot Image Index",
+      "image": "Image {index}",
+      "adkPathLabel": "ADK Installation Path",
+      "adkPlaceholder": "Auto-detect..."
+    },
+    "component": {
+      "idLabel": "ID",
+      "categoryLabel": "Category",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "descTitle": "Description",
+      "infoTitle": "Technical Info",
+      "whatItDoes": "What This Component Does",
+      "wimSource": "WimBuilder2 Source"
+    },
+    "build": {
+      "logTitle": "Output Log",
+      "noLog": "No build log yet",
+      "logEmptyHint": "Once the build starts, progress from all eleven steps\nis logged here in real time.",
+      "clear": "Clear",
+      "copy": "Copy",
+      "copyAll": "Copy All"
+    },
+    "logs": {
+      "title": "Build Logs",
+      "noLog": "No log entries available."
+    },
+    "test": {
+      "title": "Automated Test Suite",
+      "isoPath": "ISO Path",
+      "bootIndex": "Boot Index",
+      "timeout": "Timeout (sec)",
+      "runBtn": "Run Tests",
+      "running": "Running",
+      "resultsTitle": "Test Results",
+      "executing": "Executing tests against mounted PE image",
+      "logTitle": "Test Log"
+    }
+  },
+  "steps": [
+    {
+      "name": "Prepare work dirs",
+      "desc": "Creating work dirs..."
+    },
+    {
+      "name": "Copy boot.wim",
+      "desc": "Copying boot.wim..."
+    },
+    {
+      "name": "Mount WIM image",
+      "desc": "Mounting image..."
+    },
+    {
+      "name": "Map drive letter",
+      "desc": "Mapping drive..."
+    },
+    {
+      "name": "Load registry",
+      "desc": "Loading registry..."
+    },
+    {
+      "name": "Apply patches",
+      "desc": "Applying patches..."
+    },
+    {
+      "name": "Unload registry",
+      "desc": "Unloading registry..."
+    },
+    {
+      "name": "Clean log files",
+      "desc": "Cleaning logs..."
+    },
+    {
+      "name": "Commit WIM image",
+      "desc": "Committing image..."
+    },
+    {
+      "name": "Export optimized WIM",
+      "desc": "Exporting WIM..."
+    },
+    {
+      "name": "Create boot ISO",
+      "desc": "Creating ISO..."
+    }
+  ],
+  "log": {
+    "buildStarted": "=== BanaPE Build Started ===",
+    "adminRequired": "Mounting the image and loading its registry hives needs an administrator token. BanaPE is restarting itself: allow the Windows prompt once.",
+    "adminDeclined": "Could not restart BanaPE as administrator: {error}. Nothing was built.",
+    "adminResumeDetails": "Restarted with administrator rights: the wizard is restored. Source: {source}; output: {output}; boot index: {boot}. Confirm and press Start build.",
+    "adminUnavailable": "The per-user folder for the resume file is missing, so BanaPE did not restart. Run it as administrator instead.",
+    "wimDetected": "WIM file detected successfully",
+    "wimFailed": "Failed to detect WIM file",
+    "buildComplete": "Build completed successfully!",
+    "logsCopied": "Logs copied to clipboard",
+    "step": "[Step {current}/{total}] {name}",
+    "sourceInfo": "Source: {path}",
+    "componentInfo": "Components: {count} selected",
+    "targetInfo": "Target: {drive} ({type})"
+  },
+  "contentStatus": {
+    "configure": "Configure your WinPE build"
+  },
+  "locale": {
+    "followSystem": "Follow system"
+  }
+}

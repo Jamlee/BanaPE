@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root{
+  --bg:#f1eee9; --bg-rail:#faf8f4; --surface:#ffffff; --surface-2:#f6f3ee;
+  --ink:#1e1b16; --ink-2:#5a5449; --muted:#6e685c;
+  --line:rgba(47,36,20,.09); --line-soft:rgba(47,36,20,.06); --line-strong:rgba(47,36,20,.15);
+  --surface-drop:#fcfbf8; --accent:#2350c8; --accent-strong:#1b43ac; --accent-soft:#eef2fd; --accent-border:#c3cff5;
+  --success:#1c7a52;
+  --on-accent:#ffffff; --chapter-ink:#c7b49b; --caption-hover:#ece7de;
+  --font-sans:"Segoe UI Variable Text","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+  --font-display:"Segoe UI Variable Display","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+  --font-serif:"Noto Serif SC",Georgia,"Times New Roman",serif;
+  --font-mono:"Cascadia Mono","Cascadia Code",Consolas,monospace;
+  --shadow-card:0 1px 2px rgba(60,45,25,.05), 0 10px 24px -14px rgba(60,45,25,.16);
+  --shadow-dock:0 1px 2px rgba(60,45,25,.06), 0 18px 36px -20px rgba(60,45,25,.3);
+  --shadow-btn:0 1px 2px rgba(22,49,130,.3), 0 6px 14px -8px rgba(35,80,200,.5), inset 0 1px 0 rgba(255,255,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1120px;height:740px;overflow:hidden}
+body{background:var(--bg);font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+svg{display:block}
+
+/* ---- title bar 48 ---- */
+.titlebar{height:48px;flex:none;display:flex;align-items:center;padding-left:24px;position:relative;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.brand-name{font-family:var(--font-serif);font-size:16px;font-weight:700;letter-spacing:.012em}
+.brand-rule{width:1px;height:16px;background:var(--line);margin:0 2px}
+
+.brand-product{font-size:12.5px;font-weight:500;color:var(--muted)}
+
+.brand-version{font-family:var(--font-mono);font-size:10.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;line-height:1.4}
+.folio{position:absolute;left:50%;top:0;height:48px;transform:translateX(-50%);display:flex;align-items:center;gap:10px}
+.folio .rule{width:18px;height:1px;background:var(--line-strong)}
+.folio .text{font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--ink-2);display:flex;gap:8px;align-items:baseline}
+.folio .step{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.titlebar-right{margin-left:auto;display:flex;align-items:center}
+.locale{height:32px;display:flex;align-items:center;gap:7px;padding:0 12px;margin-right:10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink)}
+.locale svg{color:var(--muted)}
+.winbtns{display:flex;align-items:stretch;height:47px}
+.winbtn{width:46px;display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+
+/* ---- body: rail + workspace ---- */
+.body{flex:1;display:flex;min-height:0}
+.rail{width:92px;flex:none;background:var(--bg-rail);border-right:1px solid var(--line);padding:16px 8px 14px;display:flex;flex-direction:column;align-items:stretch}
+.rail-head{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted);padding:0 8px 12px}
+.rail-step{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:74px;margin-left:0;padding-left:18px;border-radius:0;color:var(--muted)}
+.rail-step .no{font-family:var(--font-serif);font-size:25px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.rail-step.done{color:#187a50}
+.rail-step.done .no{display:flex;height:25px;align-items:center}
+.rail-step .nm{font-size:12px;font-weight:400;line-height:1.3}
+/* SPEC 8-1: light fill, 3px left bar, bleeds to the rail hairline, square right corners */
+.rail-step.current{background:var(--accent-soft);color:var(--accent);border-radius:14px 0 0 14px;margin-right:-8px}
+.rail-step.current .no{font-weight:700}
+.rail-step.current::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:14px 0 0 14px}
+.rail-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rail-foot .entry{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:10.5px;width:76px;padding:8px 0;border-radius:10px}
+
+/* ---- workspace + spread ---- */
+.workspace{flex:1;position:relative;min-width:0}
+/* measured from assets/v14/1-empty.png: content 127..1088 = 962 wide, left column 309, gap 25, card 628 */
+.spread{width:962px;height:572px;margin-left:35px;display:grid;grid-template-columns:309px 628px;column-gap:25px;padding-top:42px;align-items:stretch}
+.masthead{display:flex;flex-direction:column;min-height:0}
+.eyebrow{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.eyebrow::before{content:"";width:14px;height:2px;background:var(--accent);flex:none}
+h1{margin-top:16px;font-family:var(--font-serif);font-size:40px;font-weight:600;line-height:1.22;letter-spacing:.002em}
+.lede{margin-top:14px;font-size:13.5px;line-height:1.6;color:var(--ink-2);max-width:262px}
+.chapter{margin-top:auto;margin-bottom:-18px;display:flex;flex-direction:column;gap:6px}
+.chapter .cap{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--muted)}
+
+.chapter .cap::before{content:"";width:5px;height:5px;background:var(--accent)}
+/* SPEC 3.3 SPREAD_CHAPTER_NO: clamp(132, 16.5vw, 196) -> 185 at 1120 wide */
+.chapter .no{font-family:var(--font-serif);font-size:185px;font-weight:700;line-height:.8;letter-spacing:-.045em;color:var(--chapter-ink)}
+
+/* ---- empty drop card ---- */
+.drop{align-self:center;background:var(--surface-drop);border:1px dashed var(--accent-border);border-radius:16px;box-shadow:var(--shadow-card);height:368px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0 40px}
+.drop .glyph{width:62px;height:62px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-btn)}
+.drop h2{margin-top:24px;font-family:var(--font-serif);font-size:21px;font-weight:600;line-height:1.35;letter-spacing:.01em}
+.drop p{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--muted);max-width:470px;text-align:center}
+.drop .btn{margin-top:24px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 20px;border-radius:12px;font-size:13.5px;font-weight:600;letter-spacing:.005em}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-btn);min-width:138px}
+.btn-ghost{height:40px;padding:0 13px;color:var(--muted);font-weight:600;opacity:.45}
+
+/* ---- command bar: x 108..1104, y 662..726 ---- */
+.cmdbar{position:absolute;left:16px;right:16px;bottom:14px;height:64px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow-dock);display:flex;align-items:center;padding:0 14px}
+.status{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.status .dot{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
+.cmd-hint{font-size:12.5px;font-weight:500;color:var(--muted);margin-right:10px}
+
+.cmd-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+
+/* ---- tree mode page ---- */
+.page{margin-left:26px;width:978px;display:flex;flex-direction:column}
+.page-head{margin-top:22px;height:49px;display:flex;align-items:center;gap:22px}
+.page-head .eyebrow{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted);flex:none;width:118px}
+.page-head .eyebrow::before{content:"";width:14px;height:2px;background:var(--accent);flex:none}
+.page-head h1{font-family:var(--font-serif);font-size:40px;font-weight:600;line-height:1.22;letter-spacing:.002em}
+.page-chapter{margin-left:auto;display:flex;align-items:center;gap:10px}
+.page-chapter .cap{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--muted)}
+.page-chapter .cap::before{content:"";width:5px;height:5px;background:var(--accent)}
+.page-chapter .no{font-family:var(--font-serif);font-size:34px;font-weight:700;line-height:.9;letter-spacing:-.04em;color:var(--chapter-ink)}
+.chips{margin-top:7px;display:flex;gap:12px}
+.chip-plan{flex:1;height:44px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-card);display:flex;align-items:center;gap:10px;padding:0 14px}
+.chip-plan .ico{color:var(--accent);display:flex}
+.chip-plan .nm{font-size:12.5px;font-weight:600;color:var(--ink)}
+.chip-plan .cnt{margin-left:auto;flex:none;white-space:nowrap;height:20px;padding:0 7px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);font-size:11.5px;font-weight:600;display:flex;align-items:center}
+.chip-plan .radio{width:18px;height:18px;margin-left:10px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface);flex:none}
+.notice{margin-top:12px;height:40px;background:var(--accent-soft);border-radius:10px;display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--ink)}
+.notice .t{font-size:12.5px;font-weight:600}
+.notice .link{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--accent)}
+.collapse{margin-top:18px;display:flex;align-items:center;gap:12px}
+.collapse-bar{display:flex;align-items:center;gap:9px;height:36px;padding:0 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-card)}
+.collapse-bar .t{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.collapse-bar .cnt{height:20px;padding:0 8px;border-radius:7px;background:var(--accent-soft);border:1px solid var(--accent-border);color:var(--accent);font-size:11.5px;font-weight:600;display:flex;align-items:center}
+.collapse-note{font-size:12.5px;color:var(--muted)}
+.panels{margin-top:9px;height:320px;display:flex;gap:15px}
+.tree{width:622px;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card);display:flex;flex-direction:column;overflow:hidden}
+.tree-top{padding:11px 14px 0;display:flex;gap:6px}
+.search{flex:1;height:40px;display:flex;align-items:center;gap:9px;padding:0 12px;background:var(--surface);border:1px solid var(--line-strong);border-radius:10px;color:var(--muted);font-size:12.5px}
+.sqbtn{width:40px;height:40px;flex:none;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--muted);display:flex;align-items:center;justify-content:center}
+.tree-meta{margin-top:11px;padding:0 16px 9px;display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line-soft)}
+.tree-meta .t{font-size:12px;font-weight:600;color:var(--ink-2)}
+.tree-meta .cnt{height:20px;padding:0 8px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:600;display:flex;align-items:center}
+.tree-meta .acts{margin-left:auto;display:flex;gap:14px;color:var(--accent);font-size:12px;font-weight:600}
+.tree-body{flex:1;overflow:hidden;position:relative}
+.tree-scroll{position:absolute;left:0;right:0;top:-30px}
+.row-group{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px 0 6px}
+.row-group .chev{color:var(--muted);display:flex;width:14px}
+.row-group .ico{width:30px;height:30px;border-radius:8px;background:var(--surface-2);color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+.row-group .nm{font-size:13px;font-weight:600;color:var(--ink)}
+.row-group .cnt{margin-left:auto;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.switch{width:34px;height:20px;border-radius:999px;background:var(--accent);flex:none;position:relative}
+.switch::after{content:"";position:absolute;top:2px;left:16px;width:16px;height:16px;border-radius:50%;background:var(--surface)}
+.switch.off{background:#ded8ce}
+.switch.off::after{left:2px}
+.switch.mid{background:var(--accent-soft);border:1px solid var(--accent-border)}
+.switch.mid::after{left:7px;width:12px;height:2px;border-radius:1px;background:var(--accent);top:8px}
+.row-leaf{height:56px;display:flex;align-items:center;gap:12px;padding:0 14px 0 30px;position:relative}
+.row-leaf .ico{width:24px;height:24px;border-radius:6px;background:var(--surface-2);color:var(--ink-2);display:flex;align-items:center;justify-content:center;flex:none}
+.row-leaf .nm{font-size:13px;font-weight:600;color:var(--ink)}
+.row-leaf .ds{margin-top:2px;font-size:11.5px;color:var(--muted)}
+.row-leaf .switch{margin-left:auto}
+.row-leaf.sel{background:var(--accent-soft)}
+.row-leaf.sel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent)}
+.detail{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card);padding:16px 18px;display:flex;flex-direction:column}
+.crumb{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);min-height:14px}
+.dhead{display:flex;align-items:flex-start;gap:12px;margin-top:12px}
+.dhead .ico{width:44px;height:44px;border-radius:10px;background:var(--surface-2);color:var(--ink-2);display:flex;align-items:center;justify-content:center;flex:none}
+.dhead h2{font-family:var(--font-serif);font-size:21px;font-weight:600;line-height:1.3;letter-spacing:.01em;margin-top:2px}
+.dhead .kind{margin-top:5px;height:20px;padding:0 8px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);font-size:11px;font-weight:600;display:inline-flex;align-items:center}
+.dhead .switch{margin-left:auto;margin-top:4px}
+.dstate{margin-top:14px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--accent)}
+.dstate .d{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.ddesc{margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.dsec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.dsec .h{font-size:11.5px;font-weight:600;color:var(--muted)}
+.dsec .item{margin-top:9px;display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:var(--ink-2)}
+.dsec .item svg{color:var(--accent);flex:none;margin-top:2px}
+.dfoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft);font-size:11.5px;font-weight:600;color:var(--muted)}
+.dot-success{background:var(--success) !important}
+.btn-ghost.enabled{opacity:1;color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <div class="brand">
+    <span class="brand-mark">B</span>
+    <span class="brand-name">@@app.name@@</span>
+    <span class="brand-version">v0.1.0</span><span class="brand-rule"></span><span class="brand-product">@@app.subtitle@@</span>
+  </div>
+  <div class="folio">
+    <span class="rule"></span>
+    <span class="text"><span class="step">02 / 04</span>@@wizard.reviewFeatures@@</span>
+    <span class="rule"></span>
+  </div>
+  <div class="titlebar-right">
+    <div class="locale">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+      @@language.autonym@@
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="winbtns">
+      <span class="winbtn"><svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/></svg></span>
+      <span class="winbtn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/></svg></span>
+      <span class="winbtn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+  <div class="rail">
+    <div class="rail-head">@@wizard.workflow@@</div>
+    <div class="rail-step done"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">@@wizard.stepSource@@</span></div>
+    <div class="rail-step current"><span class="no">2</span><span class="nm">@@wizard.reviewFeatures@@</span></div>
+    <div class="rail-step"><span class="no">3</span><span class="nm">@@wizard.stepOutput@@</span></div>
+    <div class="rail-step"><span class="no">4</span><span class="nm">@@wizard.stepBuild@@</span></div>
+    <div class="rail-foot">
+      <div class="entry">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></svg>
+        @@toolbar.settings@@
+      </div>
+      <div class="entry">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg>
+        @@toolbar.about@@
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="page">
+      <div class="page-head">
+        <div class="eyebrow">@@wizard.stepOf|2|4@@</div>
+        <h1>@@wizard.planTitle@@</h1>
+        <div class="page-chapter"><div class="cap">CHAPTER</div><div class="no">02</div></div>
+      </div>
+      <div class="chips">
+        <div class="chip-plan"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5a4 4 0 0 0 5 5L11 18l-3 1 1-3z"/><path d="M5 19l2-2"/></svg></span><span class="nm">@@wizard.plan_lean@@</span><span class="cnt">22 个@@status.components@@</span><span class="radio"></span></div>
+        <div class="chip-plan"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M9 19.5h6M12 16.5v3"/></svg></span><span class="nm">@@wizard.plan_daily@@</span><span class="cnt">30 个@@status.components@@</span><span class="radio"></span></div>
+        <div class="chip-plan"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg></span><span class="nm">@@wizard.plan_full@@</span><span class="cnt">71 个@@status.components@@</span><span class="radio"></span></div>
+      </div>
+      <div class="notice"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="t">@@wizard.planCustomNote@@</span><span class="link">@@wizard.resetPlan@@</span></div>
+      <div class="collapse">
+        <div class="collapse-bar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="t">@@wizard.customToggleHide@@</span><span class="cnt">31 个@@status.components@@</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)"><path d="M6 15l6-6 6 6"/></svg></div>
+        <div class="collapse-note">@@wizard.customToggleNote@@</div>
+      </div>
+      <div class="panels">
+        <div class="tree">
+        <div class="tree-top">
+          <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>@@wizard.searchComponents@@</div>
+          <div class="sqbtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></svg></div>
+          <div class="sqbtn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+        </div>
+        <div class="tree-meta"><span class="t">@@wizard.componentTree@@</span><span class="cnt">@@wizard.statEnabled@@ 31/87</span><span class="acts"><span>@@wizard.enableAll@@</span><span>@@wizard.disableAll@@</span></span></div>
+        <div class="tree-body"><div class="tree-scroll">
+<div class="row-leaf"><span class="ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h9l5 5v12H5z"/><path d="M9 12h6M9 15.5h4"/></svg></span><span class="txt"><span class="nm">@@components.syswow64_basic.name@@</span><span class="ds" style="display:block">@@components.syswow64_basic.desc@@</span></span><span class="switch"></span></div>
+<div class="row-leaf"><span class="ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.5-4.5 2.5.9-5L4.8 9.3l5-.7z"/></svg></span><span class="txt"><span class="nm">@@components.vcruntime.name@@</span><span class="ds" style="display:block">@@components.vcruntime.desc@@</span></span><span class="switch"></span></div>
+<div class="row-group"><span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span><span class="ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="nm">@@categories.configures@@</span><span class="cnt">8/10</span><span class="switch mid"></span></div>
+<div class="row-leaf sel"><span class="ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></svg></span><span class="txt"><span class="nm">@@components.cfg_build_catalog.name@@</span><span class="ds" style="display:block">@@components.cfg_build_catalog.desc@@</span></span><span class="switch"></span></div>
+<div class="row-leaf"><span class="ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5a12 12 0 0 1 16 0M7 13a8 8 0 0 1 10 0M10 16.4a3.6 3.6 0 0 1 4 0"/><circle cx="12" cy="19.4" r=".8" fill="currentColor" stroke="none"/></svg></span><span class="txt"><span class="nm">@@components.cfg_loader_network.name@@</span><span class="ds" style="display:block">@@components.cfg_loader_network.desc@@</span></span><span class="switch"></span></div>
+        </div></div>
+        </div>
+      <div class="detail">
+        <div class="crumb"></div>
+        <div class="dhead">
+          <div class="ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></svg></div>
+          <div style="padding-top:2px"><h2>@@components.cfg_build_catalog.name@@</h2><div class="kind">@@categories.configures@@</div></div>
+          <div class="switch"></div>
+        </div>
+        <div class="dstate"><span class="d"></span>@@wizard.statEnabled@@</div>
+        <div class="ddesc">@@components.cfg_build_catalog.desc@@</div>
+        <div class="dsec">
+          <div class="h">@@pages.component.whatItDoes@@</div>
+          <div class="item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>@@components.cfg_build_catalog.feature.0@@</span></div>
+          <div class="item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>@@components.cfg_build_catalog.feature.1@@</span></div>
+          <div class="item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>@@components.cfg_build_catalog.feature.2@@</span></div>
+        </div>
+        <div class="dfoot">@@pages.component.infoTitle@@</div>
+      </div>
+      </div>
+    </div>
+
+    <div class="cmdbar">
+      <div class="status"><span class="dot dot-success"></span>@@wizard.planCustomTitle@@ · @@wizard.planComponents|31@@</div>
+      <div class="cmd-actions">
+        <div class="btn btn-ghost enabled">@@wizard.prev@@</div>
+        <div class="btn btn-primary">
+          @@wizard.nextReview@@
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1482 @@
+{
+  "source": "A:/code/BanaPE/src/App.vue (v14 working tree, read-only export)",
+  "counts": {
+    "components": 87,
+    "categories": 9
+  },
+  "category_order": [
+    "configures",
+    "adk_ocs",
+    "components_shell",
+    "components_network",
+    "components_audio",
+    "components_system",
+    "drivers",
+    "apps",
+    "pematerial"
+  ],
+  "category_icons": {
+    "configures": "sliders",
+    "adk_ocs": "box",
+    "components_shell": "monitor",
+    "components_network": "globe",
+    "components_audio": "speaker",
+    "components_system": "cpu",
+    "drivers": "wrench",
+    "apps": "grid",
+    "pematerial": "book"
+  },
+  "category_source": {
+    "configures": "00-Configures",
+    "adk_ocs": "01-ADK_OCs",
+    "components_shell": "01-Components\\\\00-Shell",
+    "components_network": "01-Components\\\\02-Network",
+    "components_audio": "01-Components\\\\03-Audio",
+    "components_system": "01-Components (MMC/DWM/IME/Accessories/Runtime/UWP)",
+    "drivers": "03-Drivers",
+    "apps": "02-Apps",
+    "pematerial": "02-PEMaterial"
+  },
+  "subgroups": {
+    "order": [
+      "core",
+      "ime",
+      "accessories",
+      "runtime",
+      "uwp"
+    ],
+    "prefix": {
+      "ime": "ime_",
+      "accessories": "acc_",
+      "runtime": "rt_",
+      "uwp": "uwp_"
+    },
+    "category": "components_system"
+  },
+  "default_enabled_ids": [
+    "cfg_loader_network",
+    "cfg_system_audio",
+    "cfg_system_computername",
+    "cfg_system_peversion",
+    "cfg_system_productoptions",
+    "cfg_system_textassoc",
+    "cfg_account_admin",
+    "adk_settings",
+    "adk_fonts",
+    "adk_network",
+    "adk_powershell",
+    "shell_explorer",
+    "shell_settings",
+    "network_full",
+    "wifi_package",
+    "patch_drvinst",
+    "audio_core",
+    "dwm",
+    "ime_zhcn",
+    "mmc",
+    "msi",
+    "syswow64_basic",
+    "vcruntime",
+    "acc_notepad",
+    "acc_taskmgr",
+    "acc_regedit",
+    "drv_system",
+    "app_7zip",
+    "app_penetwork",
+    "build_iso"
+  ],
+  "presets": [
+    {
+      "id": "lean",
+      "name_key": "wizard.plan_lean",
+      "desc_key": "wizard.plan_leanDesc",
+      "icon": "wrench",
+      "recommended": false,
+      "ids": [
+        "cfg_loader_network",
+        "cfg_account_admin",
+        "adk_settings",
+        "adk_fonts",
+        "adk_network",
+        "adk_powershell",
+        "shell_explorer",
+        "shell_settings",
+        "network_full",
+        "patch_drvinst",
+        "audio_core",
+        "dwm",
+        "ime_zhcn",
+        "mmc",
+        "msi",
+        "syswow64_basic",
+        "vcruntime",
+        "acc_notepad",
+        "acc_regedit",
+        "drv_system",
+        "app_7zip",
+        "build_iso"
+      ],
+      "highlights": [
+        "shell_explorer",
+        "network_full",
+        "mmc",
+        "app_7zip"
+      ]
+    },
+    {
+      "id": "daily",
+      "name_key": "wizard.plan_daily",
+      "desc_key": "wizard.plan_dailyDesc",
+      "icon": "monitor",
+      "recommended": true,
+      "ids": [
+        "cfg_loader_network",
+        "cfg_system_audio",
+        "cfg_system_computername",
+        "cfg_system_peversion",
+        "cfg_system_productoptions",
+        "cfg_system_textassoc",
+        "cfg_account_admin",
+        "adk_settings",
+        "adk_fonts",
+        "adk_network",
+        "adk_powershell",
+        "shell_explorer",
+        "shell_settings",
+        "network_full",
+        "wifi_package",
+        "patch_drvinst",
+        "audio_core",
+        "dwm",
+        "ime_zhcn",
+        "mmc",
+        "msi",
+        "syswow64_basic",
+        "vcruntime",
+        "acc_notepad",
+        "acc_taskmgr",
+        "acc_regedit",
+        "drv_system",
+        "app_7zip",
+        "app_penetwork",
+        "build_iso"
+      ],
+      "highlights": [
+        "shell_explorer",
+        "network_full",
+        "audio_core",
+        "ime_zhcn",
+        "app_7zip",
+        "app_penetwork"
+      ]
+    },
+    {
+      "id": "full",
+      "name_key": "wizard.plan_full",
+      "desc_key": "wizard.plan_fullDesc",
+      "icon": "grid",
+      "recommended": false,
+      "ids": [
+        "cfg_loader_network",
+        "cfg_system_audio",
+        "cfg_system_computername",
+        "cfg_system_peversion",
+        "cfg_system_productoptions",
+        "cfg_system_textassoc",
+        "cfg_account_admin",
+        "adk_settings",
+        "adk_fonts",
+        "adk_network",
+        "adk_powershell",
+        "shell_explorer",
+        "shell_settings",
+        "network_full",
+        "wifi_package",
+        "patch_drvinst",
+        "audio_core",
+        "dwm",
+        "ime_zhcn",
+        "mmc",
+        "msi",
+        "syswow64_basic",
+        "vcruntime",
+        "acc_notepad",
+        "acc_taskmgr",
+        "acc_regedit",
+        "drv_system",
+        "app_7zip",
+        "app_penetwork",
+        "build_iso",
+        "cfg_build_catalog",
+        "cfg_system_fbwf",
+        "cfg_customization_theme",
+        "adk_setup",
+        "shell_startmenu_classic",
+        "rndis",
+        "media_player",
+        "bitlocker",
+        "devices_bluetooth",
+        "devices_camera",
+        "devices_printer",
+        "ime_zhtw",
+        "ime_ja",
+        "ime_ko",
+        "mtp_support",
+        "netfx",
+        "remote_desktop",
+        "search",
+        "acc_mspaint",
+        "acc_snippingtool",
+        "acc_winphoto",
+        "acc_accessibility",
+        "rt_directx",
+        "uwp_taskbar",
+        "uwp_startmenu",
+        "uwp_settings",
+        "uwp_ime",
+        "uwp_appxapps",
+        "app_explorerpp",
+        "app_imdisk",
+        "app_hotswap",
+        "app_yong_ime",
+        "app_chrome",
+        "mat_office2007",
+        "mat_potplayer",
+        "mat_dismpp",
+        "mat_everything",
+        "mat_sumatrapdf",
+        "mat_winntsetup",
+        "mat_mpcbe",
+        "mat_libreoffice"
+      ],
+      "highlights": [
+        "remote_desktop",
+        "devices_bluetooth",
+        "mat_dismpp",
+        "mat_potplayer",
+        "app_chrome",
+        "rt_directx"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "cfg_build_catalog",
+      "source_name": "Build Catalog",
+      "category": "configures",
+      "source_desc": "Full catalog files and TTS voices",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "fileText",
+      "features_zh": [
+        "添加完整目录结构文件",
+        "包含 TTS 语音合成引擎支持",
+        "提供 PE 环境下的完整文件浏览体验"
+      ]
+    },
+    {
+      "id": "cfg_loader_network",
+      "source_name": "Loader Network",
+      "category": "configures",
+      "source_desc": "Initialize network on load",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "sliders",
+      "features_zh": [
+        "PE 启动时自动初始化网络栈",
+        "支持 TCP/IP 协议初始化",
+        "为需要网络的组件提供基础"
+      ]
+    },
+    {
+      "id": "cfg_system_audio",
+      "source_name": "Audio Driver Patch",
+      "category": "configures",
+      "source_desc": "Audio driver patch",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "sliders",
+      "features_zh": [
+        "修补音频驱动在 WinPE 下的兼容性",
+        "修复 HD Audio 驱动加载问题",
+        "确保 WASAPI/MMCSS 正常工作"
+      ]
+    },
+    {
+      "id": "cfg_system_computername",
+      "source_name": "Computer Name",
+      "category": "configures",
+      "source_desc": "Computer name settings",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "sliders",
+      "features_zh": [
+        "设置 PE 环境计算机名称",
+        "自定义主机名配置",
+        "网络环境中便于识别"
+      ]
+    },
+    {
+      "id": "cfg_system_peversion",
+      "source_name": "PE Version",
+      "category": "configures",
+      "source_desc": "PE version info configuration",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "sliders",
+      "features_zh": [
+        "配置 PE 版本信息显示",
+        "设置系统版本号和构建信息",
+        "让 PE 环境看起来更像完整 Windows"
+      ]
+    },
+    {
+      "id": "cfg_system_productoptions",
+      "source_name": "Product Options",
+      "category": "configures",
+      "source_desc": "Product options (SafeMode etc.)",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "sliders",
+      "features_zh": [
+        "启用安全模式等启动选项",
+        "配置产品选项注册表项",
+        "高级系统行为控制"
+      ]
+    },
+    {
+      "id": "cfg_system_fbwf",
+      "source_name": "FBWF (Filter)",
+      "category": "configures",
+      "source_desc": "File-based write filter",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "lock",
+      "features_zh": [
+        "基于文件的写入过滤驱动",
+        "保护 PE 运行时文件不被修改",
+        "适用于只读介质运行的 PE"
+      ]
+    },
+    {
+      "id": "cfg_system_textassoc",
+      "source_name": "Text Association",
+      "category": "configures",
+      "source_desc": "Text file associations",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "sliders",
+      "features_zh": [
+        "关联文本文件到默认编辑器",
+        ".txt/.log/.ini 文件双击打开",
+        "提升使用体验"
+      ]
+    },
+    {
+      "id": "cfg_account_admin",
+      "source_name": "Admin Account",
+      "category": "configures",
+      "source_desc": "Built-in admin account config",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "user",
+      "features_zh": [
+        "启用内置管理员账户",
+        "配置默认管理员权限",
+        "无需 UAC 提示直接操作"
+      ]
+    },
+    {
+      "id": "cfg_customization_theme",
+      "source_name": "Customization Theme",
+      "category": "configures",
+      "source_desc": "Theme customization (transparency etc.)",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "sparkle",
+      "features_zh": [
+        "自定义窗口主题透明度",
+        "DWM 桌面效果微调",
+        "Aero Glass 效果参数调整"
+      ]
+    },
+    {
+      "id": "adk_settings",
+      "source_name": "ADK Settings",
+      "category": "adk_ocs",
+      "source_desc": "Basic ADK settings",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "box",
+      "features_zh": [
+        "基础 ADK 组件安装与配置",
+        "WinPE 核心运行环境依赖",
+        "PE 启动的必要条件"
+      ]
+    },
+    {
+      "id": "adk_fonts",
+      "source_name": "Fonts",
+      "category": "adk_ocs",
+      "source_desc": "Font support",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "box",
+      "features_zh": [
+        "中/日/韩等多语言字体支持",
+        "包含 Segoe UI、微软雅黑等字体",
+        "确保 UI 正确渲染多语言文本"
+      ]
+    },
+    {
+      "id": "adk_network",
+      "source_name": "Network Components",
+      "category": "adk_ocs",
+      "source_desc": "ADK network components",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "box",
+      "features_zh": [
+        "ADK 基础网络协议栈",
+        "TCP/IP、DNS、DHCP 客户端",
+        "网络功能的基础层"
+      ]
+    },
+    {
+      "id": "adk_powershell",
+      "source_name": "PowerShell",
+      "category": "adk_ocs",
+      "source_desc": "PowerShell environment",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "terminal",
+      "features_zh": [
+        "PowerShell 5.1/7.x 运行环境",
+        "脚本自动化管理能力",
+        "系统管理和排错利器"
+      ]
+    },
+    {
+      "id": "adk_setup",
+      "source_name": "Setup Components",
+      "category": "adk_ocs",
+      "source_desc": "Setup program components",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "box",
+      "features_zh": [
+        "Windows 安装程序组件",
+        "DISM 工具链支持",
+        "镜像操作和管理工具"
+      ]
+    },
+    {
+      "id": "adk_misc",
+      "source_name": "Miscellaneous",
+      "category": "adk_ocs",
+      "source_desc": "Other ADK components",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "box",
+      "features_zh": [
+        "其他 ADK 可选功能包",
+        "辅助工具和运行库",
+        "扩展 PE 功能边界"
+      ]
+    },
+    {
+      "id": "boot2winre",
+      "source_name": "Boot to WinRE",
+      "category": "components_shell",
+      "source_desc": "Boot to WinRE environment (with WiFi)",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "refresh",
+      "features_zh": [
+        "启动进入 WinRE 恢复环境",
+        "内置 WiFi 网络连接支持",
+        "基于 WinRE 的轻量 Shell 方案"
+      ]
+    },
+    {
+      "id": "shell_explorer",
+      "source_name": "Explorer",
+      "category": "components_shell",
+      "source_desc": "Windows File Explorer (theme/settings)",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "folder",
+      "features_zh": [
+        "Windows 资源管理器完整版",
+        "主题支持和外观定制",
+        "文件复制/移动/删除等核心操作"
+      ]
+    },
+    {
+      "id": "shell_winxshell",
+      "source_name": "WinXShell",
+      "category": "components_shell",
+      "source_desc": "Lightweight Shell alternative",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "monitor",
+      "features_zh": [
+        "轻量级 Shell 替代方案",
+        "低资源占用的文件管理器",
+        "适合内存受限的 PE 环境"
+      ]
+    },
+    {
+      "id": "shell_startmenu_classic",
+      "source_name": "Classic Start Menu",
+      "category": "components_shell",
+      "source_desc": "Classic start menu (Classic Shell / StartIsBack)",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "monitor",
+      "features_zh": [
+        "经典风格开始菜单",
+        "兼容 Classic Shell / StartIsBack",
+        "传统 Windows 操作习惯"
+      ]
+    },
+    {
+      "id": "shell_settings",
+      "source_name": "Shell Settings",
+      "category": "components_shell",
+      "source_desc": "Taskbar/Explorer detailed settings",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "monitor",
+      "features_zh": [
+        "任务栏详细配置选项",
+        "资源管理器行为设置",
+        "Shell 外观深度定制"
+      ]
+    },
+    {
+      "id": "network_full",
+      "source_name": "Full Network Support",
+      "category": "components_network",
+      "source_desc": "Complete network support (TCP/IP/DNS/DHCP/WLAN)",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "globe",
+      "features_zh": [
+        "完整的 TCP/IP 网络协议栈",
+        "DNS 解析 + DHCP 自动获取 IP",
+        "WLAN 无线网卡支持"
+      ]
+    },
+    {
+      "id": "wifi_package",
+      "source_name": "WinPE WiFi Package",
+      "category": "components_network",
+      "source_desc": "WinPE wireless network package",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "wifi",
+      "features_zh": [
+        "WinPE 专用无线网络驱动包",
+        "WiFi 连接管理界面",
+        "移动热点和网络共享"
+      ]
+    },
+    {
+      "id": "rndis",
+      "source_name": "RNDIS Driver",
+      "category": "components_network",
+      "source_desc": "USB network sharing driver (phone USB tethering)",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "globe",
+      "features_zh": [
+        "USB RNDIS 网络驱动",
+        "手机 USB 共享网络接入",
+        "Android/iPhone USB Tethering 支持"
+      ]
+    },
+    {
+      "id": "pppoe",
+      "source_name": "PPPoE Support",
+      "category": "components_network",
+      "source_desc": "PPPoE dial-up connection support",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "globe",
+      "features_zh": [
+        "PPPoE 拨号连接协议支持",
+        "宽带拨号上网能力",
+        "ADSL/光纤直连场景"
+      ]
+    },
+    {
+      "id": "patch_drvinst",
+      "source_name": "DrvInst Patch",
+      "category": "components_network",
+      "source_desc": "Driver installation program patch",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "globe",
+      "features_zh": [
+        "设备驱动安装程序补丁",
+        "修复 PE 下驱动签名强制问题",
+        "允许安装未签名驱动程序"
+      ]
+    },
+    {
+      "id": "audio_core",
+      "source_name": "Audio Core",
+      "category": "components_audio",
+      "source_desc": "Core audio support (WASAPI/MMCSS)",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "speaker",
+      "features_zh": [
+        "WASAPI 音频子系统",
+        "MMCSS 多媒体调度服务",
+        "音频播放和录音基础支持"
+      ]
+    },
+    {
+      "id": "media_player",
+      "source_name": "Windows Media Player",
+      "category": "components_audio",
+      "source_desc": "Windows Media Player",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "music",
+      "features_zh": [
+        "Windows Media Player",
+        "多媒体文件播放能力",
+        "音频/视频回放功能"
+      ]
+    },
+    {
+      "id": "bitlocker",
+      "source_name": "BitLocker",
+      "category": "components_system",
+      "source_desc": "BitLocker disk encryption support",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "lock",
+      "features_zh": [
+        "BitLocker 磁盘加密驱动",
+        "加密分区解锁和访问",
+        "企业安全合规需求"
+      ]
+    },
+    {
+      "id": "cred_dialog",
+      "source_name": "Credential Dialog",
+      "category": "components_system",
+      "source_desc": "Credential dialog (UAC prompt)",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "user",
+      "features_zh": [
+        "UAC 凭据提示对话框",
+        "管理员权限提升提示",
+        "安全上下文切换界面"
+      ]
+    },
+    {
+      "id": "dwm",
+      "source_name": "DWM (Desktop Window Manager)",
+      "category": "components_system",
+      "source_desc": "Desktop Window Manager (Aero effects)",
+      "default_enabled": true,
+      "subgroup": "core",
+      "icon": "sparkle",
+      "features_zh": [
+        "桌面窗口管理器 (DWM)",
+        "Aero 毛玻璃视觉效果",
+        "窗口动画和桌面合成"
+      ]
+    },
+    {
+      "id": "devices_bluetooth",
+      "source_name": "Bluetooth Support",
+      "category": "components_system",
+      "source_desc": "Bluetooth device support",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "bluetooth",
+      "features_zh": [
+        "蓝牙协议栈和驱动",
+        "蓝牙外设连接支持",
+        "耳机/键盘/鼠标等设备"
+      ]
+    },
+    {
+      "id": "devices_camera",
+      "source_name": "Camera Support",
+      "category": "components_system",
+      "source_desc": "Camera device support",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "camera",
+      "features_zh": [
+        "摄像头设备驱动 (UVC)",
+        "图像采集设备支持",
+        "视频通话和拍照功能"
+      ]
+    },
+    {
+      "id": "devices_dsmsvc",
+      "source_name": "DSM Service",
+      "category": "components_system",
+      "source_desc": "Device Settings Manager service",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "cpu",
+      "features_zh": [
+        "设备设置管理器服务",
+        "硬件设备属性配置",
+        "设备管理增强体验"
+      ]
+    },
+    {
+      "id": "devices_printer",
+      "source_name": "Printer Support",
+      "category": "components_system",
+      "source_desc": "Printer and scanner support",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "printer",
+      "features_zh": [
+        "打印机和扫描仪驱动",
+        "本地/网络打印机支持",
+        "文档输出功能"
+      ]
+    },
+    {
+      "id": "ime_zhcn",
+      "source_name": "IME Chinese (Simplified)",
+      "category": "components_system",
+      "source_desc": "Simplified Chinese IME (MS Pinyin/Wubi etc.)",
+      "default_enabled": true,
+      "subgroup": "ime",
+      "icon": "keyboard",
+      "features_zh": [
+        "简体中文输入法引擎",
+        "微软拼音/五笔/郑码等",
+        "中文打字和文字输入"
+      ]
+    },
+    {
+      "id": "ime_zhtw",
+      "source_name": "IME Chinese (Traditional)",
+      "category": "components_system",
+      "source_desc": "Traditional Chinese input method",
+      "default_enabled": false,
+      "subgroup": "ime",
+      "icon": "keyboard",
+      "features_zh": [
+        "繁体中文输入法引擎",
+        "注音/速成/仓颉等输入法",
+        "港台地区用户支持"
+      ]
+    },
+    {
+      "id": "ime_ja",
+      "source_name": "IME Japanese",
+      "category": "components_system",
+      "source_desc": "Japanese input method",
+      "default_enabled": false,
+      "subgroup": "ime",
+      "icon": "keyboard",
+      "features_zh": [
+        "日语 IME 输入法",
+        "MS-IME / ATOK 兼容",
+        "平假名/片假名/汉字转换"
+      ]
+    },
+    {
+      "id": "ime_ko",
+      "source_name": "IME Korean",
+      "category": "components_system",
+      "source_desc": "Korean input method",
+      "default_enabled": false,
+      "subgroup": "ime",
+      "icon": "keyboard",
+      "features_zh": [
+        "韩语 IME 输入法",
+        "韩文输入和转换",
+        "韩国语环境支持"
+      ]
+    },
+    {
+      "id": "ie_browser",
+      "source_name": "Internet Explorer",
+      "category": "components_system",
+      "source_desc": "IE web browser",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "globe",
+      "features_zh": [
+        "Internet Explorer 浏览器",
+        "Web 页面浏览能力",
+        "旧版网站兼容性访问"
+      ]
+    },
+    {
+      "id": "mmc",
+      "source_name": "MMC Snap-ins",
+      "category": "components_system",
+      "source_desc": "Microsoft Management Console (Disk Mgmt etc.)",
+      "default_enabled": true,
+      "subgroup": "core",
+      "icon": "cpu",
+      "features_zh": [
+        "Microsoft 管理控制台",
+        "磁盘管理/服务管理/事件查看器",
+        "系统管理核心工具集"
+      ]
+    },
+    {
+      "id": "msi",
+      "source_name": "MSI Installer",
+      "category": "components_system",
+      "source_desc": "Windows Installer service",
+      "default_enabled": true,
+      "subgroup": "core",
+      "icon": "cpu",
+      "features_zh": [
+        "Windows Installer 服务",
+        ".msi 安装包执行能力",
+        "软件安装和卸载支持"
+      ]
+    },
+    {
+      "id": "mtp_support",
+      "source_name": "MTP Support",
+      "category": "components_system",
+      "source_desc": "MTP device support (Android phone connection)",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "cpu",
+      "features_zh": [
+        "MTP 媒体传输协议",
+        "Android 手机文件传输",
+        "USB 连接手机访问文件"
+      ]
+    },
+    {
+      "id": "netfx",
+      "source_name": ".NET Framework",
+      "category": "components_system",
+      "source_desc": ".NET Framework 3.5 runtime",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "cpu",
+      "features_zh": [
+        ".NET Framework 3.5 运行时",
+        "C#/VB.NET 应用运行基础",
+        "大量 Windows 工具的依赖"
+      ]
+    },
+    {
+      "id": "remote_desktop",
+      "source_name": "Remote Desktop",
+      "category": "components_system",
+      "source_desc": "Remote Desktop (RDP) support",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "monitor",
+      "features_zh": [
+        "远程桌面 (RDP) 客户端",
+        "远程连接其他计算机",
+        "运维和技术支持场景"
+      ]
+    },
+    {
+      "id": "search",
+      "source_name": "Windows Search",
+      "category": "components_system",
+      "source_desc": "Windows indexing service",
+      "default_enabled": false,
+      "subgroup": "core",
+      "icon": "search",
+      "features_zh": [
+        "Windows Search 索引服务",
+        "文件内容快速搜索",
+        "开始菜单即时搜索"
+      ]
+    },
+    {
+      "id": "syswow64_basic",
+      "source_name": "SysWOW64 Basic",
+      "category": "components_system",
+      "source_desc": "WoW64 32-bit compatibility layer base",
+      "default_enabled": true,
+      "subgroup": "core",
+      "icon": "cpu",
+      "features_zh": [
+        "WoW64 32 位兼容层",
+        "运行 32 位应用程序的基础",
+        "x64 PE 上的 32 位软件支持"
+      ]
+    },
+    {
+      "id": "vcruntime",
+      "source_name": "VC++ Runtime",
+      "category": "components_system",
+      "source_desc": "Visual C++ runtime libraries",
+      "default_enabled": true,
+      "subgroup": "core",
+      "icon": "cpu",
+      "features_zh": [
+        "Visual C++ 运行时库 (x86+x64)",
+        "VC++ 应用程序依赖",
+        "大量第三方工具的前置要求"
+      ]
+    },
+    {
+      "id": "acc_notepad",
+      "source_name": "Notepad",
+      "category": "components_system",
+      "source_desc": "Text editor",
+      "default_enabled": true,
+      "subgroup": "accessories",
+      "icon": "fileText",
+      "features_zh": [
+        "Windows 记事本",
+        "纯文本编辑器",
+        "配置文件查看和修改"
+      ]
+    },
+    {
+      "id": "acc_mspaint",
+      "source_name": "Paint",
+      "category": "components_system",
+      "source_desc": "Drawing tool",
+      "default_enabled": false,
+      "subgroup": "accessories",
+      "icon": "image",
+      "features_zh": [
+        "Windows 画图",
+        "简单图像编辑工具",
+        "截图标注和基本绘图"
+      ]
+    },
+    {
+      "id": "acc_snippingtool",
+      "source_name": "Snipping Tool",
+      "category": "components_system",
+      "source_desc": "Screenshot tool",
+      "default_enabled": false,
+      "subgroup": "accessories",
+      "icon": "scissors",
+      "features_zh": [
+        "截图工具",
+        "屏幕区域捕获",
+        "快速截图保存分享"
+      ]
+    },
+    {
+      "id": "acc_winphoto",
+      "source_name": "Photo Viewer",
+      "category": "components_system",
+      "source_desc": "Windows Photo Viewer",
+      "default_enabled": false,
+      "subgroup": "accessories",
+      "icon": "image",
+      "features_zh": [
+        "Windows 照片查看器",
+        "图片预览和幻灯播放",
+        "照片浏览体验"
+      ]
+    },
+    {
+      "id": "acc_accessibility",
+      "source_name": "Accessibility",
+      "category": "components_system",
+      "source_desc": "Accessibility support",
+      "default_enabled": false,
+      "subgroup": "accessories",
+      "icon": "user",
+      "features_zh": [
+        "Windows 辅助功能",
+        "放大镜/讲述人/高对比度",
+        "无障碍使用支持"
+      ]
+    },
+    {
+      "id": "acc_taskmgr",
+      "source_name": "Task Manager",
+      "category": "components_system",
+      "source_desc": "Process and performance monitor",
+      "default_enabled": true,
+      "subgroup": "accessories",
+      "icon": "cpu",
+      "features_zh": [
+        "任务管理器",
+        "进程监控和资源查看",
+        "系统性能诊断工具"
+      ]
+    },
+    {
+      "id": "acc_regedit",
+      "source_name": "Registry Editor",
+      "category": "components_system",
+      "source_desc": "Registry management tool",
+      "default_enabled": true,
+      "subgroup": "accessories",
+      "icon": "terminal",
+      "features_zh": [
+        "注册表编辑器",
+        "系统注册表查看和修改",
+        "高级配置和排错"
+      ]
+    },
+    {
+      "id": "rt_appcompat",
+      "source_name": "App Compatibility",
+      "category": "components_system",
+      "source_desc": "Application compatibility layer",
+      "default_enabled": false,
+      "subgroup": "runtime",
+      "icon": "cpu",
+      "features_zh": [
+        "应用兼容性层",
+        "旧版应用在 PE 上运行",
+        "兼容性 shimming 机制"
+      ]
+    },
+    {
+      "id": "rt_arm64_support",
+      "source_name": "ARM64 x86_64 Support",
+      "category": "components_system",
+      "source_desc": "ARM64 architecture x86_64 compat layer",
+      "default_enabled": false,
+      "subgroup": "runtime",
+      "icon": "cpu",
+      "features_zh": [
+        "ARM64 架构 x86_64 兼容",
+        "在 ARM 设备上运行 x64 应用",
+        "跨架构模拟执行层"
+      ]
+    },
+    {
+      "id": "rt_compatibility",
+      "source_name": "Compatibility Mode",
+      "category": "components_system",
+      "source_desc": "Compatibility mode",
+      "default_enabled": false,
+      "subgroup": "runtime",
+      "icon": "cpu",
+      "features_zh": [
+        "程序兼容模式",
+        "以特定 Windows 版本模式运行",
+        "解决旧软件兼容问题"
+      ]
+    },
+    {
+      "id": "rt_directx",
+      "source_name": "DirectX",
+      "category": "components_system",
+      "source_desc": "DirectX runtime",
+      "default_enabled": false,
+      "subgroup": "runtime",
+      "icon": "play",
+      "features_zh": [
+        "DirectX 运行时库",
+        "游戏和图形应用基础",
+        "GPU 加速渲染支持"
+      ]
+    },
+    {
+      "id": "rt_speech_onecore",
+      "source_name": "Speech OneCore",
+      "category": "components_system",
+      "source_desc": "Speech recognition runtime",
+      "default_enabled": false,
+      "subgroup": "runtime",
+      "icon": "speaker",
+      "features_zh": [
+        "OneCore 语音识别引擎",
+        "语音输入和命令控制",
+        "离线语音识别能力"
+      ]
+    },
+    {
+      "id": "rt_syswow_sapi",
+      "source_name": "SysWOW64 SAPI",
+      "category": "components_system",
+      "source_desc": "WoW64 SAPI support",
+      "default_enabled": false,
+      "subgroup": "runtime",
+      "icon": "speaker",
+      "features_zh": [
+        "WoW64 SAPI 语音接口",
+        "32 位环境语音合成",
+        "TTS 多平台支持"
+      ]
+    },
+    {
+      "id": "uwp_taskbar",
+      "source_name": "UWP Taskbar",
+      "category": "components_system",
+      "source_desc": "UWP taskbar settings (hide search etc.)",
+      "default_enabled": false,
+      "subgroup": "uwp",
+      "icon": "monitor",
+      "features_zh": [
+        "UWP 任务栏定制",
+        "隐藏搜索框/Cortana 等",
+        "精简任务栏外观"
+      ]
+    },
+    {
+      "id": "uwp_startmenu",
+      "source_name": "UWP Start Menu",
+      "category": "components_system",
+      "source_desc": "UWP Start Menu",
+      "default_enabled": false,
+      "subgroup": "uwp",
+      "icon": "grid",
+      "features_zh": [
+        "UWP 开始菜单",
+        "磁贴式现代开始菜单",
+        "Windows 10/11 风格交互"
+      ]
+    },
+    {
+      "id": "uwp_settings",
+      "source_name": "UWP Settings",
+      "category": "components_system",
+      "source_desc": "UWP Settings app",
+      "default_enabled": false,
+      "subgroup": "uwp",
+      "icon": "gear",
+      "features_zh": [
+        "UWP 设置应用",
+        "现代风格系统设置面板",
+        "触控友好的设置界面"
+      ]
+    },
+    {
+      "id": "uwp_ime",
+      "source_name": "UWP IME",
+      "category": "components_system",
+      "source_desc": "UWP input method panel",
+      "default_enabled": false,
+      "subgroup": "uwp",
+      "icon": "keyboard",
+      "features_zh": [
+        "UWP 触控输入面板",
+        "虚拟触摸键盘",
+        "平板和触摸屏设备支持"
+      ]
+    },
+    {
+      "id": "uwp_taskmgr",
+      "source_name": "UWP Task Manager",
+      "category": "components_system",
+      "source_desc": "UWP task manager",
+      "default_enabled": false,
+      "subgroup": "uwp",
+      "icon": "cpu",
+      "features_zh": [
+        "UWP 任务管理器",
+        "现代风格进程管理器",
+        "简洁的系统监控视图"
+      ]
+    },
+    {
+      "id": "uwp_appsrvs",
+      "source_name": "UWP App Services",
+      "category": "components_system",
+      "source_desc": "UWP application services framework",
+      "default_enabled": false,
+      "subgroup": "uwp",
+      "icon": "cpu",
+      "features_zh": [
+        "UWP 应用服务框架",
+        "后台任务和推送通知",
+        "UWP 应用运行基础设施"
+      ]
+    },
+    {
+      "id": "uwp_appxapps",
+      "source_name": "UWP AppX Apps",
+      "category": "components_system",
+      "source_desc": "Pre-installed UWP applications",
+      "default_enabled": false,
+      "subgroup": "uwp",
+      "icon": "grid",
+      "features_zh": [
+        "预装 UWP 应用",
+        "计算器/商店等现代应用",
+        "开箱即用的应用集合"
+      ]
+    },
+    {
+      "id": "drv_system",
+      "source_name": "System Drivers",
+      "category": "drivers",
+      "source_desc": "System drivers (storage/display/audio etc.)",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "wrench",
+      "features_zh": [
+        "系统基础驱动集合",
+        "存储/显示/音频/网络驱动",
+        "PE 硬件兼容性基础保障"
+      ]
+    },
+    {
+      "id": "app_7zip",
+      "source_name": "7-Zip",
+      "category": "apps",
+      "source_desc": "7-Zip compression tool",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "box",
+      "features_zh": [
+        "7-Zip 压缩解压工具",
+        "支持 7z/zip/rar/tar/gz 等格式",
+        "高压缩比文件归档"
+      ]
+    },
+    {
+      "id": "app_explorerpp",
+      "source_name": "Explorer++",
+      "category": "apps",
+      "source_desc": "Enhanced file explorer",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "grid",
+      "features_zh": [
+        "Explorer++ 增强文件管理器",
+        "标签页/双窗格/书签功能",
+        "专业级文件操作体验"
+      ]
+    },
+    {
+      "id": "app_defraggler",
+      "source_name": "Defraggler",
+      "category": "apps",
+      "source_desc": "Disk defragmentation tool",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "disc",
+      "features_zh": [
+        "Defraggler 磁盘碎片整理",
+        "文件/卷级别碎片分析",
+        "磁盘性能优化工具"
+      ]
+    },
+    {
+      "id": "app_imdisk",
+      "source_name": "ImDisk",
+      "category": "apps",
+      "source_desc": "Virtual disk tool",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "disc",
+      "features_zh": [
+        "ImDisk 虚拟磁盘工具",
+        "创建 RAM 磁盘和镜像挂载",
+        "ISO/WIM/VHD 即时挂载"
+      ]
+    },
+    {
+      "id": "app_hotswap",
+      "source_name": "HotSwap!",
+      "category": "apps",
+      "source_desc": "Hard disk hot-swap tool",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "usb",
+      "features_zh": [
+        "HotSwap! 硬盘热插拔",
+        "SATA/eSATA 热拔插支持",
+        "无需重启更换硬盘"
+      ]
+    },
+    {
+      "id": "app_penetwork",
+      "source_name": "PENetwork",
+      "category": "apps",
+      "source_desc": "PE network management tool",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "globe",
+      "features_zh": [
+        "PENetwork 网络管理工具",
+        "IP 配置/DNS 设置/网卡诊断",
+        "PE 网络一站式管理"
+      ]
+    },
+    {
+      "id": "app_yong_ime",
+      "source_name": "Yong IME",
+      "category": "apps",
+      "source_desc": "Yong input method (Chinese)",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "keyboard",
+      "features_zh": [
+        "勇哥输入法",
+        "专为 PE 优化的中文输入法",
+        "小巧高效无需 .NET"
+      ]
+    },
+    {
+      "id": "app_chrome",
+      "source_name": "Chrome Browser",
+      "category": "apps",
+      "source_desc": "Google Chrome browser",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "globe",
+      "features_zh": [
+        "Google Chrome 浏览器",
+        "现代化 Web 浏览体验",
+        "开发者工具和扩展生态"
+      ]
+    },
+    {
+      "id": "mat_office2007",
+      "source_name": "Office 2007",
+      "category": "pematerial",
+      "source_desc": "Microsoft Office 2007",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "fileText",
+      "features_zh": [
+        "Microsoft Office 2007",
+        "Word/Excel/PowerPoint 办公套件",
+        "文档处理和表格计算"
+      ]
+    },
+    {
+      "id": "mat_potplayer",
+      "source_name": "PotPlayer",
+      "category": "pematerial",
+      "source_desc": "PotPlayer video player",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "play",
+      "features_zh": [
+        "PotPlayer 视频播放器",
+        "全格式视频解码支持",
+        "硬件加速高清播放"
+      ]
+    },
+    {
+      "id": "mat_dismpp",
+      "source_name": "Dism++",
+      "category": "pematerial",
+      "source_desc": "Dism++ system image tool",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "wrench",
+      "features_zh": [
+        "Dism++ 系统镜像工具",
+        "WIM 编辑/清理/优化",
+        "镜像体积精简和定制"
+      ]
+    },
+    {
+      "id": "mat_everything",
+      "source_name": "Everything",
+      "category": "pematerial",
+      "source_desc": "Everything file search",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "search",
+      "features_zh": [
+        "Everything 文件搜索",
+        "实时文件名索引引擎",
+        "毫秒级文件定位"
+      ]
+    },
+    {
+      "id": "mat_sumatrapdf",
+      "source_name": "SumatraPDF",
+      "category": "pematerial",
+      "source_desc": "SumatraPDF PDF reader",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "fileText",
+      "features_zh": [
+        "SumatraPDF PDF 阅读器",
+        "轻量高速 PDF 查看",
+        "PDF/EPUB/MOBI/XPS 阅读"
+      ]
+    },
+    {
+      "id": "mat_winntsetup",
+      "source_name": "WinNTSetup",
+      "category": "pematerial",
+      "source_desc": "WinNTSetup system installer",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "disc",
+      "features_zh": [
+        "WinNTSetup 系统安装器",
+        "Windows 安装部署工具",
+        "磁盘分区/引导修复/系统迁移"
+      ]
+    },
+    {
+      "id": "mat_mpcbe",
+      "source_name": "MPC-BE",
+      "category": "pematerial",
+      "source_desc": "MPC-BE media player",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "play",
+      "features_zh": [
+        "MPC-BE 媒体播放器",
+        "MPC-HC 增强分支",
+        "全格式媒体播放方案"
+      ]
+    },
+    {
+      "id": "mat_libreoffice",
+      "source_name": "LibreOffice",
+      "category": "pematerial",
+      "source_desc": "LibreOffice office suite",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "fileText",
+      "features_zh": [
+        "LibreOffice 办公套件",
+        "开源免费 Office 替代品",
+        "Writer/Calc/Impress 完整办公"
+      ]
+    },
+    {
+      "id": "build_iso",
+      "source_name": "Build ISO",
+      "category": "pematerial",
+      "source_desc": "Generate bootable ISO image",
+      "default_enabled": true,
+      "subgroup": null,
+      "icon": "disc",
+      "features_zh": [
+        "生成可启动 ISO 镜像",
+        "使用 oscdimg 创建标准 ISO",
+        "可直接写入 U 盘或光盘"
+      ]
+    },
+    {
+      "id": "build_usb",
+      "source_name": "Create USB",
+      "category": "pematerial",
+      "source_desc": "Create USB boot drive",
+      "default_enabled": false,
+      "subgroup": null,
+      "icon": "usb",
+      "features_zh": [
+        "制作 USB 启动盘",
+        "一键写入 PE 到 USB 设备",
+        "即插即用的便携 PE 环境"
+      ]
+    }
+  ]
+}

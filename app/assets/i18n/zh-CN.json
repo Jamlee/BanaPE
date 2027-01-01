@@ -1,0 +1,647 @@
+{
+  "app": {
+    "name": "BanaPE",
+    "subtitle": "WinPE Builder"
+  },
+  "window": {
+    "controls": "窗口控制",
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "restore": "还原",
+    "close": "关闭"
+  },
+  "toolbar": {
+    "settings": "设置",
+    "logs": "日志",
+    "test": "测试",
+    "about": "关于"
+  },
+  "wizard": {
+    "workflow": "工作流程",
+    "stepSource": "安装源",
+    "stepComponents": "功能方案",
+    "stepOutput": "确认输出",
+    "stepBuild": "构建",
+    "hintSource": "尚未选择",
+    "hintBuild": "可以开始",
+    "hintDone": "已完成",
+    "hintLocked": "先选安装源",
+    "summaryComponents": "{count} 个组件",
+    "planComponents": "{0} 个组件",
+    "planHint": "{plan} · {count} 项",
+    "statusPlan": "{plan} · {count} 个组件",
+    "statusReady": "准备就绪 · {count} 项功能",
+    "recap": "本次任务",
+    "mode": "输出形式",
+    "path": "保存位置",
+    "estimate": "预计体积",
+    "editSource": "改安装源",
+    "editComponents": "改功能方案",
+    "prev": "上一步",
+    "next": "下一步",
+    "nextFeatures": "下一步：选择功能",
+    "nextReview": "下一步：确认输出",
+    "blockedSource": "先选择安装源，再继续",
+    "back": "返回",
+    "startBuild": "开始构建",
+    "building": "构建中 {progress}%",
+    "rebuild": "重新构建",
+    "mode_iso": "ISO 镜像",
+    "mode_usb": "USB 启动盘",
+    "mode_isoDesc": "可启动的 ISO 文件，适合虚拟机、光盘和 U 盘写入工具。",
+    "mode_usbDesc": "直接把 PE 写进可移动磁盘。",
+    "sourceTitle": "选择安装源",
+    "sourceDesc": "选一个放着 Windows 10/11 安装文件的文件夹，BanaPE 会自动找到 install.wim 并读出映像信息。",
+    "sourceMissing": "这个文件夹里没有找到 install.wim，换一个试试。",
+    "sourceMissingBoot": "这个文件夹里没有找到 sources\\boot.wim，换一个试试。",
+    "sourceMissingBoth": "这个文件夹里既没有 install.wim，也没有 sources\\boot.wim，换一个试试。",
+    "sourceMissingFolder": "这个文件夹打不开，检查一下磁盘还在不在。",
+    "sourceMountFailed": "ISO 未能挂载，已记入日志。",
+    "sourceMountCancelled": "ISO 未挂载：管理员未确认。",
+    "sourceMountNoLetter": "ISO 未挂载：Windows 挂上了映像却没给出盘符，已重新卸下。请再试一次，或直接选解开的文件夹。",
+    "sourceDetachPending": "上一个 ISO 仍处于挂载状态，可在资源管理器里断开",
+    "redetect": "重新检测",
+    "adkNote": "留空时自动检测",
+    "emptySourceTitle": "还没有选择安装源",
+    "emptySourceDesc": "选 Windows 的 ISO 文件，或 install.wim 所在的文件夹。ISO 由 BanaPE 挂载，挂载时会请求一次管理员确认。",
+    "pickSourceBtn": "选择源…",
+    "sourceReadyTitle": "安装源已就绪",
+    "advancedOptions": "高级选项",
+    "advancedNote": "启动映像 · ADK 工具包",
+    "bootIndexHelp": "一般保持默认。只有需要构建特定版本时才更改。",
+    "adkEnvNote": "ADK 工具包会自动检测，通常不用设置；自动检测不到时再到「设置」里手动指定。",
+    "goSettings": "打开设置",
+    "change": "更改",
+    "planTitle": "选择功能方案",
+    "planDesc": "从下面三个方案里挑一个最接近你用途的，组件会自动配好。拿不准就用「日常维护」。",
+    "plan_lean": "精简维护",
+    "plan_leanDesc": "只带启动、磁盘管理和基础工具，体积最小。适合装系统、修复引导这类应急场景。",
+    "plan_daily": "日常维护",
+    "plan_dailyDesc": "在精简基础上加入完整网络、声音、中文输入法和常用工具，适合绝大多数维护工作。",
+    "plan_full": "全能工作台",
+    "plan_fullDesc": "在推荐基础上加入远程桌面、蓝牙、影音和办公软件，可以当作随身系统来用。",
+    "planRecommended": "推荐",
+    "planCustomTitle": "自定义方案",
+    "planCustomNote": "你手动改过开关，当前是自定义方案。",
+    "resetPlan": "恢复推荐方案",
+    "planMeta": "{count} 项 · 约 {size} MB",
+    "customToggleShow": "自定义组件",
+    "customToggleHide": "收起组件列表",
+    "customToggleNote": "需要细调时展开，可以搜索、逐项开关、查看说明",
+    "statEnabled": "已启用",
+    "statDisabled": "未启用",
+    "statSize": "预计体积增量",
+    "toggleHint": "勾选要加入本次构建的组件。",
+    "pickComponent": "选一个组件",
+    "pickComponentDesc": "选中一个组件，查看它的用途与来源。",
+    "searchComponents": "搜索组件",
+    "allCategories": "全部分类",
+    "enableAll": "全部启用",
+    "disableAll": "全部停用",
+    "noMatch": "没有匹配的组件",
+    "componentTree": "组件树",
+    "treeSummary": "已启用 {enabled}/{total}",
+    "expandAll": "展开全部",
+    "collapseAll": "收起全部",
+    "toggleBranch": "切换「{name}」的全部组件",
+    "toggleBranchOpen": "展开或收起「{name}」",
+    "stepOf": "第 {current} 步，共 {total} 步",
+    "outputTitle": "确认并输出",
+    "outputDesc": "核对要构建的内容，选好保存位置，然后开始构建。",
+    "reviewTitle": "本次构建",
+    "reviewSource": "安装源",
+    "reviewFeatures": "功能方案",
+    "reviewOutput": "保存位置",
+    "reviewHint": "确认无误后点右下角「开始构建」。构建期间请保持 BanaPE 打开。",
+    "pathPlaceholder": "选择输出目录...",
+    "checklist": "构建前检查",
+    "checkSource": "源映像",
+    "checkAdk": "ADK",
+    "checkComponents": "组件",
+    "checkOutput": "输出目录",
+    "adkAuto": "自动检测",
+    "buildDescIdle": "确认无误后开始。共 11 个步骤，完成后产物保存在输出目录。",
+    "buildDescRunning": "正在构建，请保持 BanaPE 打开。",
+    "buildPhase": "第 {current} / {total} 步 · 保持 BanaPE 打开",
+    "buildDescDone": "构建完成，产物已保存。",
+    "readyFigure": "就绪",
+    "readyHint": "点右下角「开始构建」，依次执行 11 个步骤。",
+    "doneHint": "产物已保存到 {path}",
+    "buildDone": "构建完成",
+    "buildIdle": "尚未开始",
+    "auxStatus": "仅查看，没有正在执行的构建",
+    "statusSource": "已检测到 {version}",
+    "statusNoSource": "还没有选择安装源",
+    "statusComponents": "已启用 {count}/{total} 个组件",
+    "statusOutput": "输出到 {path}",
+    "statusNoOutput": "还没有选择输出目录",
+    "settingsDesc": "构建环境与诊断工具，日常使用一般不用改。",
+    "sectionEnvironment": "构建环境",
+    "sectionDiagnostics": "诊断",
+    "adkSettingDesc": "ADK 工具包位置。留空自动检测，找不到时再手动指定。",
+    "testEntryTitle": "自动化自检",
+    "testEntryDesc": "对一个已构建的 ISO 跑一遍自动化测试，日常构建不需要。",
+    "openTest": "打开自检",
+    "testParams": "测试参数",
+    "language": "语言",
+    "defaultOutput": "默认输出目录",
+    "logEntries": "条日志",
+    "testDesc": "参数一般保持默认，选好 ISO 直接运行即可。",
+    "aboutDesc": "BanaPE 用 Windows 安装源制作 WinPE 维护环境。",
+    "languages": "可切换语言",
+    "basedOn": "组件模型"
+  },
+  "status": {
+    "source": "源文件",
+    "components": "组件",
+    "notSet": "未设置"
+  },
+  "sidebar": {
+    "title": "组件列表"
+  },
+  "categories": {
+    "configures": "构建配置",
+    "adk_ocs": "ADK 可选组件",
+    "components_shell": "Shell 界面",
+    "components_network": "网络组件",
+    "components_audio": "音频支持",
+    "components_system": "系统组件",
+    "drivers": "硬件驱动",
+    "apps": "应用程序",
+    "pematerial": "PE 额外材料"
+  },
+  "subcategories": {
+    "core": "系统核心",
+    "ime": "输入法",
+    "accessories": "系统附件",
+    "runtime": "运行库",
+    "uwp": "UWP 应用"
+  },
+  "components": {
+    "cfg_build_catalog": {
+      "name": "完整目录",
+      "desc": "完整目录文件与 TTS 语音"
+    },
+    "cfg_loader_network": {
+      "name": "加载器网络",
+      "desc": "加载时初始化网络连接"
+    },
+    "cfg_system_audio": {
+      "name": "音频驱动补丁",
+      "desc": "音频驱动补丁"
+    },
+    "cfg_system_computername": {
+      "name": "计算机名称",
+      "desc": "计算机名称设置"
+    },
+    "cfg_system_peversion": {
+      "name": "PE 版本",
+      "desc": "PE 版本信息配置"
+    },
+    "cfg_system_productoptions": {
+      "name": "产品选项",
+      "desc": "产品选项 (安全模式等)"
+    },
+    "cfg_system_fbwf": {
+      "name": "FBWF 过滤器",
+      "desc": "基于文件的写入过滤器"
+    },
+    "cfg_system_textassoc": {
+      "name": "文本关联",
+      "desc": "文本文件关联"
+    },
+    "cfg_account_admin": {
+      "name": "管理员账户",
+      "desc": "内置管理员账户配置"
+    },
+    "cfg_customization_theme": {
+      "name": "主题自定义",
+      "desc": "主题自定义 (透明度等)"
+    },
+    "adk_settings": {
+      "name": "ADK 设置",
+      "desc": "ADK 基础设置"
+    },
+    "adk_fonts": {
+      "name": "字体",
+      "desc": "字体支持"
+    },
+    "adk_network": {
+      "name": "网络组件",
+      "desc": "ADK 网络组件"
+    },
+    "adk_powershell": {
+      "name": "PowerShell",
+      "desc": "PowerShell 环境"
+    },
+    "adk_setup": {
+      "name": "安装程序组件",
+      "desc": "安装程序组件"
+    },
+    "adk_misc": {
+      "name": "其他组件",
+      "desc": "其他 ADK 组件"
+    },
+    "boot2winre": {
+      "name": "启动到 WinRE",
+      "desc": "启动到 WinRE 环境 (含 WiFi)"
+    },
+    "shell_explorer": {
+      "name": "资源管理器",
+      "desc": "Windows 资源管理器 (主题/设置)"
+    },
+    "shell_winxshell": {
+      "name": "WinXShell",
+      "desc": "轻量级 Shell 替代方案"
+    },
+    "shell_startmenu_classic": {
+      "name": "经典开始菜单",
+      "desc": "经典开始菜单 (Classic Shell / StartIsBack)"
+    },
+    "shell_settings": {
+      "name": "Shell 设置",
+      "desc": "任务栏/资源管理器详细设置"
+    },
+    "network_full": {
+      "name": "完整网络支持",
+      "desc": "完整网络支持 (TCP/IP/DNS/DHCP/WLAN)"
+    },
+    "wifi_package": {
+      "name": "WinPE 无线包",
+      "desc": "WinPE 无线网络包"
+    },
+    "rndis": {
+      "name": "RNDIS 驱动",
+      "desc": "USB 网络共享驱动 (手机USB共享)"
+    },
+    "pppoe": {
+      "name": "PPPoE 支持",
+      "desc": "PPPoE 拨号连接支持"
+    },
+    "patch_drvinst": {
+      "name": "DrvInst 补丁",
+      "desc": "驱动安装程序补丁"
+    },
+    "audio_core": {
+      "name": "音频核心",
+      "desc": "核心音频支持 (WASAPI/MMCSS)"
+    },
+    "media_player": {
+      "name": "媒体播放器",
+      "desc": "Windows Media Player"
+    },
+    "bitlocker": {
+      "name": "BitLocker",
+      "desc": "BitLocker 磁盘加密支持"
+    },
+    "cred_dialog": {
+      "name": "凭据对话框",
+      "desc": "凭据对话框 (UAC提示)"
+    },
+    "dwm": {
+      "name": "DWM 桌面窗口管理器",
+      "desc": "桌面窗口管理器 (Aero效果)"
+    },
+    "devices_bluetooth": {
+      "name": "蓝牙支持",
+      "desc": "蓝牙设备支持"
+    },
+    "devices_camera": {
+      "name": "摄像头支持",
+      "desc": "摄像头设备支持"
+    },
+    "devices_dsmsvc": {
+      "name": "DSM 服务",
+      "desc": "设备设置管理器服务"
+    },
+    "devices_printer": {
+      "name": "打印机支持",
+      "desc": "打印机和扫描仪支持"
+    },
+    "ime_zhcn": {
+      "name": "简体中文输入法",
+      "desc": "简体中文输入法 (微软拼音/五笔等)"
+    },
+    "ime_zhtw": {
+      "name": "繁体中文输入法",
+      "desc": "繁体中文输入法"
+    },
+    "ime_ja": {
+      "name": "日语输入法",
+      "desc": "日语输入法"
+    },
+    "ime_ko": {
+      "name": "韩语输入法",
+      "desc": "韩语输入法"
+    },
+    "ie_browser": {
+      "name": "IE 浏览器",
+      "desc": "IE 浏览器"
+    },
+    "mmc": {
+      "name": "MMC 控制台",
+      "desc": "Microsoft 管理控制台 (磁盘管理等)"
+    },
+    "msi": {
+      "name": "MSI 安装程序",
+      "desc": "Windows Installer 服务"
+    },
+    "mtp_support": {
+      "name": "MTP 支持",
+      "desc": "MTP 设备支持 (Android手机连接)"
+    },
+    "netfx": {
+      "name": ".NET Framework",
+      "desc": ".NET Framework 3.5 运行时"
+    },
+    "remote_desktop": {
+      "name": "远程桌面",
+      "desc": "远程桌面 (RDP) 支持"
+    },
+    "search": {
+      "name": "Windows 搜索",
+      "desc": "Windows 索引服务"
+    },
+    "syswow64_basic": {
+      "name": "SysWOW64 基础",
+      "desc": "WoW64 32位兼容层基础支持"
+    },
+    "vcruntime": {
+      "name": "VC++ 运行时",
+      "desc": "Visual C++ 运行时库"
+    },
+    "acc_notepad": {
+      "name": "记事本",
+      "desc": "文本编辑器"
+    },
+    "acc_mspaint": {
+      "name": "画图",
+      "desc": "绘图工具"
+    },
+    "acc_snippingtool": {
+      "name": "截图工具",
+      "desc": "屏幕截图工具"
+    },
+    "acc_winphoto": {
+      "name": "照片查看器",
+      "desc": "Windows 照片查看器"
+    },
+    "acc_accessibility": {
+      "name": "辅助功能",
+      "desc": "辅助功能支持"
+    },
+    "acc_taskmgr": {
+      "name": "任务管理器",
+      "desc": "进程和性能监控"
+    },
+    "acc_regedit": {
+      "name": "注册表编辑器",
+      "desc": "注册表管理工具"
+    },
+    "rt_appcompat": {
+      "name": "应用兼容层",
+      "desc": "应用兼容性层"
+    },
+    "rt_arm64_support": {
+      "name": "ARM64 兼容层",
+      "desc": "ARM64 架构 x86_64 兼容层"
+    },
+    "rt_compatibility": {
+      "name": "兼容模式",
+      "desc": "兼容模式"
+    },
+    "rt_directx": {
+      "name": "DirectX",
+      "desc": "DirectX 运行时"
+    },
+    "rt_speech_onecore": {
+      "name": "语音识别运行时",
+      "desc": "语音识别运行时"
+    },
+    "rt_syswow_sapi": {
+      "name": "SysWOW64 SAPI",
+      "desc": "WoW64 SAPI 支持"
+    },
+    "uwp_taskbar": {
+      "name": "UWP 任务栏",
+      "desc": "UWP 任务栏设置 (隐藏搜索框等)"
+    },
+    "uwp_startmenu": {
+      "name": "UWP 开始菜单",
+      "desc": "UWP 开始菜单"
+    },
+    "uwp_settings": {
+      "name": "UWP 设置",
+      "desc": "UWP 设置应用"
+    },
+    "uwp_ime": {
+      "name": "UWP 输入法",
+      "desc": "UWP 输入法面板"
+    },
+    "uwp_taskmgr": {
+      "name": "UWP 任务管理器",
+      "desc": "UWP 任务管理器"
+    },
+    "uwp_appsrvs": {
+      "name": "UWP 应用服务",
+      "desc": "UWP 应用服务框架"
+    },
+    "uwp_appxapps": {
+      "name": "UWP 预装应用",
+      "desc": "预装 UWP 应用"
+    },
+    "drv_system": {
+      "name": "系统驱动",
+      "desc": "系统驱动 (存储/显示/音频等)"
+    },
+    "app_7zip": {
+      "name": "7-Zip",
+      "desc": "7-Zip 压缩工具"
+    },
+    "app_explorerpp": {
+      "name": "Explorer++",
+      "desc": "增强型资源管理器"
+    },
+    "app_defraggler": {
+      "name": "Defraggler",
+      "desc": "磁盘碎片整理工具"
+    },
+    "app_imdisk": {
+      "name": "ImDisk",
+      "desc": "虚拟磁盘工具"
+    },
+    "app_hotswap": {
+      "name": "HotSwap!",
+      "desc": "硬盘热插拔工具"
+    },
+    "app_penetwork": {
+      "name": "PENetwork",
+      "desc": "PE 网络管理工具"
+    },
+    "app_yong_ime": {
+      "name": "勇哥输入法",
+      "desc": "勇哥输入法 (中文)"
+    },
+    "app_chrome": {
+      "name": "Chrome 浏览器",
+      "desc": "Google Chrome 浏览器"
+    },
+    "mat_office2007": {
+      "name": "Office 2007",
+      "desc": "Microsoft Office 2007"
+    },
+    "mat_potplayer": {
+      "name": "PotPlayer",
+      "desc": "PotPlayer 视频播放器"
+    },
+    "mat_dismpp": {
+      "name": "Dism++",
+      "desc": "Dism++ 系统镜像工具"
+    },
+    "mat_everything": {
+      "name": "Everything",
+      "desc": "Everything 文件搜索"
+    },
+    "mat_sumatrapdf": {
+      "name": "SumatraPDF",
+      "desc": "SumatraPDF PDF阅读器"
+    },
+    "mat_winntsetup": {
+      "name": "WinNTSetup",
+      "desc": "WinNTSetup 系统安装工具"
+    },
+    "mat_mpcbe": {
+      "name": "MPC-BE",
+      "desc": "MPC-BE 媒体播放器"
+    },
+    "mat_libreoffice": {
+      "name": "LibreOffice",
+      "desc": "LibreOffice 办公套件"
+    },
+    "build_iso": {
+      "name": "生成 ISO",
+      "desc": "生成可启动 ISO 镜像"
+    },
+    "build_usb": {
+      "name": "制作 USB",
+      "desc": "制作 USB 启动盘"
+    }
+  },
+  "pages": {
+    "source": {
+      "title": "Windows 源配置",
+      "adkTitle": "ADK 配置",
+      "pathLabel": "源文件夹路径",
+      "pathPlaceholder": "选择 Windows 安装源...",
+      "browse": "浏览...",
+      "detected": "已检测到：{filename}（{version}，{size}）",
+      "version": "版本",
+      "size": "大小",
+      "images": "映像数",
+      "bootIndex": "启动映像索引",
+      "image": "映像 {index}",
+      "adkPathLabel": "ADK 安装路径",
+      "adkPlaceholder": "自动检测..."
+    },
+    "component": {
+      "idLabel": "ID",
+      "categoryLabel": "分类",
+      "enabled": "已启用",
+      "disabled": "已禁用",
+      "descTitle": "功能描述",
+      "infoTitle": "技术信息",
+      "whatItDoes": "该组件的作用",
+      "wimSource": "WimBuilder2 来源"
+    },
+    "build": {
+      "logTitle": "输出日志",
+      "noLog": "尚无构建日志",
+      "logEmptyHint": "开始构建后，11 个步骤的进度会实时\n记录在这里。",
+      "clear": "清空",
+      "copy": "复制",
+      "copyAll": "复制全部"
+    },
+    "logs": {
+      "title": "构建日志",
+      "noLog": "暂无日志记录。"
+    },
+    "test": {
+      "title": "自动化测试套件",
+      "isoPath": "ISO 路径",
+      "bootIndex": "启动索引",
+      "timeout": "超时（秒）",
+      "runBtn": "运行测试",
+      "running": "运行中",
+      "resultsTitle": "测试结果",
+      "executing": "正在对挂载的 PE 映像执行测试...",
+      "logTitle": "测试日志"
+    }
+  },
+  "steps": [
+    {
+      "name": "准备工作目录",
+      "desc": "正在创建工作目录..."
+    },
+    {
+      "name": "复制 boot.wim",
+      "desc": "正在复制 boot.wim..."
+    },
+    {
+      "name": "挂载 WIM 映像",
+      "desc": "正在挂载映像..."
+    },
+    {
+      "name": "映射驱动器",
+      "desc": "正在映射驱动器..."
+    },
+    {
+      "name": "加载注册表",
+      "desc": "正在加载注册表..."
+    },
+    {
+      "name": "应用补丁",
+      "desc": "正在应用补丁..."
+    },
+    {
+      "name": "卸载注册表",
+      "desc": "正在卸载注册表..."
+    },
+    {
+      "name": "清理日志文件",
+      "desc": "正在清理日志..."
+    },
+    {
+      "name": "提交 WIM 映像",
+      "desc": "正在提交映像..."
+    },
+    {
+      "name": "导出优化 WIM",
+      "desc": "正在导出镜像..."
+    },
+    {
+      "name": "创建启动 ISO",
+      "desc": "正在生成 ISO..."
+    }
+  ],
+  "log": {
+    "buildStarted": "=== BanaPE 构建已开始 ===",
+    "adminRequired": "挂载映像并加载其注册表配置单元需要管理员权限，BanaPE 正在以管理员身份重新启动：请在 Windows 提示中允许一次。",
+    "adminDeclined": "无法以管理员身份重新启动 BanaPE：{error}。本次没有开始构建。",
+    "adminResumeDetails": "已以管理员身份重新启动：向导状态已恢复。源：{source}；输出：{output}；启动索引：{boot}。请确认后点「开始构建」。",
+    "adminUnavailable": "找不到存放恢复文件的用户目录，BanaPE 没有重新启动。请改用管理员身份运行。",
+    "wimDetected": "WIM 文件检测成功",
+    "wimFailed": "WIM 文件检测失败",
+    "buildComplete": "构建成功完成！",
+    "logsCopied": "日志已复制到剪贴板",
+    "step": "[步骤 {current}/{total}] {name}",
+    "sourceInfo": "源：{path}",
+    "componentInfo": "已选 {count} 个组件",
+    "targetInfo": "目标：{drive} ({type})"
+  },
+  "contentStatus": {
+    "configure": "配置您的 WinPE 构建"
+  },
+  "locale": {
+    "followSystem": "跟随系统"
+  }
+}

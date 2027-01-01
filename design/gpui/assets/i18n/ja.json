@@ -1,0 +1,647 @@
+{
+  "app": {
+    "name": "BanaPE",
+    "subtitle": "WinPE Builder"
+  },
+  "window": {
+    "controls": "ウィンドウ操作",
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "restore": "元に戻す",
+    "close": "閉じる"
+  },
+  "toolbar": {
+    "settings": "設定",
+    "logs": "ログ",
+    "test": "テスト",
+    "about": "について"
+  },
+  "status": {
+    "source": "ソース",
+    "components": "コンポーネント",
+    "notSet": "未設定"
+  },
+  "wizard": {
+    "workflow": "ワークフロー",
+    "stepSource": "ソース",
+    "stepComponents": "機能",
+    "stepOutput": "確認",
+    "stepBuild": "ビルド",
+    "hintSource": "未選択",
+    "hintBuild": "準備完了",
+    "hintDone": "完了",
+    "hintLocked": "先にソースを選択",
+    "summaryComponents": "{count} 個",
+    "planComponents": "{0} コンポーネント",
+    "planHint": "{plan} · {count} 項目",
+    "statusPlan": "{plan} · {count} コンポーネント",
+    "statusReady": "準備完了 · {count} 項目",
+    "recap": "実行内容",
+    "mode": "出力形式",
+    "path": "保存先",
+    "estimate": "推定サイズ",
+    "editSource": "ソースを変更",
+    "editComponents": "機能を変更",
+    "prev": "戻る",
+    "next": "次へ",
+    "nextFeatures": "次へ：機能を選ぶ",
+    "nextReview": "次へ：出力を確認",
+    "blockedSource": "先にソースを選択してください",
+    "back": "戻る",
+    "startBuild": "ビルド開始",
+    "building": "ビルド中 {progress}%",
+    "rebuild": "もう一度ビルド",
+    "mode_iso": "ISO イメージ",
+    "mode_usb": "USB ドライブ",
+    "mode_isoDesc": "仮想マシン、ディスク、書き込みツール向けの起動可能な ISO です。",
+    "mode_usbDesc": "PE をリムーバブルドライブへ直接書き込みます。",
+    "sourceTitle": "ソースを選択",
+    "sourceDesc": "Windows 10/11 のインストールファイルが入ったフォルダーを選ぶと、install.wim を自動で見つけてイメージ情報を読み取ります。",
+    "sourceMissing": "選択したフォルダーに install.wim が見つかりません。",
+    "sourceMissingBoot": "選択したフォルダーに sources\\boot.wim が見つかりません。",
+    "sourceMissingBoth": "選択したフォルダーに install.wim も sources\\boot.wim も見つかりません。",
+    "sourceMissingFolder": "選択したフォルダーを開けません。",
+    "sourceMountFailed": "ISO をマウントできませんでした。理由はログに記録しています。",
+    "sourceMountCancelled": "ISO はマウントされませんでした。管理者の許可が取り消されました。",
+    "sourceMountNoLetter": "ISO はマウントされませんでした。Windows はイメージを接続しましたがドライブ文字を割り当てなかったため、接続を解除しました。もう一度試すか、展開したフォルダーを選んでください。",
+    "sourceDetachPending": "前の ISO はまだマウントされています。エクスプローラーで切断できます",
+    "redetect": "再検出",
+    "adkNote": "空欄なら自動検出",
+    "emptySourceTitle": "ソースがまだ選ばれていません",
+    "emptySourceDesc": "Windows の ISO ファイル、または install.wim のあるフォルダーを選んでください。ISO は BanaPE がマウントします。マウント時に管理者の確認を一度求めます。",
+    "pickSourceBtn": "ソースを選択…",
+    "sourceReadyTitle": "ソースの準備ができました",
+    "advancedOptions": "詳細オプション",
+    "advancedNote": "ブート イメージ · ADK ツールキット",
+    "bootIndexHelp": "通常はそのままで構いません。特定のエディションを作るときだけ変更します。",
+    "adkEnvNote": "ADK ツールキットは自動検出されます。検出できない場合のみ「設定」で指定してください。",
+    "goSettings": "設定を開く",
+    "change": "変更",
+    "planTitle": "機能セットを\n選択",
+    "planDesc": "用途に最も近いものを 1 つ選べば、コンポーネントは自動で構成されます。迷ったら「日常メンテナンス」のままで大丈夫です。",
+    "plan_lean": "最小レスキュー",
+    "plan_leanDesc": "起動・ディスク管理・基本ツールのみ。最も小さいイメージで、インストールや応急修理に向きます。",
+    "plan_daily": "日常メンテナンス",
+    "plan_dailyDesc": "フル ネットワーク、サウンド、中国語入力、定番ツールを追加。ほとんどの保守作業に最適です。",
+    "plan_full": "フル ワークベンチ",
+    "plan_fullDesc": "リモート デスクトップ、Bluetooth、メディア、Office アプリも追加し、持ち運べるシステムとして使えます。",
+    "planRecommended": "おすすめ",
+    "planCustomTitle": "カスタム セット",
+    "planCustomNote": "スイッチを手動で変更したため、カスタム セットになっています。",
+    "resetPlan": "おすすめに戻す",
+    "planMeta": "{count} 項目 · 約 {size} MB",
+    "customToggleShow": "コンポーネントをカスタマイズ",
+    "customToggleHide": "コンポーネント一覧を閉じる",
+    "customToggleNote": "開くと検索・個別の切り替え・説明の確認ができます",
+    "statEnabled": "有効",
+    "statDisabled": "無効",
+    "statSize": "推定増加サイズ",
+    "toggleHint": "このビルドに含めるコンポーネントをオンにします。",
+    "pickComponent": "コンポーネントを選択",
+    "pickComponentDesc": "コンポーネントを選ぶと、役割と出所を確認できます。",
+    "searchComponents": "コンポーネントを検索",
+    "allCategories": "すべてのカテゴリ",
+    "enableAll": "すべて有効",
+    "disableAll": "すべて無効",
+    "noMatch": "一致するコンポーネントがありません",
+    "componentTree": "コンポーネント ツリー",
+    "treeSummary": "{enabled}/{total} 有効",
+    "expandAll": "すべて展開",
+    "collapseAll": "すべて折りたたむ",
+    "toggleBranch": "「{name}」のコンポーネントをすべて切り替え",
+    "toggleBranchOpen": "「{name}」を展開または折りたたむ",
+    "stepOf": "ステップ {current} / {total}",
+    "outputTitle": "確認と出力",
+    "outputDesc": "ビルド内容を確認し、保存先を選んでから開始します。",
+    "reviewTitle": "このビルド",
+    "reviewSource": "Windows ソース",
+    "reviewFeatures": "機能セット",
+    "reviewOutput": "保存先",
+    "reviewHint": "問題なければ右下の「ビルド開始」を押してください。実行中は BanaPE を開いたままにしてください。",
+    "pathPlaceholder": "出力先を選択...",
+    "checklist": "ビルド前の確認",
+    "checkSource": "ソースイメージ",
+    "checkAdk": "ADK",
+    "checkComponents": "コンポーネント",
+    "checkOutput": "出力先",
+    "adkAuto": "自動検出",
+    "buildDescIdle": "準備ができたら開始します。11 つの手順が順に実行され、結果は出力フォルダーに保存されます。",
+    "buildDescRunning": "ビルド中です。BanaPE を開いたままにしてください。",
+    "buildPhase": "ステップ {current} / {total} · BanaPE を開いたまま",
+    "buildDescDone": "ビルドが完了し、保存されました。",
+    "readyFigure": "準備完了",
+    "readyHint": "右下の「ビルド開始」を押すと、下の 11 つの手順が順に実行されます。",
+    "doneHint": "{path} に保存しました",
+    "buildDone": "ビルド完了",
+    "buildIdle": "未開始",
+    "auxStatus": "閲覧のみ（ビルドは実行していません）",
+    "statusSource": "{version} を検出",
+    "statusNoSource": "ソースが未選択です",
+    "statusComponents": "{count}/{total} 個を有効化",
+    "statusOutput": "出力先 {path}",
+    "statusNoOutput": "出力先が未設定です",
+    "settingsDesc": "ビルド環境と診断ツール。通常は変更不要です。",
+    "sectionEnvironment": "ビルド環境",
+    "sectionDiagnostics": "診断",
+    "adkSettingDesc": "ADK ツールキットの場所。空欄なら自動検出します。検出できない場合のみ指定してください。",
+    "testEntryTitle": "自動セルフテスト",
+    "testEntryDesc": "ビルド済み ISO に対して自動テストを実行します。通常のビルドには不要です。",
+    "openTest": "セルフテストを開く",
+    "testParams": "テスト パラメーター",
+    "language": "言語",
+    "defaultOutput": "既定の出力先",
+    "logEntries": "件",
+    "testDesc": "ほとんどの場合デフォルトのままで構いません。ISO を指定して実行します。",
+    "aboutDesc": "BanaPE は Windows インストールソースから WinPE を構築します。",
+    "languages": "対応言語",
+    "basedOn": "コンポーネント構成"
+  },
+  "sidebar": {
+    "title": "コンポーネント"
+  },
+  "categories": {
+    "configures": "構成",
+    "adk_ocs": "ADK オプション",
+    "components_shell": "シェル",
+    "components_network": "ネットワーク",
+    "components_audio": "オーディオ",
+    "components_system": "システム コンポーネント",
+    "drivers": "ドライバー",
+    "apps": "アプリケーション",
+    "pematerial": "PE マテリアル"
+  },
+  "subcategories": {
+    "core": "システム コア",
+    "ime": "入力メソッド",
+    "accessories": "アクセサリ",
+    "runtime": "ランタイム",
+    "uwp": "UWP アプリ"
+  },
+  "components": {
+    "cfg_build_catalog": {
+      "name": "完全カタログ",
+      "desc": "完全カタログファイルと TTS 音声"
+    },
+    "cfg_loader_network": {
+      "name": "ローダー ネットワーク",
+      "desc": "ロード時にネットワークを初期化"
+    },
+    "cfg_system_audio": {
+      "name": "オーディオ ドライバー パッチ",
+      "desc": "オーディオ ドライバー パッチ"
+    },
+    "cfg_system_computername": {
+      "name": "コンピューター名",
+      "desc": "コンピューター名の設定"
+    },
+    "cfg_system_peversion": {
+      "name": "PE バージョン",
+      "desc": "PE バージョン情報の構成"
+    },
+    "cfg_system_productoptions": {
+      "name": "製品オプション",
+      "desc": "製品オプション (セーフモード等)"
+    },
+    "cfg_system_fbwf": {
+      "name": "FBWF (フィルター)",
+      "desc": "ファイルベース書き込みフィルター"
+    },
+    "cfg_system_textassoc": {
+      "name": "テキスト関連付け",
+      "desc": "テキストファイルの関連付け"
+    },
+    "cfg_account_admin": {
+      "name": "管理者アカウント",
+      "desc": "組み込み管理者アカウント構成"
+    },
+    "cfg_customization_theme": {
+      "name": "カスタマイズ テーマ",
+      "desc": "テーマ カスタマイズ (透明度等)"
+    },
+    "adk_settings": {
+      "name": "ADK 設定",
+      "desc": "ADK 基本設定"
+    },
+    "adk_fonts": {
+      "name": "フォント",
+      "desc": "フォント サポート"
+    },
+    "adk_network": {
+      "name": "ネットワーク コンポーネント",
+      "desc": "ADK ネットワーク コンポーネント"
+    },
+    "adk_powershell": {
+      "name": "PowerShell",
+      "desc": "PowerShell 環境"
+    },
+    "adk_setup": {
+      "name": "セットアップ コンポーネント",
+      "desc": "セットアップ プログラム コンポーネント"
+    },
+    "adk_misc": {
+      "name": "その他",
+      "desc": "その他の ADK コンポーネント"
+    },
+    "boot2winre": {
+      "name": "WinRE へブート",
+      "desc": "WinRE 環境へブート (WiFi 含む)"
+    },
+    "shell_explorer": {
+      "name": "エクスプローラー",
+      "desc": "Windows ファイル エクスプローラー (テーマ/設定)"
+    },
+    "shell_winxshell": {
+      "name": "WinXShell",
+      "desc": "軽量シェル代替案"
+    },
+    "shell_startmenu_classic": {
+      "name": "クラシック スタートメニュー",
+      "desc": "クラシック スタートメニュー (Classic Shell / StartIsBack)"
+    },
+    "shell_settings": {
+      "name": "シェル設定",
+      "desc": "タスクバー/エクスプローラー詳細設定"
+    },
+    "network_full": {
+      "name": "フル ネットワーク サポート",
+      "desc": "完全なネットワーク サポート (TCP/IP/DNS/DHCP/WLAN)"
+    },
+    "wifi_package": {
+      "name": "WinPE WiFi パッケージ",
+      "desc": "WinPE 無線ネットワーク パッケージ"
+    },
+    "rndis": {
+      "name": "RNDIS ドライバー",
+      "desc": "USB ネットワーク共有ドライバー (スマホ USB ヶザリング)"
+    },
+    "pppoe": {
+      "name": "PPPoE サポート",
+      "desc": "PPPoE ダイヤルアップ接続サポート"
+    },
+    "patch_drvinst": {
+      "name": "DrvInst パッチ",
+      "desc": "ドライバー インストーラー パッチ"
+    },
+    "audio_core": {
+      "name": "オーディオ コア",
+      "desc": "コア オーディオ サポート (WASAPI/MMCSS)"
+    },
+    "media_player": {
+      "name": "Windows Media Player",
+      "desc": "Windows Media Player"
+    },
+    "bitlocker": {
+      "name": "BitLocker",
+      "desc": "BitLocker ディスク暗号化サポート"
+    },
+    "cred_dialog": {
+      "name": "資格情報ダイアログ",
+      "desc": "資格情報ダイアログ (UAC プロンプト)"
+    },
+    "dwm": {
+      "name": "DWM (デスクトップウィンドウマネージャ)",
+      "desc": "デスクトップ ウィンドウ マネージャー (Aero 効果)"
+    },
+    "devices_bluetooth": {
+      "name": "Bluetooth サポート",
+      "desc": "Bluetooth デバイス サポート"
+    },
+    "devices_camera": {
+      "name": "カメラ サポート",
+      "desc": "カメラ デバイス サポート"
+    },
+    "devices_dsmsvc": {
+      "name": "DSM サービス",
+      "desc": "デバイス設定マネージャー サービス"
+    },
+    "devices_printer": {
+      "name": "プリンター サポート",
+      "desc": "プリンターとスキャナー サポート"
+    },
+    "ime_zhcn": {
+      "name": "IME 中国語(簡体)",
+      "desc": "簡体字中国語入力方式 (MS ピンイン/五筆等)"
+    },
+    "ime_zhtw": {
+      "name": "IME 中国語(繁体)",
+      "desc": "繁体字中国語入力方式"
+    },
+    "ime_ja": {
+      "name": "IME 日本語",
+      "desc": "日本語入力方式"
+    },
+    "ime_ko": {
+      "name": "IME 韓国語",
+      "desc": "韓国語入力方式"
+    },
+    "ie_browser": {
+      "name": "Internet Explorer",
+      "desc": "IE ウェブブラウザ"
+    },
+    "mmc": {
+      "name": "MMC スナップイン",
+      "desc": "Microsoft 管理コンソール (ディスク管理等)"
+    },
+    "msi": {
+      "name": "MSI インストーラー",
+      "desc": "Windows Installer サービス"
+    },
+    "mtp_support": {
+      "name": "MTP サポート",
+      "desc": "MTP デバイス サポート (Android 携帯接続)"
+    },
+    "netfx": {
+      "name": ".NET Framework",
+      "desc": ".NET Framework 3.5 ランタイム"
+    },
+    "remote_desktop": {
+      "name": "リモート デスクトップ",
+      "desc": "リモート デスクトップ (RDP) サポート"
+    },
+    "search": {
+      "name": "Windows 検索",
+      "desc": "Windows インデックス サービス"
+    },
+    "syswow64_basic": {
+      "name": "SysWOW64 基本",
+      "desc": "WoW64 32ビット互換レイヤー基本"
+    },
+    "vcruntime": {
+      "name": "VC++ ランタイム",
+      "desc": "Visual C++ ランタイム ライブラリ"
+    },
+    "acc_notepad": {
+      "name": "メモ帳",
+      "desc": "テキスト エディター"
+    },
+    "acc_mspaint": {
+      "name": "ペイント",
+      "desc": "描画ツール"
+    },
+    "acc_snippingtool": {
+      "name": "切り取りツール",
+      "desc": "スクリーンショット ツール"
+    },
+    "acc_winphoto": {
+      "name": "フォト ビューアー",
+      "desc": "Windows フォト ビューアー"
+    },
+    "acc_accessibility": {
+      "name": "アクセシビリティ",
+      "desc": "アクセシビリティ サポート"
+    },
+    "acc_taskmgr": {
+      "name": "タスクマネージャー",
+      "desc": "プロセスとパフォーマンス モニター"
+    },
+    "acc_regedit": {
+      "name": "レジストリ エディター",
+      "desc": "レジストリ管理ツール"
+    },
+    "rt_appcompat": {
+      "name": "アプリ互換性",
+      "desc": "アプリケーション互換性レイヤー"
+    },
+    "rt_arm64_support": {
+      "name": "ARM64 x86_64 サポート",
+      "desc": "ARM64 アーキテクチャ x86_64 互換レイヤー"
+    },
+    "rt_compatibility": {
+      "name": "互換モード",
+      "desc": "互換モード"
+    },
+    "rt_directx": {
+      "name": "DirectX",
+      "desc": "DirectX ランタイム"
+    },
+    "rt_speech_onecore": {
+      "name": "Speech OneCore",
+      "desc": "音声認識ランタイム"
+    },
+    "rt_syswow_sapi": {
+      "name": "SysWOW64 SAPI",
+      "desc": "WoW64 SAPI サポート"
+    },
+    "uwp_taskbar": {
+      "name": "UWP タスクバー",
+      "desc": "UWP タスクバー設定 (検索非表示等)"
+    },
+    "uwp_startmenu": {
+      "name": "UWP スタートメニュー",
+      "desc": "UWP スタートメニュー"
+    },
+    "uwp_settings": {
+      "name": "UWP 設定",
+      "desc": "UWP 設定アプリ"
+    },
+    "uwp_ime": {
+      "name": "UWP IME",
+      "desc": "UWP 入力パネル"
+    },
+    "uwp_taskmgr": {
+      "name": "UWP タスクマネージャー",
+      "desc": "UWP タスクマネージャー"
+    },
+    "uwp_appsrvs": {
+      "name": "UWP アプリ サービス",
+      "desc": "UWP アプリケーション サービス フレームワーク"
+    },
+    "uwp_appxapps": {
+      "name": "UWP AppX アプリ",
+      "desc": "プレインストール UWP アプリ"
+    },
+    "drv_system": {
+      "name": "システム ドライバー",
+      "desc": "システム ドライバー (ストレージ/ディスプレイ/オーディオ等)"
+    },
+    "app_7zip": {
+      "name": "7-Zip",
+      "desc": "7-Zip 圧縮ツール"
+    },
+    "app_explorerpp": {
+      "name": "Explorer++",
+      "desc": "拡張ファイル エクスプローラー"
+    },
+    "app_defraggler": {
+      "name": "Defraggler",
+      "desc": "ディスク最適化ツール"
+    },
+    "app_imdisk": {
+      "name": "ImDisk",
+      "desc": "仮想ディスク ツール"
+    },
+    "app_hotswap": {
+      "name": "HotSwap!",
+      "desc": "ハードディスク ホットスワップ ツール"
+    },
+    "app_penetwork": {
+      "name": "PENetwork",
+      "desc": "PE ネットワーク管理ツール"
+    },
+    "app_yong_ime": {
+      "name": "Yong IME",
+      "desc": "Yong 入力方式 (中国語)"
+    },
+    "app_chrome": {
+      "name": "Chrome ブラウザ",
+      "desc": "Google Chrome ブラウザ"
+    },
+    "mat_office2007": {
+      "name": "Office 2007",
+      "desc": "Microsoft Office 2007"
+    },
+    "mat_potplayer": {
+      "name": "PotPlayer",
+      "desc": "PotPlayer 動画プレイヤー"
+    },
+    "mat_dismpp": {
+      "name": "Dism++",
+      "desc": "Dism++ システムイメージ ツール"
+    },
+    "mat_everything": {
+      "name": "Everything",
+      "desc": "Everything ファイル検索"
+    },
+    "mat_sumatrapdf": {
+      "name": "SumatraPDF",
+      "desc": "SumatraPDF PDF リーダー"
+    },
+    "mat_winntsetup": {
+      "name": "WinNTSetup",
+      "desc": "WinNTSetup システムインストーラー"
+    },
+    "mat_mpcbe": {
+      "name": "MPC-BE",
+      "desc": "MPC-BE メディアプレイヤー"
+    },
+    "mat_libreoffice": {
+      "name": "LibreOffice",
+      "desc": "LibreOffice オフィススイート"
+    },
+    "build_iso": {
+      "name": "ISO 作成",
+      "desc": "ブータブル ISO イメージを生成"
+    },
+    "build_usb": {
+      "name": "USB 作成",
+      "desc": "USB ブートドライブを作成"
+    }
+  },
+  "pages": {
+    "source": {
+      "title": "Windows ソース設定",
+      "adkTitle": "ADK 設定",
+      "pathLabel": "ソースフォルダーパス",
+      "pathPlaceholder": "Windows インストールソースを選択...",
+      "browse": "参照...",
+      "detected": "検出されました：{filename}（{version}、{size}）",
+      "version": "バージョン",
+      "size": "サイズ",
+      "images": "イメージ数",
+      "bootIndex": "ブートイメージインデックス",
+      "image": "イメージ {index}",
+      "adkPathLabel": "ADK インストールパス",
+      "adkPlaceholder": "自動検出..."
+    },
+    "component": {
+      "idLabel": "ID",
+      "categoryLabel": "カテゴリ",
+      "enabled": "有効",
+      "disabled": "無効",
+      "descTitle": "説明",
+      "infoTitle": "技術情報",
+      "whatItDoes": "このコンポーネントの機能",
+      "wimSource": "WimBuilder2 ソース"
+    },
+    "build": {
+      "logTitle": "出力ログ",
+      "noLog": "ビルドログはまだありません",
+      "logEmptyHint": "ビルドを開始すると、11 つのステップの進捗が\nここに記録されます。",
+      "clear": "クリア",
+      "copy": "コピー",
+      "copyAll": "すべてコピー"
+    },
+    "logs": {
+      "title": "ビルドログ",
+      "noLog": "ログエントリはありません。"
+    },
+    "test": {
+      "title": "自動テストスイート",
+      "isoPath": "ISO パス",
+      "bootIndex": "ブートインデックス",
+      "timeout": "タイムアウト(秒)",
+      "runBtn": "テスト実行",
+      "running": "実行中",
+      "resultsTitle": "テスト結果",
+      "executing": "マウントされたPEイメージに対してテストを実行中...",
+      "logTitle": "テストログ"
+    }
+  },
+  "steps": [
+    {
+      "name": "作業フォルダー準備",
+      "desc": "作業フォルダーを作成中..."
+    },
+    {
+      "name": "boot.wim をコピー",
+      "desc": "boot.wim をコピー中..."
+    },
+    {
+      "name": "WIM イメージをマウント",
+      "desc": "イメージをマウント中..."
+    },
+    {
+      "name": "ドライブを割り当て",
+      "desc": "ドライブを割り当て中..."
+    },
+    {
+      "name": "レジストリを読み込み",
+      "desc": "レジストリを読み込み中..."
+    },
+    {
+      "name": "パッチを適用",
+      "desc": "パッチを適用中..."
+    },
+    {
+      "name": "レジストリを解放",
+      "desc": "レジストリを解放中..."
+    },
+    {
+      "name": "ログを整理",
+      "desc": "ログを整理中..."
+    },
+    {
+      "name": "WIM イメージを確定",
+      "desc": "イメージを確定中..."
+    },
+    {
+      "name": "最適化 WIM を出力",
+      "desc": "WIM を出力中..."
+    },
+    {
+      "name": "起動 ISO を作成",
+      "desc": "ISO を作成中..."
+    }
+  ],
+  "log": {
+    "buildStarted": "=== BanaPE ビルド開始 ===",
+    "adminRequired": "イメージのマウントとレジストリハイブの読み込みには管理者権限が必要です。BanaPE を管理者として再起動します。Windows の確認を一度許可してください。",
+    "adminDeclined": "BanaPE を管理者として再起動できませんでした: {error}。ビルドは開始していません。",
+    "adminResumeDetails": "管理者として再起動しました。ウィザードの状態を復元しました。ソース：{source}、出力：{output}、ブートインデックス：{boot}。確認してから「ビルド開始」を押してください。",
+    "adminUnavailable": "復元ファイルを置くユーザーフォルダーが見つからないため、BanaPE は再起動しませんでした。管理者として実行してください。",
+    "wimDetected": "WIM ファイルが正常に検出されました",
+    "wimFailed": "WIM ファイルの検出に失敗しました",
+    "buildComplete": "ビルドが正常に完了しました！",
+    "logsCopied": "ログがクリップボードにコピーされました",
+    "step": "[ステップ {current}/{total}] {name}",
+    "sourceInfo": "ソース：{path}",
+    "componentInfo": "{count} 個のコンポーネントが選択されています",
+    "targetInfo": "ターゲット：{drive} ({type})"
+  },
+  "contentStatus": {
+    "configure": "WinPE ビルドを設定"
+  },
+  "locale": {
+    "followSystem": "システムに従う"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "assets/**/*.json (assets/fonts excluded) + templates/placeholders.json + tokens.json",
+  "count": 13,
+  "sha256_12": "9D14893B4510",
+  "app_pairs": 8,
+  "definition": "screenshot-baseline.md §2 条 10",
+  "note": "Same five-part definition as the font and shell digests. Sorted by path relative to gpui/, forward slashes, ASCII case-sensitive; one line per file `rel/path SPACE sha256[:12] UPPER`, joined with \\n, no trailing newline. The files that have an app counterpart are also compared byte for byte against BanaPE-gpui/app/assets.",
+  "files": {
+    "assets/build-steps-source.json": "454B5E90F178",
+    "assets/build-steps-three-state.json": "D477F309A72C",
+    "assets/components.json": "23771CD3AF57",
+    "assets/engine-log.json": "27FD30013B00",
+    "assets/i18n/en.json": "C43E9267A4B9",
+    "assets/i18n/ja.json": "B73E7857E7B2",
+    "assets/i18n/ko.json": "D3570E9381DB",
+    "assets/i18n/ru.json": "D61275F8B9CC",
+    "assets/i18n/zh-CN.json": "2119587BB009",
+    "assets/icons.json": "87722ECAE97C",
+    "assets/languages.json": "2DF332913FBF",
+    "templates/placeholders.json": "B59BD532B643",
+    "tokens.json": "07EAFAC43A78"
+  }
+}

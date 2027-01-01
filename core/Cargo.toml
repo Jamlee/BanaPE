@@ -1,0 +1,19 @@
+[package]
+name = "banape-core"
+version = "0.1.0"
+description = "BanaPE build engine, patch system and self-test suite as a UI-agnostic library"
+authors = ["BanaPE"]
+edition = "2021"
+
+[lib]
+name = "banape_core"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+regex = "1"
+tokio = { version = "1", features = ["full"] }
+rfd = "0.14"
+chrono = { version = "0.4", features = ["serde"] }
+sevenz-rust = "0.6"

@@ -1,0 +1,647 @@
+{
+  "app": {
+    "name": "BanaPE",
+    "subtitle": "WinPE Builder"
+  },
+  "window": {
+    "controls": "Управление окном",
+    "minimize": "Свернуть",
+    "maximize": "Развернуть",
+    "restore": "Восстановить",
+    "close": "Закрыть"
+  },
+  "toolbar": {
+    "settings": "Настройки",
+    "logs": "Журнал",
+    "test": "Тест",
+    "about": "О программе"
+  },
+  "status": {
+    "source": "Источник",
+    "components": "Компоненты",
+    "notSet": "Не задано"
+  },
+  "wizard": {
+    "workflow": "Процесс",
+    "stepSource": "Источник",
+    "stepComponents": "Функции",
+    "stepOutput": "Проверка",
+    "stepBuild": "Сборка",
+    "hintSource": "Не выбран",
+    "hintBuild": "Готово к запуску",
+    "hintDone": "Готово",
+    "hintLocked": "Сначала выберите источник",
+    "summaryComponents": "Компонентов: {count}",
+    "planComponents": "компонентов: {0}",
+    "planHint": "{plan} · {count} эл.",
+    "statusPlan": "{plan} · {count} компонентов",
+    "statusReady": "Готово · {count} функций",
+    "recap": "Текущая задача",
+    "mode": "Формат вывода",
+    "path": "Сохранить в",
+    "estimate": "Оценка размера",
+    "editSource": "Сменить источник",
+    "editComponents": "Сменить функции",
+    "prev": "Назад",
+    "next": "Далее",
+    "nextFeatures": "Далее: выбор функций",
+    "nextReview": "Далее: проверка вывода",
+    "blockedSource": "Сначала выберите источник",
+    "back": "Назад",
+    "startBuild": "Начать сборку",
+    "building": "Сборка {progress}%",
+    "rebuild": "Собрать снова",
+    "mode_iso": "Образ ISO",
+    "mode_usb": "USB-накопитель",
+    "mode_isoDesc": "Загрузочный ISO для виртуальных машин, дисков и программ записи.",
+    "mode_usbDesc": "Запись PE напрямую на съёмный накопитель.",
+    "sourceTitle": "Выберите источник",
+    "sourceDesc": "Укажите папку с файлами установки Windows 10/11 — BanaPE сам найдёт install.wim и прочитает образ.",
+    "sourceMissing": "В выбранной папке нет install.wim.",
+    "sourceMissingBoot": "В выбранной папке нет sources\\boot.wim.",
+    "sourceMissingBoth": "В выбранной папке нет ни install.wim, ни sources\\boot.wim.",
+    "sourceMissingFolder": "Не удаётся открыть выбранную папку.",
+    "sourceMountFailed": "Не удалось смонтировать ISO. Причина записана в журнал.",
+    "sourceMountCancelled": "ISO не смонтирован: подтверждение прав администратора отклонено.",
+    "sourceMountNoLetter": "ISO не смонтирован: Windows подключил образ, но не выдал букву диска, поэтому подключение снято. Попробуйте ещё раз или выберите распакованную папку.",
+    "sourceDetachPending": "Предыдущий ISO всё ещё смонтирован; отключите его в проводнике",
+    "redetect": "Определить снова",
+    "adkNote": "Пусто — определить автоматически",
+    "emptySourceTitle": "Источник ещё не выбран",
+    "emptySourceDesc": "Выберите ISO-файл Windows или папку с install.wim. BanaPE монтирует ISO сам; при монтировании запросит права администратора один раз.",
+    "pickSourceBtn": "Выбрать источник…",
+    "sourceReadyTitle": "Источник готов",
+    "advancedOptions": "Дополнительные параметры",
+    "advancedNote": "Загрузочный образ · набор ADK",
+    "bootIndexHelp": "Обычно менять не нужно — только для сборки конкретного выпуска.",
+    "adkEnvNote": "Набор ADK определяется автоматически. Указывайте вручную в «Настройках», только если он не найден.",
+    "goSettings": "Открыть настройки",
+    "change": "Изменить",
+    "planTitle": "Выберите набор функций",
+    "planDesc": "Выберите ближайший к вашей задаче вариант — компоненты настроятся сами. Если сомневаетесь, оставьте «Ежедневное обслуживание».",
+    "plan_lean": "Минимальный спасатель",
+    "plan_leanDesc": "Только загрузка, дисковые утилиты и основы. Самый маленький образ — для установки Windows и срочного ремонта.",
+    "plan_daily": "Ежедневное обслуживание",
+    "plan_dailyDesc": "Полная сеть, звук, китайская раскладка и повседневные инструменты. Подходит для большинства задач.",
+    "plan_full": "Полная мастерская",
+    "plan_fullDesc": "Добавлены удалённый рабочий стол, Bluetooth, мультимедиа и офисные программы — PE можно носить как систему.",
+    "planRecommended": "Рекомендуется",
+    "planCustomTitle": "Свой набор",
+    "planCustomNote": "Вы вручную меняли переключатели, поэтому это свой набор.",
+    "resetPlan": "Сбросить к рекомендуемому",
+    "planMeta": "{count} эл. · около {size} МБ",
+    "customToggleShow": "Настроить компоненты",
+    "customToggleHide": "Скрыть список компонентов",
+    "customToggleNote": "Откройте, чтобы искать, переключать и читать описания",
+    "statEnabled": "Включено",
+    "statDisabled": "Выключено",
+    "statSize": "Оценка прироста",
+    "toggleHint": "Включите переключатели компонентов, которые войдут в эту сборку.",
+    "pickComponent": "Выберите компонент",
+    "pickComponentDesc": "Выберите компонент, чтобы увидеть его назначение и источник.",
+    "searchComponents": "Поиск компонентов",
+    "allCategories": "Все категории",
+    "enableAll": "Включить все",
+    "disableAll": "Отключить все",
+    "noMatch": "Нет подходящих компонентов",
+    "componentTree": "Дерево компонентов",
+    "treeSummary": "включено {enabled} из {total}",
+    "expandAll": "Развернуть всё",
+    "collapseAll": "Свернуть всё",
+    "toggleBranch": "Переключить все компоненты в {name}",
+    "toggleBranchOpen": "Развернуть или свернуть {name}",
+    "stepOf": "Шаг {current} из {total}",
+    "outputTitle": "Проверка и вывод",
+    "outputDesc": "Проверьте состав сборки, выберите место сохранения и запустите.",
+    "reviewTitle": "Эта сборка",
+    "reviewSource": "Источник Windows",
+    "reviewFeatures": "Набор функций",
+    "reviewOutput": "Сохранить в",
+    "reviewHint": "Если всё верно, нажмите «Начать сборку» справа внизу. Во время сборки не закрывайте BanaPE.",
+    "pathPlaceholder": "Выберите папку вывода...",
+    "checklist": "Перед сборкой",
+    "checkSource": "Исходный образ",
+    "checkAdk": "ADK",
+    "checkComponents": "Компоненты",
+    "checkOutput": "Папка вывода",
+    "adkAuto": "Автоопределение",
+    "buildDescIdle": "Запускайте, когда готовы. Одиннадцать шагов выполняются по порядку, результат сохраняется в папку вывода.",
+    "buildDescRunning": "Идёт сборка — не закрывайте BanaPE.",
+    "buildPhase": "Шаг {current} / {total} · Не закрывайте BanaPE",
+    "buildDescDone": "Сборка завершена, результат сохранён.",
+    "readyFigure": "Готово",
+    "readyHint": "Нажмите «Начать сборку» справа внизу — BanaPE выполнит одиннадцать шагов ниже по порядку.",
+    "doneHint": "Сохранено в {path}",
+    "buildDone": "Сборка завершена",
+    "buildIdle": "Не запущена",
+    "auxStatus": "Только просмотр — сборка не идёт",
+    "statusSource": "Обнаружено: {version}",
+    "statusNoSource": "Источник не выбран",
+    "statusComponents": "Включено {count} из {total}",
+    "statusOutput": "Вывод: {path}",
+    "statusNoOutput": "Папка вывода не задана",
+    "settingsDesc": "Среда сборки и диагностика. Обычно менять ничего не нужно.",
+    "sectionEnvironment": "Среда сборки",
+    "sectionDiagnostics": "Диагностика",
+    "adkSettingDesc": "Путь к набору ADK. Оставьте пустым для автоопределения; указывайте, только если он не найден.",
+    "testEntryTitle": "Автотест",
+    "testEntryDesc": "Запускает автотесты на собранном ISO. Для обычной сборки не нужен.",
+    "openTest": "Открыть автотест",
+    "testParams": "Параметры теста",
+    "language": "Язык",
+    "defaultOutput": "Папка вывода по умолчанию",
+    "logEntries": "записей",
+    "testDesc": "Обычно достаточно значений по умолчанию — укажите ISO и запустите.",
+    "aboutDesc": "BanaPE собирает WinPE из источника установки Windows.",
+    "languages": "Языки",
+    "basedOn": "Модель компонентов"
+  },
+  "sidebar": {
+    "title": "Компоненты"
+  },
+  "categories": {
+    "configures": "Конфигурация",
+    "adk_ocs": "Доп. компоненты ADK",
+    "components_shell": "Оболочка",
+    "components_network": "Сеть",
+    "components_audio": "Аудио",
+    "components_system": "Системные компоненты",
+    "drivers": "Драйверы",
+    "apps": "Приложения",
+    "pematerial": "Материалы PE"
+  },
+  "subcategories": {
+    "core": "Ядро системы",
+    "ime": "Методы ввода",
+    "accessories": "Стандартные программы",
+    "runtime": "Среды выполнения",
+    "uwp": "Приложения UWP"
+  },
+  "components": {
+    "cfg_build_catalog": {
+      "name": "Полный каталог",
+      "desc": "Полный файл каталога и голоса TTS"
+    },
+    "cfg_loader_network": {
+      "name": "Сеть загрузчика",
+      "desc": "Инициализация сети при загрузке"
+    },
+    "cfg_system_audio": {
+      "name": "Патч аудиодрайвера",
+      "desc": "Патч для аудиодрайверов"
+    },
+    "cfg_system_computername": {
+      "name": "Имя компьютера",
+      "desc": "Настройки имени компьютера"
+    },
+    "cfg_system_peversion": {
+      "name": "Версия PE",
+      "desc": "Конфигурация версии PE"
+    },
+    "cfg_system_productoptions": {
+      "name": "Параметры продукта",
+      "desc": "Параметры продукта (Безопасный режим и т.д.)"
+    },
+    "cfg_system_fbwf": {
+      "name": "FBWF (фильтр)",
+      "desc": "Фильтр записи на основе файлов"
+    },
+    "cfg_system_textassoc": {
+      "name": "Связь текста",
+      "desc": "Связи текстовых файлов"
+    },
+    "cfg_account_admin": {
+      "name": "Учетная запись админа",
+      "desc": "Конфигурация встроенной учётной записи администратора"
+    },
+    "cfg_customization_theme": {
+      "name": "Кастомизация темы",
+      "desc": "Кастомизация темы (прозрачность и т.д.)"
+    },
+    "adk_settings": {
+      "name": "Настройки ADK",
+      "desc": "Базовые настройки ADK"
+    },
+    "adk_fonts": {
+      "name": "Шрифты",
+      "desc": "Поддержка шрифтов"
+    },
+    "adk_network": {
+      "name": "Сетевые компоненты",
+      "desc": "Сетевые компоненты ADK"
+    },
+    "adk_powershell": {
+      "name": "PowerShell",
+      "desc": "Окружение PowerShell"
+    },
+    "adk_setup": {
+      "name": "Компоненты установки",
+      "desc": "Компоненты программы установки"
+    },
+    "adk_misc": {
+      "name": "Прочее",
+      "desc": "Другие компоненты ADK"
+    },
+    "boot2winre": {
+      "name": "Загрузка в WinRE",
+      "desc": "Загрузка в среду WinRE (с WiFi)"
+    },
+    "shell_explorer": {
+      "name": "Проводник",
+      "desc": "Проводник Windows (тема/настройки)"
+    },
+    "shell_winxshell": {
+      "name": "WinXShell",
+      "desc": "Лёгкая альтернатива оболочки"
+    },
+    "shell_startmenu_classic": {
+      "name": "Классическое меню Пуск",
+      "desc": "Классическое меню Пуск (Classic Shell / StartIsBack)"
+    },
+    "shell_settings": {
+      "name": "Настройки оболочки",
+      "desc": "Подробные настройки панели задач/проводника"
+    },
+    "network_full": {
+      "name": "Полная поддержка сети",
+      "desc": "Полная поддержка сети (TCP/IP/DNS/DHCP/WLAN)"
+    },
+    "wifi_package": {
+      "name": "Пакет WinPE WiFi",
+      "desc": "Пакет беспроводной сети WinPE"
+    },
+    "rndis": {
+      "name": "Драйвер RNDIS",
+      "desc": "Драйвер общего доступа к USB (телефон USB)"
+    },
+    "pppoe": {
+      "name": "Поддержка PPPoE",
+      "desc": "Поддержка PPPoE-подключения"
+    },
+    "patch_drvinst": {
+      "name": "Патч DrvInst",
+      "desc": "Патч установщика драйверов"
+    },
+    "audio_core": {
+      "name": "Ядро аудио",
+      "desc": "Базовая поддержка аудио (WASAPI/MMCSS)"
+    },
+    "media_player": {
+      "name": "Windows Media Player",
+      "desc": "Windows Media Player"
+    },
+    "bitlocker": {
+      "name": "BitLocker",
+      "desc": "Поддержка шифрования дисков BitLocker"
+    },
+    "cred_dialog": {
+      "name": "Диалог учётных данных",
+      "desc": "Диалог учётных данных (приглашение UAC)"
+    },
+    "dwm": {
+      "name": "DWM (диспетчер окон)",
+      "desc": "Диспетчер окон рабочего стола (эффект Aero)"
+    },
+    "devices_bluetooth": {
+      "name": "Поддержка Bluetooth",
+      "desc": "Поддержка устройств Bluetooth"
+    },
+    "devices_camera": {
+      "name": "Поддержка камеры",
+      "desc": "Поддержка устройств камеры"
+    },
+    "devices_dsmsvc": {
+      "name": "Служба DSM",
+      "desc": "Служба диспетчера настроек устройства"
+    },
+    "devices_printer": {
+      "name": "Поддержка принтеров",
+      "desc": "Поддержка принтеров и сканеров"
+    },
+    "ime_zhcn": {
+      "name": "IME Китайский (упрощ.)",
+      "desc": "Метод ввода упрощённого китайского (MS Pinyin/Wubi и т.д.)"
+    },
+    "ime_zhtw": {
+      "name": "IME Китайский (трад.)",
+      "desc": "Метод ввода традиционного китайского"
+    },
+    "ime_ja": {
+      "name": "IME Японский",
+      "desc": "Метод ввода японского"
+    },
+    "ime_ko": {
+      "name": "IME Корейский",
+      "desc": "Метод ввода корейского"
+    },
+    "ie_browser": {
+      "name": "Internet Explorer",
+      "desc": "Веб-браузер IE"
+    },
+    "mmc": {
+      "name": "ММС-модули",
+      "desc": "Консоль управления Microsoft (управление дисками и т.д.)"
+    },
+    "msi": {
+      "name": "Установщик MSI",
+      "desc": "Служба установщика Windows"
+    },
+    "mtp_support": {
+      "name": "Поддержка MTP",
+      "desc": "Поддержка устройств MTP (подключение Android)"
+    },
+    "netfx": {
+      "name": ".NET Framework",
+      "desc": "Среда выполнения .NET Framework 3.5"
+    },
+    "remote_desktop": {
+      "name": "Удалённый рабочий стол",
+      "desc": "Поддержка удалённого рабочего стола (RDP)"
+    },
+    "search": {
+      "name": "Поиск Windows",
+      "desc": "Служба индексации Windows"
+    },
+    "syswow64_basic": {
+      "name": "SysWOW64 базовая",
+      "desc": "Базовая поддержка слоя совместимости WoW64 32-бит"
+    },
+    "vcruntime": {
+      "name": "VC++ Runtime",
+      "desc": "Библиотеки времени выполнения Visual C++"
+    },
+    "acc_notepad": {
+      "name": "Блокнот",
+      "desc": "Текстовый редактор"
+    },
+    "acc_mspaint": {
+      "name": "Paint",
+      "desc": "Инструмент рисования"
+    },
+    "acc_snippingtool": {
+      "name": "Ножницы",
+      "desc": "Инструмент для снимков экрана"
+    },
+    "acc_winphoto": {
+      "name": "Просмотр фотографий",
+      "desc": "Просмотрщик фотографий Windows"
+    },
+    "acc_accessibility": {
+      "name": "Спец. возможности",
+      "desc": "Поддержка специальных возможностей"
+    },
+    "acc_taskmgr": {
+      "name": "Диспетчер задач",
+      "desc": "Монитор процессов и производительности"
+    },
+    "acc_regedit": {
+      "name": "Редактор реестра",
+      "desc": "Инструмент управления реестром"
+    },
+    "rt_appcompat": {
+      "name": "Совместимость приложений",
+      "desc": "Слой совместимости приложений"
+    },
+    "rt_arm64_support": {
+      "name": "Поддержка ARM64",
+      "desc": "Слой совместимости ARM64 x86_64"
+    },
+    "rt_compatibility": {
+      "name": "Режим совместимости",
+      "desc": "Режим совместимости"
+    },
+    "rt_directx": {
+      "name": "DirectX",
+      "desc": "Среда выполнения DirectX"
+    },
+    "rt_speech_onecore": {
+      "name": "Speech OneCore",
+      "desc": "Среда распознавания речи"
+    },
+    "rt_syswow_sapi": {
+      "name": "SysWOW64 SAPI",
+      "desc": "Поддержка SAPI WoW64"
+    },
+    "uwp_taskbar": {
+      "name": "Панель задач UWP",
+      "desc": "Настройки панели задач UWP (скрыть поиск и т.д.)"
+    },
+    "uwp_startmenu": {
+      "name": "Меню Пуск UWP",
+      "desc": "Меню Пуск UWP"
+    },
+    "uwp_settings": {
+      "name": "Настройки UWP",
+      "desc": "Приложение настроек UWP"
+    },
+    "uwp_ime": {
+      "name": "IME UWP",
+      "desc": "Панель ввода UWP"
+    },
+    "uwp_taskmgr": {
+      "name": "Диспетчер задач UWP",
+      "desc": "Диспетчер задач UWP"
+    },
+    "uwp_appsrvs": {
+      "name": "Службы приложений UWP",
+      "desc": "Каркас служб приложений UWP"
+    },
+    "uwp_appxapps": {
+      "name": "Предустановленные приложения UWP",
+      "desc": "Предустановленные приложения UWP"
+    },
+    "drv_system": {
+      "name": "Системные драйверы",
+      "desc": "Системные драйверы (хранилище/дисплей/аудио и т.д.)"
+    },
+    "app_7zip": {
+      "name": "7-Zip",
+      "desc": "Инструмент сжатия 7-Zip"
+    },
+    "app_explorerpp": {
+      "name": "Explorer++",
+      "desc": "Расширенный проводник"
+    },
+    "app_defraggler": {
+      "name": "Defraggler",
+      "desc": "Инструмент дефрагментации диска"
+    },
+    "app_imdisk": {
+      "name": "ImDisk",
+      "desc": "Инструмент виртуальных дисков"
+    },
+    "app_hotswap": {
+      "name": "HotSwap!",
+      "desc": "Инструмент горячей замены жёсткого диска"
+    },
+    "app_penetwork": {
+      "name": "PENetwork",
+      "desc": "Инstrument управления сетью PE"
+    },
+    "app_yong_ime": {
+      "name": "Yong IME",
+      "desc": "Метод ввода Yong (китайский)"
+    },
+    "app_chrome": {
+      "name": "Chrome",
+      "desc": "Веб-браузер Google Chrome"
+    },
+    "mat_office2007": {
+      "name": "Office 2007",
+      "desc": "Microsoft Office 2007"
+    },
+    "mat_potplayer": {
+      "name": "PotPlayer",
+      "desc": "Видеоплеер PotPlayer"
+    },
+    "mat_dismpp": {
+      "name": "Dism++",
+      "desc": "Инструмент системных образов Dism++"
+    },
+    "mat_everything": {
+      "name": "Everything",
+      "desc": "Поиск файлов Everything"
+    },
+    "mat_sumatrapdf": {
+      "name": "SumatraPDF",
+      "desc": "Читатель PDF SumatraPDF"
+    },
+    "mat_winntsetup": {
+      "name": "WinNTSetup",
+      "desc": "Инструмент установки системы WinNTSetup"
+    },
+    "mat_mpcbe": {
+      "name": "MPC-BE",
+      "desc": "Медиаплеер MPC-BE"
+    },
+    "mat_libreoffice": {
+      "name": "LibreOffice",
+      "desc": "Офисный пакет LibreOffice"
+    },
+    "build_iso": {
+      "name": "Создать ISO",
+      "desc": "Генерация загрузочного образа ISO"
+    },
+    "build_usb": {
+      "name": "Создать USB",
+      "desc": "Создание загрузочного USB-накопителя"
+    }
+  },
+  "pages": {
+    "source": {
+      "title": "Настройка источника Windows",
+      "adkTitle": "Настройка ADK",
+      "pathLabel": "Путь к папке источника",
+      "pathPlaceholder": "Выберите источник установки Windows...",
+      "browse": "Обзор...",
+      "detected": "Обнаружено: {filename} ({version}, {size})",
+      "version": "Версия",
+      "size": "Размер",
+      "images": "Образы",
+      "bootIndex": "Индекс загрузочного образа",
+      "image": "Образ {index}",
+      "adkPathLabel": "Путь установки ADK",
+      "adkPlaceholder": "Автоопределение..."
+    },
+    "component": {
+      "idLabel": "ID",
+      "categoryLabel": "Категория",
+      "enabled": "Включено",
+      "disabled": "Отключено",
+      "descTitle": "Описание",
+      "infoTitle": "Техническая информация",
+      "whatItDoes": "Что делает этот компонент",
+      "wimSource": "Источник WimBuilder2"
+    },
+    "build": {
+      "logTitle": "Журнал вывода",
+      "noLog": "Журнал сборки пока пуст",
+      "logEmptyHint": "После запуска сборки здесь в реальном времени\nфиксируется ход всех одиннадцати шагов.",
+      "clear": "Очистить",
+      "copy": "Копировать",
+      "copyAll": "Копировать всё"
+    },
+    "logs": {
+      "title": "Журнал сборки",
+      "noLog": "Доступных записей нет."
+    },
+    "test": {
+      "title": "Автоматизированный набор тестов",
+      "isoPath": "Путь к ISO",
+      "bootIndex": "Индекс загрузки",
+      "timeout": "Таймаут (сек)",
+      "runBtn": "Запустить тесты",
+      "running": "Выполняется",
+      "resultsTitle": "Результаты тестов",
+      "executing": "Выполнение тестов против смонтированного PE-образа...",
+      "logTitle": "Журнал тестов"
+    }
+  },
+  "steps": [
+    {
+      "name": "Подготовка папок",
+      "desc": "Создание каталогов..."
+    },
+    {
+      "name": "Копирование boot.wim",
+      "desc": "Копирование boot.wim..."
+    },
+    {
+      "name": "Монтирование WIM",
+      "desc": "Монтирование образа..."
+    },
+    {
+      "name": "Подключение диска",
+      "desc": "Подключение диска..."
+    },
+    {
+      "name": "Загрузка реестра",
+      "desc": "Загрузка реестра..."
+    },
+    {
+      "name": "Применение патчей",
+      "desc": "Применение патчей..."
+    },
+    {
+      "name": "Выгрузка реестра",
+      "desc": "Выгрузка реестра..."
+    },
+    {
+      "name": "Очистка логов",
+      "desc": "Очистка логов..."
+    },
+    {
+      "name": "Фиксация WIM",
+      "desc": "Фиксация образа..."
+    },
+    {
+      "name": "Экспорт WIM",
+      "desc": "Экспорт WIM..."
+    },
+    {
+      "name": "Создание ISO",
+      "desc": "Создание ISO..."
+    }
+  ],
+  "log": {
+    "buildStarted": "=== Сборка BanaPE начата ===",
+    "adminRequired": "Для подключения образа и загрузки его кустов реестра нужны права администратора. BanaPE перезапускается с этими правами — разрешите запрос Windows один раз.",
+    "adminDeclined": "Не удалось перезапустить BanaPE с правами администратора: {error}. Сборка не начата.",
+    "adminResumeDetails": "Перезапуск с правами администратора выполнен: состояние мастера восстановлено. Источник: {source}; вывод: {output}; индекс загрузки: {boot}. Проверьте и нажмите «Начать сборку».",
+    "adminUnavailable": "Не найдена папка пользователя для файла восстановления, поэтому BanaPE не перезапускался. Запустите его от имени администратора.",
+    "wimDetected": "Файл WIM успешно обнаружен",
+    "wimFailed": "Не удалось обнаружить файл WIM",
+    "buildComplete": "Сборка успешно завершена!",
+    "logsCopied": "Журнал скопирован в буфер обмена",
+    "step": "[Шаг {current}/{total}] {name}",
+    "sourceInfo": "Источник: {path}",
+    "componentInfo": "Выбрано компонентов: {count}",
+    "targetInfo": "Цель: {drive} ({type})"
+  },
+  "contentStatus": {
+    "configure": "Настройте вашу сборку WinPE"
+  },
+  "locale": {
+    "followSystem": "Как в системе"
+  }
+}

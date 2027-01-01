@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root{
+  --bg:#f1eee9; --bg-rail:#faf8f4; --surface:#ffffff; --surface-2:#f6f3ee;
+  --ink:#1e1b16; --ink-2:#5a5449; --muted:#6e685c;
+  --line:rgba(47,36,20,.09); --line-soft:rgba(47,36,20,.06); --line-strong:rgba(47,36,20,.15);
+  --surface-drop:#fcfbf8; --accent:#2350c8; --accent-strong:#1b43ac; --accent-soft:#eef2fd; --accent-border:#c3cff5;
+  --success:#1c7a52; --shadow-raise:0 10px 22px -12px rgba(35,80,200,.55), 0 1px 2px rgba(22,49,130,.28);
+  --on-accent:#ffffff; --chapter-ink:#c7b49b; --caption-hover:#ece7de;
+  --font-sans:"Segoe UI Variable Text","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+  --font-display:"Segoe UI Variable Display","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif;
+  --font-serif:"Noto Serif SC",Georgia,"Times New Roman",serif;
+  --font-mono:"Cascadia Mono","Cascadia Code",Consolas,monospace;
+  --shadow-card:0 1px 2px rgba(60,45,25,.05), 0 10px 24px -14px rgba(60,45,25,.16);
+  --shadow-dock:0 1px 2px rgba(60,45,25,.06), 0 18px 36px -20px rgba(60,45,25,.3);
+  --shadow-btn:0 1px 2px rgba(22,49,130,.3), 0 6px 14px -8px rgba(35,80,200,.5), inset 0 1px 0 rgba(255,255,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1120px;height:740px;overflow:hidden}
+body{background:var(--bg);font-family:var(--font-sans);color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+svg{display:block}
+
+/* ---- title bar 48 ---- */
+.titlebar{height:48px;flex:none;display:flex;align-items:center;padding-left:24px;position:relative;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--on-accent);font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.brand-name{font-family:var(--font-serif);font-size:16px;font-weight:700;letter-spacing:.012em}
+.brand-rule{width:1px;height:16px;background:var(--line);margin:0 2px}
+
+.brand-product{font-size:12.5px;font-weight:500;color:var(--muted)}
+
+.brand-version{font-family:var(--font-mono);font-size:10.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;line-height:1.4}
+.folio{position:absolute;left:50%;top:0;height:48px;transform:translateX(-50%);display:flex;align-items:center;gap:10px}
+.folio .rule{width:18px;height:1px;background:var(--line-strong)}
+.folio .text{font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--ink-2);display:flex;gap:8px;align-items:baseline}
+.folio .step{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.titlebar-right{margin-left:auto;display:flex;align-items:center}
+.locale{height:32px;display:flex;align-items:center;gap:7px;padding:0 12px;margin-right:10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:12.5px;font-weight:600;color:var(--ink)}
+.locale svg{color:var(--muted)}
+.winbtns{display:flex;align-items:stretch;height:47px}
+.winbtn{width:46px;display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+
+/* ---- body: rail + workspace ---- */
+.body{flex:1;display:flex;min-height:0}
+.rail{width:92px;flex:none;background:var(--bg-rail);border-right:1px solid var(--line);padding:16px 8px 14px;display:flex;flex-direction:column;align-items:stretch}
+.rail-head{font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted);padding:0 8px 12px}
+.rail-step{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:74px;margin-left:0;padding-left:18px;border-radius:0;color:var(--muted)}
+.rail-step .no{font-family:var(--font-serif);font-size:25px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.rail-step .nm{font-size:12px;font-weight:400;line-height:1.3}
+/* SPEC 8-1: light fill, 3px left bar, bleeds to the rail hairline, square right corners */
+.rail-step.current{background:var(--accent-soft);color:var(--accent);border-radius:14px 0 0 14px;margin-right:-8px}
+.rail-step.current .no{font-weight:700}
+.rail-step.current::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);border-radius:14px 0 0 14px}
+.rail-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rail-foot .entry{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:10.5px;width:76px;padding:8px 0;border-radius:10px}
+
+/* ---- workspace + spread ---- */
+.workspace{flex:1;position:relative;min-width:0}
+/* measured from assets/v14/1-empty.png: content 127..1088 = 962 wide, left column 309, gap 25, card 628 */
+.spread{width:962px;height:572px;margin-left:35px;display:grid;grid-template-columns:309px 628px;column-gap:25px;padding-top:42px;align-items:stretch}
+.masthead{display:flex;flex-direction:column;min-height:0}
+.eyebrow{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.eyebrow::before{content:"";width:14px;height:2px;background:var(--accent);flex:none}
+h1{margin-top:16px;font-family:var(--font-serif);font-size:40px;font-weight:600;line-height:1.22;letter-spacing:.002em;white-space:pre-line}
+.lede{margin-top:14px;font-size:13.5px;line-height:1.6;color:var(--ink-2);max-width:262px}
+.chapter{margin-top:auto;margin-bottom:-18px;display:flex;flex-direction:column;gap:6px}
+.chapter .cap{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--muted)}
+
+.chapter .cap::before{content:"";width:5px;height:5px;background:var(--accent)}
+/* SPEC 3.3 SPREAD_CHAPTER_NO: clamp(132, 16.5vw, 196) -> 185 at 1120 wide */
+.chapter .no{font-family:var(--font-serif);font-size:185px;font-weight:700;line-height:.8;letter-spacing:-.045em;color:var(--chapter-ink)}
+
+/* ---- empty drop card ---- */
+.drop{align-self:center;background:var(--surface-drop);border:1px dashed var(--accent-border);border-radius:16px;box-shadow:var(--shadow-card);height:368px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0 40px}
+.drop .glyph{width:62px;height:62px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-btn)}
+.drop h2{margin-top:24px;font-family:var(--font-serif);font-size:21px;font-weight:600;line-height:1.35;letter-spacing:.01em}
+.drop p{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--muted);max-width:470px;text-align:center}
+.drop .btn{margin-top:24px}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 20px;border-radius:12px;font-size:13.5px;font-weight:600;letter-spacing:.005em}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-btn);min-width:138px}
+.btn-ghost{height:40px;padding:0 13px;color:var(--muted);font-weight:600;opacity:.45}
+
+/* ---- command bar: x 108..1104, y 662..726 ---- */
+.cmdbar{position:absolute;left:16px;right:16px;bottom:14px;height:64px;background:var(--surface);border-radius:18px;box-shadow:var(--shadow-dock);display:flex;align-items:center;padding:0 14px}
+.status{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.status .dot{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
+.cmd-hint{font-size:12.5px;font-weight:500;color:var(--muted);margin-right:10px}
+
+.cmd-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+
+/* ---- A05 plan list ---- */
+.plans{display:flex;flex-direction:column;gap:11px;align-self:center}
+.rail-step.done{color:var(--success-text)}
+.rail-step.done .no{display:flex;height:25px;align-items:center}
+.plan{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-card);padding:13px 18px 13px 20px;min-height:124px}
+.plan-no{font-family:var(--font-serif);font-size:34px;font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--ink);width:43px;flex:none}
+.plan-chip{width:36px;height:36px;flex:none;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.plan-main{flex:1;min-width:0;margin-left:26px}
+.plan-head{display:flex;align-items:center;gap:8px}
+.plan-head h3{font-family:var(--font-serif);font-size:21px;font-weight:600;line-height:1.3;letter-spacing:.01em}
+.badge{height:19px;padding:0 8px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:10.5px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center}
+.plan-desc{margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--muted);max-width:344px}
+.tags{margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.tag{height:21px;padding:0 7px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);font-size:11.5px;font-weight:500;display:flex;align-items:center;white-space:nowrap}
+.plan-fact{flex:none;width:142px;text-align:right;font-size:12px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.radio{width:20px;height:20px;flex:none;margin-left:14px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--surface)}
+.plan-arrow{width:22px;height:22px;flex:none;margin-left:14px;color:var(--muted);display:flex;align-items:center;justify-content:center}
+/* selected row: the one solid accent slab kept by SPEC 8-1 */
+.plan.selected{background:var(--accent);border-color:var(--accent);box-shadow:var(--shadow-raise)}
+.plan.selected .plan-no,.plan.selected h3,.plan.selected .plan-desc,.plan.selected .plan-fact{color:var(--on-accent)}
+.plan.selected .plan-desc{color:rgba(255,255,255,.82)}
+.plan.selected .plan-chip{background:rgba(255,255,255,.16);color:var(--on-accent)}
+.plan.selected .badge{background:var(--on-accent);color:var(--accent)}
+.plan.selected .tag{background:rgba(255,255,255,.16);color:var(--on-accent)}
+.plan.selected .radio{border-color:var(--on-accent);background:var(--on-accent);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.plan.selected .plan-arrow{background:var(--on-accent);border-radius:50%;color:var(--accent)}
+.custom-row{display:flex;align-items:center;gap:12px;margin-top:5px}
+.custom-bar{display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;background:var(--bg-rail);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-card)}
+.custom-bar .t{font-size:12.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.custom-bar .count{height:21px;padding:0 8px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);font-size:11.5px;font-weight:600;display:flex;align-items:center;white-space:nowrap;flex:none}
+.custom-note{font-size:12.5px;color:var(--muted)}
+.dot-success{background:var(--success) !important}
+.btn-ghost.enabled{opacity:1;color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<div class="titlebar">
+  <div class="brand">
+    <span class="brand-mark">B</span>
+    <span class="brand-name">@@app.name@@</span>
+    <span class="brand-version">v0.1.0</span><span class="brand-rule"></span><span class="brand-product">@@app.subtitle@@</span>
+  </div>
+  <div class="folio">
+    <span class="rule"></span>
+    <span class="text"><span class="step">02 / 04</span>@@wizard.reviewFeatures@@</span>
+    <span class="rule"></span>
+  </div>
+  <div class="titlebar-right">
+    <div class="locale">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+      @@language.autonym@@
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="winbtns">
+      <span class="winbtn"><svg width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/></svg></span>
+      <span class="winbtn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16"/></svg></span>
+      <span class="winbtn"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+  <div class="rail">
+    <div class="rail-head">@@wizard.workflow@@</div>
+    <div class="rail-step done"><span class="no"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="nm">@@wizard.stepSource@@</span></div>
+    <div class="rail-step current"><span class="no">2</span><span class="nm">@@wizard.reviewFeatures@@</span></div>
+    <div class="rail-step"><span class="no">3</span><span class="nm">@@wizard.stepOutput@@</span></div>
+    <div class="rail-step"><span class="no">4</span><span class="nm">@@wizard.stepBuild@@</span></div>
+    <div class="rail-foot">
+      <div class="entry">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4L18 18M18 6l-1.6 1.6M7.6 16.4L6 18"/></svg>
+        @@toolbar.settings@@
+      </div>
+      <div class="entry">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v6"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg>
+        @@toolbar.about@@
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="spread">
+      <div class="masthead">
+        <div class="eyebrow">@@wizard.stepOf|2|4@@</div>
+        <h1>@@wizard.planTitle@@</h1>
+        <p class="lede">@@wizard.planDesc@@</p>
+        <div class="chapter">
+          <div class="cap">CHAPTER</div>
+          <div class="no">02</div>
+        </div>
+      </div>
+
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-no">01</div>
+          <div class="plan-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5a4 4 0 0 0 5 5L11 18l-3 1 1-3z"/><path d="M5 19l2-2"/></svg></div>
+          <div class="plan-main">
+            <div class="plan-head"><h3>@@wizard.plan_lean@@</h3></div>
+            <div class="plan-desc">@@wizard.plan_leanDesc@@</div>
+            <div class="tags"><span class="tag">@@components.shell_explorer.name@@</span><span class="tag">@@components.network_full.name@@</span><span class="tag">@@components.mmc.name@@</span><span class="tag">+1</span></div>
+          </div>
+          <div class="plan-fact">@@wizard.planMeta|22|462@@</div>
+          <div class="radio"></div>
+          <div class="plan-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+        </div>
+        <div class="plan selected">
+          <div class="plan-no">02</div>
+          <div class="plan-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="1.6"/><path d="M9 19.5h6M12 16.5v3"/></svg></div>
+          <div class="plan-main">
+            <div class="plan-head"><h3>@@wizard.plan_daily@@</h3><span class="badge">@@wizard.planRecommended@@</span></div>
+            <div class="plan-desc">@@wizard.plan_dailyDesc@@</div>
+            <div class="tags"><span class="tag">@@components.shell_explorer.name@@</span><span class="tag">@@components.network_full.name@@</span><span class="tag">@@components.audio_core.name@@</span><span class="tag">+3</span></div>
+          </div>
+          <div class="plan-fact">@@wizard.planMeta|30|630@@</div>
+          <div class="radio"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div class="plan-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+        </div>
+        <div class="plan">
+          <div class="plan-no">03</div>
+          <div class="plan-chip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.2"/></svg></div>
+          <div class="plan-main">
+            <div class="plan-head"><h3>@@wizard.plan_full@@</h3></div>
+            <div class="plan-desc">@@wizard.plan_fullDesc@@</div>
+            <div class="tags"><span class="tag">@@components.remote_desktop.name@@</span><span class="tag">@@components.devices_bluetooth.name@@</span><span class="tag">@@components.mat_dismpp.name@@</span><span class="tag">+3</span></div>
+          </div>
+          <div class="plan-fact">@@wizard.planMeta|71|1491@@</div>
+          <div class="radio"></div>
+          <div class="plan-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+        </div>
+        <div class="custom-row">
+          <div class="custom-bar">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="18" cy="12" r="1.8"/></svg>
+            <span class="t">@@wizard.customToggleShow@@</span><span class="count">30 个@@status.components@@</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="custom-note">@@wizard.customToggleNote@@</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cmdbar">
+      <div class="status"><span class="dot dot-success"></span>@@wizard.plan_daily@@ · @@wizard.planComponents|30@@</div>
+      <div class="cmd-actions">
+        <div class="btn btn-ghost enabled">@@wizard.prev@@</div>
+        <div class="btn btn-primary">
+          @@wizard.nextReview@@
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

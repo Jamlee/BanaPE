@@ -1,0 +1,14 @@
+﻿# Virtual workspace: `app/` is the shipped application, `core/` the engine it depends on.
+# The retired `banape-gpui` loader/shell package lived here until 2027-01-01; its
+# screens, loaders and OS-locale helper are superseded by `app/`.
+[workspace]
+members = ["app", "core"]
+resolver = "3"
+
+# Optimisation levels are workspace-wide, so they cannot live in `app/Cargo.toml`
+# (cargo ignores profile sections outside the root manifest).
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

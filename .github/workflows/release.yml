@@ -1,0 +1,70 @@
+name: release
+
+# Manual only: a release run stays red until the pixel harness exists and
+# docs/acceptance.md signs the manual items for this exact version. Nothing here
+# triggers on a tag, so a red run never blocks ordinary work.
+#
+# NOT AN ENTRY POINT YET: no git repository and no remote, so nothing here can
+# trigger. The single gate entry stays `python scripts/gate.py`; this file only
+# wraps that same entry for CI and becomes active with the repository and remote.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: version to look up in docs/acceptance.md (default from Cargo.toml)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TARGET_DIR: ${{ runner.temp }}/banape-gpui-release-target
+  BANAPE_CARGO_TARGET_DIR: ${{ runner.temp }}/banape-gpui-release-target
+  CARGO_TERM_COLOR: never
+
+jobs:
+  pre-release:
+    name: gate pre-release
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the toolchain pinned in rust-toolchain.toml
+        shell: pwsh
+        run: |
+          rustup show active-toolchain
+          rustup component add rustfmt clippy
+
+      - name: Cache cargo registry and build output
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            ${{ runner.temp }}/banape-gpui-release-target
+          key: cargo-release-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}-${{ hashFiles('rust-toolchain.toml') }}
+          restore-keys: |
+            cargo-release-${{ runner.os }}-
+
+      - name: Gate
+        shell: pwsh
+        run: >-
+          python scripts/gate.py
+          --level pre-release
+          --timeout-scale 2
+          --fail-on-skip
+          --version "${{ inputs.version }}"
+          --json-out gate-pre-release.json
+
+      - name: Upload gate result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-pre-release
+          path: gate-pre-release.json
+          if-no-files-found: warn
+          retention-days: 30

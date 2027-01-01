@@ -1,0 +1,11 @@
+/target
+# Shipped tool binaries live next to the executable at build time, never in the tree.
+/bin/x64/
+# Runtime state written by the app itself (`boot_index`, `locale`, picked folders).
+/config.json
+# Machine-specific paths and credentials; AGENTS.md section 6 keeps them here, not in AGENTS.md.
+/AGENTS.local.md
+__pycache__/
+*.pyc
+# Windows link to the same skills; recreate locally, do not commit twice.
+/.claude/skills/
